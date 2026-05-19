@@ -38,6 +38,8 @@ In Claude Code, you can then invoke a skill via its slash command (e.g. `/design
 
 Anyone in the org can propose a skill. The bar is **organization-wide value**: skills should apply broadly to the product design responsibility at Yahoo, not encode practices specific to one team, surface, or codebase.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full four-question checklist (responsibility, trigger, generality, quality evidence), skill structure, and submission flow. The short version:
+
 **A good skill:**
 
 - Solves a clear, recurring responsibility in product design work
