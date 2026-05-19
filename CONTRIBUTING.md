@@ -55,6 +55,8 @@ Each skill lives in its own folder at the repo root:
 ```
 <skill-name>/
 ├── SKILL.md          (required)
+├── agents/           (optional — subagent definitions the skill dispatches)
+│   └── <agent>.md
 └── evals/            (recommended for judgment-heavy skills)
     └── evals.json
 ```
