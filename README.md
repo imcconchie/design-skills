@@ -62,6 +62,20 @@ Tooling, naming conventions, and Claude Code itself move fast. The maintainer re
 
 A formal **quality and applicability checklist** is in progress — its job will be to make the "applies to the product design responsibility across the org, not just one team or repo" bar concrete enough to enforce in review. Until then, the criteria under *A good skill* above are the working bar.
 
+## MCP connector requirements
+
+Some skills call out to MCP servers. The currently shipped skills assume these connectors are available:
+
+- **Glean** — `glean_default`
+- **Linear** — `linear-server`
+- **Figma** — `plugin_figma_figma`
+
+If a connector isn't installed, the affected tool calls will fail gracefully and the skill will flag that source as a gap rather than crash. For full functionality, install:
+
+- Glean MCP (Yahoo SSO)
+- Linear MCP (run the auth flow once)
+- Figma MCP (Anthropic plugin)
+
 ## Maintainers
 
 Jasmine Christensen — jasmine.christensen@yahooinc.com
