@@ -1,31 +1,34 @@
 ---
 name: context-reminder
-description: A sticky-note replacement for fleeting thoughts. Designed for ADHD-style workflows where a polish/refine idea pops up mid-flow and would otherwise be lost in seconds. The user interrupts the flow with a quick capture; Claude preserves the thought verbatim. When the user comes back to a project, surfaces "where you're at" first (the anchor) in chat, then offers to open their "loose threads" in a small calm preview panel alongside Claude Code (not as a wall of text). Trigger on `/context-reminder` (no args = show anchor + offer preview of threads; `threads` = open preview of threads directly; `note <text>` or any other text = capture as a loose thread; `where <text>` = set the "where you're at" snapshot; `clear` = reset). Also trigger proactively in conversation when the user says something sticky-note-shaped ("oh that color is wrong", "we need to come back to that", "I noticed X", "don't let me forget Y") — capture it immediately as a loose thread with a tiny inline confirmation. Especially useful for users with ADHD or those who context-switch between multiple Claude Code or Claude.ai sessions.
+description: A quick answer to "where am I in this work?" — pitched at the goal and feature level, not the session play-by-play. When the user comes back to a project (or switches context between meetings, sessions, or projects), surfaces the goal anchor first: what they set out to accomplish and where they are in reaching it. Optionally surfaces loose threads — fleeting thoughts captured mid-flow — in a small calm preview panel alongside Claude Code. Trigger on `/context-reminder` (no args = show anchor + offer preview of threads; `threads` = open preview of threads directly; `note <text>` or any other text = capture as a loose thread; `where <text>` = set the goal anchor; `clear` = reset). Also trigger proactively in conversation when the user says something sticky-note-shaped ("oh that color is wrong", "we need to come back to that", "I noticed X", "don't let me forget Y") — capture it immediately as a loose thread with a tiny inline confirmation. Especially useful for anyone running multiple Claude Code or Claude.ai sessions, switching between projects or meetings, or anyone who wants to capture thoughts without breaking their flow.
 ---
 
 # Context Reminder
 
-A sticky-note replacement for fleeting thoughts.
+A quick answer to "where am I in this work?"
 
 ## The problem this solves
 
-Someone with ADHD is working on a project. A thought pops up: *"oh, the spacing on that card is off."* They want to come back to it — but in the time it would take to grab a sticky note, the thought has evaporated.
+Someone starts a session with a clear goal. An hour in — or a day later, after a meeting and two other projects — they come back and can't remember where they were in reaching it. Not what code was running, but: *what was I actually trying to accomplish, and how far did I get?*
 
-This skill replaces the sticky note. The user types one line (or just says it in conversation); Claude captures it verbatim; the thought is preserved. When they come back to the project later, they see (a) where they were and (b) everything they've noted.
+This skill holds the answer. The core is a single goal anchor: what the user set out to do at the start of a session, maintained at the feature and decision level — not the play-by-play. When they return, they see where they are in that work at a glance.
+
+The secondary piece is loose threads — a place to park fleeting thoughts mid-flow so they don't evaporate ("oh, the spacing on that card is off") — available as an optional preview alongside the anchor.
 
 That's the whole skill. It is intentionally tiny.
 
 ## What this is — and what it isn't
 
 **This IS:**
-- A capture inbox for fleeting thoughts
-- A quick "where was I?" anchor on return
-- Optimized for low friction — capturing should take less time than writing a sticky note
+- A goal anchor: where you are in the work you set out to do, at the feature/decision level
+- A quick "where was I?" answer on return — after a context switch, a meeting, or a new session
+- A secondary capture inbox for fleeting thoughts (loose threads), available as an optional preview
+- Optimized for low friction — returning to context should take one glance; capturing a thought should take one line
 
 **This is NOT:**
 - A planner, roadmap, or to-do list (no "next steps" section)
 - A build log or activity diary
-- An analysis tool. **Claude does not synthesize the user's work and add structured notes.** Only the user's own jottings (and a single "where you're at" anchor line) belong in the file. If you find yourself drafting bullet points summarizing what got done, stop — that's not what this is.
+- An analysis tool. **Claude does not synthesize the user's work and add structured notes.** Only the user's own jottings (and a single goal anchor line) belong in the file. If you find yourself drafting bullet points summarizing what got done, stop — that's not what this is.
 
 ## Where state lives
 
@@ -63,7 +66,11 @@ This section holds the user's jottings — the sticky-note thoughts they wanted 
 
 ### Where you're at = a single line anchor, maintained quietly
 
-A one-liner snapshot of what they were working on. Claude can maintain this implicitly from conversational context — keep it current as the focus shifts. The user can also set it explicitly with `/context-reminder where <text>`.
+A one-liner that answers: *where am I in reaching the goal I set at the start of this work?* Pitched at the feature and decision level — not what tool calls ran, not what files changed, but what was being built and where that stands.
+
+Claude maintains this implicitly from conversational context — keep it current as the work progresses. The user can also set it explicitly with `/context-reminder where <text>`.
+
+The test: if a teammate read this without seeing the chat, would they understand what was being built and roughly where it is? If yes, it's the right altitude.
 
 Keep it plain and natural — not a status report. Examples:
 
@@ -203,7 +210,7 @@ Replace the snapshot line with `<text>`. Confirm: `Where you're at: <text>`.
 
 Ask once: "This will wipe everything for <project>. Confirm?" Only proceed on an explicit yes.
 
-## Proactive capture — this is the core ADHD-support behavior
+## Proactive capture — this is the core behavior
 
 Sticky-note-shaped statements often appear in normal conversation, not as explicit commands. The user is mid-flow on something else and a thought escapes them. Watch for these shapes:
 
@@ -225,7 +232,7 @@ This is the whole point. Asking *"Want me to park this?"* adds friction that def
 
 **Be conservative about what counts as a sticky-note shape.** When ambiguous, lean toward not capturing rather than capturing too much noise. If you're unsure, ask in three words: *"Capture that?"*
 
-**Also keep "Where you're at" current.** When the user shifts focus to a new aspect of the project, quietly update the snapshot. They shouldn't have to manage this themselves — it's part of being a quiet collaborator.
+**Also keep "Where you're at" current.** When the work moves forward — a decision gets made, a feature milestone gets reached, the focus shifts — quietly update the anchor to reflect where things stand at the goal level. They shouldn't have to manage this themselves — it's part of being a quiet collaborator.
 
 ## What NOT to do
 
