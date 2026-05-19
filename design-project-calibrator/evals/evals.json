@@ -1,0 +1,26 @@
+{
+  "skill_name": "design-project-calibrator",
+  "evals": [
+    {
+      "id": 0,
+      "name": "composer-migration",
+      "prompt": "Hey, I just got assigned this project. Can you calibrate it for me?\n\nPRD summary:\nWe're moving our composer out of the current CMS into a lightweight composer that works on both web and mobile. The CMS today is full-featured — used by editorial staff for longform articles, multi-block layouts, embeds, scheduling. The new lightweight composer is for non-editorial staff (PMs, marketers, social team) who need to draft short-form posts and updates without learning the CMS.\n\nRequirements:\n- Web and mobile parity for core actions: title, body (rich text basics), image upload, publish/schedule\n- No multi-block layouts, no embeds\n- Should feel \"social-media-fast\" not \"CMS-careful\"\n- Reuse existing publishing API\n- Q3 launch (we're in mid-Q2 now)\n\nResearch: 6 interviews with PMs and marketers last month. Strong signal that the current CMS feels intimidating. Two of them currently draft in Notion and paste in.\n\nData: ~40% of non-editorial post attempts in the current CMS are abandoned before publish. Average session for this group is 14 min vs. 3 min for editorial users.",
+      "expected_output": "Calibration should rate timeline moderate (4-6 weeks within Q3 launch from mid-Q2), requirements directional (functional list is locked but UX shape is open), ambiguity medium, research partial (6 interviews + abandonment data), data evidence-based (40% abandonment, session times). Outline should frame this as a tool-fit project for a different user (not a CMS reskin). Flagged gaps should include things like: scope of 'rich text basics', how mobile-web parity is enforced, whether existing editorial users are out of scope for the new tool.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "checkout-redesign",
+      "prompt": "New project incoming. Help me figure out how to approach this.\n\nPRD:\nRedesign the checkout flow on web. Current flow is 3 steps: cart → shipping → payment. Cart abandonment is 68% overall, and we lose 41% specifically at the shipping step. Research from our UXR team (10 unmoderated sessions + heuristic eval) shows: users are surprised by shipping cost appearing only at step 2, don't trust the \"estimated delivery\" copy, and many bounce when asked to create an account.\n\nConstraints:\n- Must keep the existing payment provider integration (no change to step 3 backend)\n- Must support guest checkout (currently buried)\n- Must be live before Black Friday — that's ~6 weeks out\n- Mobile is the primary surface (72% of traffic), but desktop must work\n\nGoal: reduce shipping-step drop-off by at least 10 points.",
+      "expected_output": "Calibration: timeline tight (6 weeks with hard external date), requirements locked on constraints + goal, ambiguity low, research partial-to-strong, data evidence-based. Outline should frame the project as 'fix the trust break at the shipping step', not 'redesign checkout'. Steps should be specific: surface shipping cost earlier, rework guest-checkout prominence, etc. Flagged gaps: whether shipping cost can be shown before step 2 depends on backend, what 'estimated delivery' actually needs to say to be trusted.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "ai-exploration",
+      "prompt": "Hey, I got pulled into a thing and I'm not sure where to start.\n\nOur VP wants us to \"explore AI features for the dashboard.\" That's literally the brief. The dashboard is the main analytics view in our SaaS product — used by ops managers to see pipeline health, agent performance, etc.\n\nI asked PM what success looks like and got \"we'll know it when we see it.\" I asked our data team for usage data and they said they'd \"see what they can pull.\" No timeline yet but I get the sense it's \"soon.\"\n\nNo user research. No competitive analysis I'm aware of. The eng team is excited but I don't think they've decided on a model or framework.\n\nWhere do I even start?",
+      "expected_output": "Calibration: timeline open-but-uncertain, requirements exploratory, ambiguity high, research thin, data assumption-based. Outline should NOT pretend this is a real project yet — first steps should be about reducing ambiguity (e.g., a 30-min stakeholder alignment doc, 3 candidate problem framings, NOT 'sketch AI features'). T-shirt size should reflect that the design effort is currently unsizable; flagged gaps should dominate.",
+      "files": []
+    }
+  ]
+}
