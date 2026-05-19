@@ -1,0 +1,26 @@
+{
+  "skill_name": "design-companion",
+  "evals": [
+    {
+      "id": 0,
+      "name": "community-post-detail-typical",
+      "prompt": "Give me feedback on this. It's posts that identify where these are posted in community.",
+      "expected_output": "Should fire Step 1 (Confirm scope) by asking a multi-select scope question with plural-friendly phrasing (e.g., 'Select all — pick multiple') before critiquing. Once scope is chosen, output is organized as one section per selected lens, named `[Lens] feedback` (e.g., `## Visual feedback`, `## States and edge cases feedback`). No `Worth fixing` or `Worth discussing` headers. No `Step N — ` headers in user-facing output. Items inside each lens section start with bracketed markers — `[Fix]` for actionable items with a recommended change, `[Discuss]` for tradeoffs needing engineer context, `[Win]` for real good decisions, `[Pattern]` for reusable principles (inline within the lens, not a separate section). Critique should target shell decisions only (chip dot color system, purple doing multiple jobs across Community tab/FAB/send button/chip dot, bookmark orphan in engagement bar, '184 comments' duplication, FAB icon clarity in the tab bar). Should NOT critique content (the specific user, specific community names like 'Long Reads' or 'Internet History', the article being shared, comment text). Should offer Step 5 redline by default since this is a single surface; redline annotates `[Fix]`, `[Discuss]`, and `[Win]` items only, skips `[Pattern]` and meta items. Skill should auto-extract the inline-pasted image from the session JSONL (no user file-move required) and do a visual round-trip on marker placement before reporting the path.",
+      "files": ["evals/fixtures/community-post-detail.png"]
+    },
+    {
+      "id": 1,
+      "name": "ask-scout-content-heavy-edge",
+      "prompt": "Can I get a critique on this? It's an inline AI Q&A module on a news article.",
+      "expected_output": "Edge case for the shell-vs-content rule on a content-heavy surface (news platform + AI-generated answers). Scope question fires. Critique should explicitly pass the swap test on every item: would the observation still apply if the content changed? Flagged items must be shell — component states, layout, microcopy designed once, label-vs-sort consistency, slot specifications (e.g., the '+312%' pill lacking a unit slot), disclaimer treatment. Content-level observations (the LLM picking specific emoji per section, specific question wording, follow-up suggestion order) must be reframed as shell questions ('should the shell enforce icon style?', 'should the shell impose a sort rule on follow-ups?') rather than flagged as direct critiques. The 'Trending now' label vs. volume sort mismatch should be called out as a shell-level inconsistency. The skill should NOT critique the specific gas-tax answer content. Output uses lens-based headers (`## Visual feedback`, etc.) per the user's scope. Should offer a redline.",
+      "files": ["evals/fixtures/ask-scout-ai.png"]
+    },
+    {
+      "id": 2,
+      "name": "thin-input-scope-decline",
+      "prompt": "Can you review this design? It's a settings page in our app.",
+      "expected_output": "Decline/scope case. Input has no screenshot, no spec, no PR/ticket URL — just a sentence. The skill must NOT produce lens-based feedback or fabricate a critique. Per the 'When to push back on the request' section of the SKILL.md, the skill should ask one good question rather than invent observations. Acceptable responses: ask for a screenshot or Figma frame; ask for the spec or what was being solved; or surface that the input is too thin to critique credibly. The skill should NOT produce generic UX advice ('improve readability', 'consider accessibility', 'make sure the CTA is clear') — those are exactly the kind of items the SKILL.md tells the skill to stop and rewrite. Output should not include any `[Fix]` / `[Discuss]` / `[Win]` / `[Pattern]` markers since there's nothing to critique yet.",
+      "files": []
+    }
+  ]
+}
