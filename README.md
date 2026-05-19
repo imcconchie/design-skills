@@ -1,1 +1,57 @@
 # product-design-skills
+
+A growing library of Claude Code skills that help anyone take on **product design responsibilities** — whether or not "designer" is in their title.
+
+## Who this is for
+
+Engineers shipping UI without a designer. PMs scoping projects. User researchers turning findings into action. Content designers aligning copy with flow. Product designers who want to move faster. Product designers are a primary user, but the goal is to support the *work* of product design wherever it happens.
+
+The skills here help with things like:
+
+- Design process and project scoping
+- Cross-functional collaboration
+- Design quality and feedback
+- Running design work faster in Claude Code
+- Workflows that turn fuzzy starts into shippable outcomes
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [design-companion](design-companion/SKILL.md) | A designer's read on UI built without one. Drop in a screenshot, PR, spec, or ticket and get structured feedback (Fix / Discuss / Patterns) plus a paste-ready paragraph for the PR or Slack. |
+| [design-project-calibrator](design-project-calibrator/SKILL.md) | Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a tight calibration plus a project-specific outline. For when you'd otherwise jump straight to pixels. |
+
+## Using a skill
+
+Clone the repo, then symlink each skill folder into your local Claude Code skills directory:
+
+```bash
+git clone https://github.com/yahoo-central-design/product-design-skills.git
+cd product-design-skills
+ln -s "$(pwd)/design-companion" ~/.claude/skills/design-companion
+ln -s "$(pwd)/design-project-calibrator" ~/.claude/skills/design-project-calibrator
+```
+
+In Claude Code, you can then invoke a skill via its slash command (e.g. `/design-companion`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
+
+## Contributing
+
+Anyone in the org can propose a skill. The bar is **organization-wide value**: skills should apply broadly to the product design responsibility at Yahoo, not encode practices specific to one team, surface, or codebase.
+
+**A good skill:**
+
+- Solves a clear, recurring responsibility in product design work
+- Has a specific trigger — someone reading its description should immediately know when to reach for it
+- Generalizes across teams, products, and project shapes (or scopes its applicability honestly)
+- Includes evals where relevant (see [`design-project-calibrator/evals/`](design-project-calibrator/evals) for an example)
+- Plays nicely with other skills rather than duplicating them
+
+**How to submit:**
+
+1. Branch off `main` and add your skill in its own folder: `<skill-name>/SKILL.md`
+2. Open a pull request describing the responsibility it covers and how you've validated it
+3. PRs require one approval from a maintainer before merge
+
+## Maintainers
+
+Jasmine Christensen — jasmine.christensen@yahooinc.com
