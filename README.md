@@ -18,8 +18,8 @@ The skills here help with things like:
 
 | Skill | What it does |
 |---|---|
-| [design-companion](design-companion/SKILL.md) | A designer's read on UI built without one. Drop in a screenshot, PR, spec, or ticket and get structured feedback (Fix / Discuss / Patterns) plus a paste-ready paragraph for the PR or Slack. |
-| [design-project-calibrator](design-project-calibrator/SKILL.md) | Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a tight calibration plus a project-specific outline. For when you'd otherwise jump straight to pixels. |
+| [design-companion](design-companion/SKILL.md) | A designer's read on UI built without one. Drop in a screenshot, PR, spec, or ticket and get lens-organized feedback with inline markers ([Fix] / [Discuss] / [Win] / [Pattern]), plus an optional paste-ready paragraph for PR/Slack and an annotated redline of the screenshot. |
+| [design-project-planner](design-project-planner/SKILL.md) | Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a calibration plus a steps-led plan, with an optional calendar-grounded shape of the week. For when you'd otherwise jump straight to pixels. |
 
 ## Using a skill
 
@@ -29,7 +29,7 @@ Clone the repo, then symlink each skill folder into your local Claude Code skill
 git clone https://github.com/yahoo-central-design/design-responsibilities-skills.git
 cd design-responsibilities-skills
 ln -s "$(pwd)/design-companion" ~/.claude/skills/design-companion
-ln -s "$(pwd)/design-project-calibrator" ~/.claude/skills/design-project-calibrator
+ln -s "$(pwd)/design-project-planner" ~/.claude/skills/design-project-planner
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/design-companion`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
@@ -45,7 +45,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full four-question checklist (res
 - Solves a clear, recurring responsibility in product design work
 - Has a specific trigger — someone reading its description should immediately know when to reach for it
 - Generalizes across teams, products, and project shapes (or scopes its applicability honestly)
-- Includes evals where relevant (see [`design-project-calibrator/evals/`](design-project-calibrator/evals) for an example)
+- Includes evals where relevant (see [`design-project-planner/evals/`](design-project-planner/evals) for an example)
 - Plays nicely with other skills rather than duplicating them
 
 **How to submit:**
