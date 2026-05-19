@@ -1,4 +1,4 @@
-# product-design-skills
+# design-responsibility-skills
 
 A growing library of Claude Code skills that help anyone take on **product design responsibilities** — whether or not "designer" is in their title.
 
@@ -26,8 +26,8 @@ The skills here help with things like:
 Clone the repo, then symlink each skill folder into your local Claude Code skills directory:
 
 ```bash
-git clone https://github.com/yahoo-central-design/product-design-skills.git
-cd product-design-skills
+git clone https://github.com/yahoo-central-design/design-responsibility-skills.git
+cd design-responsibility-skills
 ln -s "$(pwd)/design-companion" ~/.claude/skills/design-companion
 ln -s "$(pwd)/design-project-calibrator" ~/.claude/skills/design-project-calibrator
 ```
@@ -51,6 +51,14 @@ Anyone in the org can propose a skill. The bar is **organization-wide value**: s
 1. Branch off `main` and add your skill in its own folder: `<skill-name>/SKILL.md`
 2. Open a pull request describing the responsibility it covers and how you've validated it
 3. PRs require one approval from a maintainer before merge
+
+Personal experiments and team-specific skills live in your own `~/.claude/skills/` (or a team repo) until they've proven out and are ready to PR in here.
+
+## Maintenance
+
+Tooling, naming conventions, and Claude Code itself move fast. The maintainer reviews every skill in this repo **monthly** to catch broken triggers, stale references, or skills that no longer reflect current practice. If you spot something off in the meantime, open an issue or a PR.
+
+A formal **quality and applicability checklist** is in progress — its job will be to make the "applies to the product design responsibility across the org, not just one team or repo" bar concrete enough to enforce in review. Until then, the criteria under *A good skill* above are the working bar.
 
 ## Maintainers
 
