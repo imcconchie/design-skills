@@ -1,4 +1,4 @@
-# Contributing to design-responsibility-skills
+# Contributing to design-responsibilities-skills
 
 This repo collects Claude Code skills that help anyone take on **product design responsibilities** — across roles, teams, and surfaces. The bar for inclusion is intentionally specific: a skill belongs here if it serves the responsibility broadly, not if it only serves one team, product, or codebase.
 

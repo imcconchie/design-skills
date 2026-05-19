@@ -1,4 +1,4 @@
-# design-responsibility-skills
+# design-responsibilities-skills
 
 A growing library of Claude Code skills that help anyone take on **product design responsibilities** — whether or not "designer" is in their title.
 
@@ -26,8 +26,8 @@ The skills here help with things like:
 Clone the repo, then symlink each skill folder into your local Claude Code skills directory:
 
 ```bash
-git clone https://github.com/yahoo-central-design/design-responsibility-skills.git
-cd design-responsibility-skills
+git clone https://github.com/yahoo-central-design/design-responsibilities-skills.git
+cd design-responsibilities-skills
 ln -s "$(pwd)/design-companion" ~/.claude/skills/design-companion
 ln -s "$(pwd)/design-project-calibrator" ~/.claude/skills/design-project-calibrator
 ```
