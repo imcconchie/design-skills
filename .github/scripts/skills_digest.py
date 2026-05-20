@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post a Slack message when a merged PR adds or substantively updates a skill."""
+"""Post to Slack when a merged PR adds or substantively updates a skill."""
 
 import json
 import os
@@ -73,20 +73,26 @@ def build_context(base: str, head: str) -> str:
 
 PROMPT_TEMPLATE = """A pull request just merged into the design-responsibilities-skills repo. Decide whether it's worth announcing to product designers in Slack.
 
-Rules:
-- NEW skills: always include.
-- MODIFIED skills: include only if the change is substantive — frontmatter description change, new sections, behavior/trigger/usage shifts, meaningful new guidance. Skip typo fixes, formatting-only changes, whitespace, internal cleanup.
+Rules for filtering:
+- NEW skills (file was added): always include.
+- MODIFIED skills (file was changed): include only if the change is substantive — frontmatter description change, new sections, behavior/trigger/usage shifts, meaningful new guidance. Skip typo fixes, formatting-only changes, whitespace, internal cleanup.
 
-If after filtering nothing is worth posting, return EXACTLY this JSON: {{"post": false}}
+If after filtering nothing is worth posting, return EXACTLY: {{"post": false}}
 
 Otherwise return JSON of the form:
-{{"post": true, "blocks": [{{"type": "new" or "updated", "skill": "skill-name", "summary": "one sentence on what it does (or what changed), then one sentence on why this matters for a product designer"}}]}}
 
-Rules for the summary:
+{{"post": true, "blocks": [
+  // For each new skill, an object like:
+  {{"type": "new", "skill": "skill-name", "summary": "ONE paragraph (~30-40 words) covering both what the skill does AND why it's valuable to a product designer. Concrete and specific, not generic."}},
+  // For each substantively-updated skill, an object like:
+  {{"type": "updated", "skill": "skill-name", "what_it_is": "ONE sentence (~20 words) evergreen identity — what this skill is and why a designer would reach for it. Written for someone who has NEVER tried it. Based on the CURRENT SKILL.md.", "whats_new": "ONE sentence (~20 words) on what this update specifically adds. Based on the diff. Concrete and specific."}}
+]}}
+
+Writing rules:
 - Plain natural language, no engineering jargon
-- Ground it in what's actually in the SKILL.md
-- Designer-relevance line should be concrete (not "this helps designers be more efficient")
-- Keep each summary under ~40 words
+- Ground everything in what's actually in the SKILL.md (and diff, for updates)
+- "Why it matters" language must be concrete (not "helps designers be more efficient" — say what it actually does for them)
+- For updated skills, the "what_it_is" line should make a designer who's never used the skill want to try it
 
 Here are the changes from the merged PR:
 
@@ -112,12 +118,23 @@ def ask_claude(context: str, api_key: str) -> dict:
     return json.loads(text)
 
 
-def format_slack(payload: dict, pr_number: str, pr_title: str, pr_url: str) -> str:
-    header = f"*Skills update — <{pr_url}|PR #{pr_number}: {pr_title}>*"
-    lines = [header, ""]
-    for b in payload["blocks"]:
-        label = "*New:*" if b["type"] == "new" else "*Updated:*"
-        lines.append(f"• {label} `{b['skill']}` — {b['summary']}")
+def format_slack(payload: dict, repo_url: str, pin_url: str) -> str:
+    lines = ["*Design Skills update*", ""]
+    for i, b in enumerate(payload["blocks"]):
+        if i > 0:
+            lines.append("")
+        skill = b["skill"]
+        skill_link = f"<{repo_url}/tree/main/{skill}|`{skill}`>"
+        if b["type"] == "new":
+            lines.append(f"✨ *New:* {skill_link}")
+            lines.append(b["summary"])
+        else:
+            lines.append(f"🔄 *Updated:* {skill_link}")
+            lines.append(f"_What it is:_ {b['what_it_is']}")
+            lines.append(f"_What's new:_ {b['whats_new']}")
+    if pin_url:
+        lines.append("")
+        lines.append(f"_New here? See the <{pin_url}|pinned post> for how to install._")
     return "\n".join(lines)
 
 
@@ -128,7 +145,7 @@ def post_to_slack(webhook_url: str, text: str) -> None:
 
 def main() -> int:
     env = os.environ
-    required = ["ANTHROPIC_API_KEY", "SLACK_WEBHOOK_URL", "BASE_SHA", "HEAD_SHA", "PR_NUMBER", "PR_TITLE", "PR_URL"]
+    required = ["ANTHROPIC_API_KEY", "SLACK_WEBHOOK_URL", "BASE_SHA", "HEAD_SHA", "REPO_URL"]
     missing = [k for k in required if not env.get(k)]
     if missing:
         print(f"Missing env vars: {missing}", file=sys.stderr)
@@ -144,7 +161,7 @@ def main() -> int:
         print("Changes classified as trivial. Nothing to post.")
         return 0
 
-    text = format_slack(result, env["PR_NUMBER"], env["PR_TITLE"], env["PR_URL"])
+    text = format_slack(result, env["REPO_URL"], env.get("PIN_URL", ""))
     print(f"Posting to Slack:\n{text}")
     post_to_slack(env["SLACK_WEBHOOK_URL"], text)
     print("Posted.")
