@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Post a daily digest of new and significantly-updated skills to Slack."""
+"""Post a Slack message when a merged PR adds or substantively updates a skill."""
 
 import json
 import os
 import subprocess
 import sys
-from datetime import date
 
 import anthropic
 import requests
 
-WINDOW = "25 hours ago"
 MODEL = "claude-sonnet-4-6"
 
 
@@ -18,15 +16,14 @@ def sh(cmd: list[str]) -> str:
     return subprocess.check_output(cmd, text=True)
 
 
-def changed_skill_files() -> dict[str, str]:
+def changed_skill_files(base: str, head: str) -> dict[str, str]:
     raw = sh([
-        "git", "log",
-        f"--since={WINDOW}",
+        "git", "diff",
         "--name-status",
-        "--pretty=format:",
         "--no-renames",
+        f"{base}..{head}",
     ])
-    seen: dict[str, str] = {}
+    out: dict[str, str] = {}
     for line in raw.splitlines():
         line = line.strip()
         if not line:
@@ -39,10 +36,8 @@ def changed_skill_files() -> dict[str, str]:
             continue
         if not path.endswith("/SKILL.md") or path.count("/") != 1:
             continue
-        if seen.get(path) == "A":
-            continue
-        seen[path] = status
-    return seen
+        out[path] = status
+    return out
 
 
 def file_at(path: str, ref: str) -> str:
@@ -52,15 +47,12 @@ def file_at(path: str, ref: str) -> str:
         return ""
 
 
-def diff_for(path: str) -> str:
-    base = sh(["git", "rev-list", "-n", "1", f"--before={WINDOW}", "HEAD"]).strip()
-    if not base:
-        return ""
-    return sh(["git", "diff", base, "HEAD", "--", path])
+def diff_for(path: str, base: str, head: str) -> str:
+    return sh(["git", "diff", base, head, "--", path])
 
 
-def build_context() -> str:
-    changes = changed_skill_files()
+def build_context(base: str, head: str) -> str:
+    changes = changed_skill_files(base, head)
     if not changes:
         return ""
     blocks = []
@@ -68,21 +60,20 @@ def build_context() -> str:
         skill = path.split("/")[0]
         if status == "A":
             blocks.append(
-                f"## NEW SKILL: {skill}\n\nFull SKILL.md:\n\n{file_at(path, 'HEAD')}"
+                f"## NEW SKILL: {skill}\n\nFull SKILL.md:\n\n{file_at(path, head)}"
             )
         else:
             blocks.append(
                 f"## MODIFIED SKILL: {skill}\n\n"
-                f"Diff:\n\n{diff_for(path)}\n\n"
-                f"Current SKILL.md:\n\n{file_at(path, 'HEAD')}"
+                f"Diff:\n\n{diff_for(path, base, head)}\n\n"
+                f"Current SKILL.md:\n\n{file_at(path, head)}"
             )
     return "\n\n---\n\n".join(blocks)
 
 
-PROMPT_TEMPLATE = """You are writing a daily Slack digest of changes to a skills repo, for an audience of product designers.
+PROMPT_TEMPLATE = """A pull request just merged into the design-responsibilities-skills repo. Decide whether it's worth announcing to product designers in Slack.
 
-Below is what changed in the last 25 hours. For each item, decide if it's worth posting:
-
+Rules:
 - NEW skills: always include.
 - MODIFIED skills: include only if the change is substantive — frontmatter description change, new sections, behavior/trigger/usage shifts, meaningful new guidance. Skip typo fixes, formatting-only changes, whitespace, internal cleanup.
 
@@ -97,7 +88,7 @@ Rules for the summary:
 - Designer-relevance line should be concrete (not "this helps designers be more efficient")
 - Keep each summary under ~40 words
 
-Here are the changes:
+Here are the changes from the merged PR:
 
 ---
 
@@ -121,8 +112,9 @@ def ask_claude(context: str, api_key: str) -> dict:
     return json.loads(text)
 
 
-def format_slack(payload: dict) -> str:
-    lines = [f"*Skills update — {date.today().isoformat()}*", ""]
+def format_slack(payload: dict, pr_number: str, pr_title: str, pr_url: str) -> str:
+    header = f"*Skills update — <{pr_url}|PR #{pr_number}: {pr_title}>*"
+    lines = [header, ""]
     for b in payload["blocks"]:
         label = "*New:*" if b["type"] == "new" else "*Updated:*"
         lines.append(f"• {label} `{b['skill']}` — {b['summary']}")
@@ -135,25 +127,26 @@ def post_to_slack(webhook_url: str, text: str) -> None:
 
 
 def main() -> int:
-    anthropic_key = os.environ.get("ANTHROPIC_API_KEY")
-    slack_webhook = os.environ.get("SLACK_WEBHOOK_URL")
-    if not anthropic_key or not slack_webhook:
-        print("Missing ANTHROPIC_API_KEY or SLACK_WEBHOOK_URL env var.", file=sys.stderr)
+    env = os.environ
+    required = ["ANTHROPIC_API_KEY", "SLACK_WEBHOOK_URL", "BASE_SHA", "HEAD_SHA", "PR_NUMBER", "PR_TITLE", "PR_URL"]
+    missing = [k for k in required if not env.get(k)]
+    if missing:
+        print(f"Missing env vars: {missing}", file=sys.stderr)
         return 1
 
-    context = build_context()
+    context = build_context(env["BASE_SHA"], env["HEAD_SHA"])
     if not context:
-        print("No SKILL.md changes in window. Nothing to post.")
+        print("No SKILL.md changes in this PR. Nothing to post.")
         return 0
 
-    result = ask_claude(context, anthropic_key)
+    result = ask_claude(context, env["ANTHROPIC_API_KEY"])
     if not result.get("post"):
-        print("All changes classified as trivial. Nothing to post.")
+        print("Changes classified as trivial. Nothing to post.")
         return 0
 
-    text = format_slack(result)
+    text = format_slack(result, env["PR_NUMBER"], env["PR_TITLE"], env["PR_URL"])
     print(f"Posting to Slack:\n{text}")
-    post_to_slack(slack_webhook, text)
+    post_to_slack(env["SLACK_WEBHOOK_URL"], text)
     print("Posted.")
     return 0
 
