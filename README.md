@@ -20,6 +20,8 @@ The skills here help with things like:
 |---|---|
 | [design-companion](design-companion/SKILL.md) | A designer's read on UI built without one. Drop in a screenshot, PR, spec, or ticket and get lens-organized feedback with inline markers ([Fix] / [Discuss] / [Win] / [Pattern]), plus an optional paste-ready paragraph for PR/Slack and an annotated redline of the screenshot. |
 | [design-project-planner](design-project-planner/SKILL.md) | Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a calibration plus a steps-led plan, with an optional calendar-grounded shape of the week. For when you'd otherwise jump straight to pixels. |
+| [context-reminder](context-reminder/SKILL.md) | A quick "where am I in this work?" anchor — pitched at the goal and feature level, not the session play-by-play. Captures loose threads as they come up mid-flow ("oh that color is wrong", "don't let me forget Y") so passing thoughts don't get lost. Useful when juggling multiple sessions or coming back to a project after a meeting. |
+| [reflect](reflect/SKILL.md) | Five short modes for stepping back and looking at *how* you're working with Claude, not just *what* you're working on: `profile` (what Claude has learned about you), `session` (two-sided debrief of the work just done), `kickoff` (frame something new before starting), `tune` (preferences to add, features underused, token-heavy patterns), and `feedback` (review captured feedback and save what should stick). |
 
 ## Using a skill
 
@@ -30,6 +32,8 @@ git clone https://github.com/yahoo-central-design/design-responsibilities-skills
 cd design-responsibilities-skills
 ln -s "$(pwd)/design-companion" ~/.claude/skills/design-companion
 ln -s "$(pwd)/design-project-planner" ~/.claude/skills/design-project-planner
+ln -s "$(pwd)/context-reminder" ~/.claude/skills/context-reminder
+ln -s "$(pwd)/reflect" ~/.claude/skills/reflect
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/design-companion`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
