@@ -4,7 +4,7 @@ A growing library of Claude Code skills that help anyone take on **product desig
 
 ## Who this is for
 
-Engineers shipping UI without a designer. PMs scoping projects. User researchers turning findings into action. Content designers aligning copy with flow. Product designers who want to move faster. Product designers are a primary user, but the goal is to support the *work* of product design wherever it happens.
+Product designers who want to move more efficiently and effectively. Engineers shipping UI without a designer. PMs scoping projects. User researchers turning findings into action. Content designers aligning copy with flow. Product designers are a primary user, but the goal is to support the *work* of product design wherever it happens.
 
 The skills here help with things like:
 
