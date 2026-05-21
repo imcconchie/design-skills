@@ -1,6 +1,6 @@
 ---
 name: context-reminder
-description: A quick answer to "where am I in this work?" — pitched at the goal and feature level, not the session play-by-play. When the user comes back to a project (or switches context between meetings, sessions, or projects), surfaces the goal anchor first: what they set out to accomplish and where they are in reaching it. Optionally surfaces loose threads — fleeting thoughts captured mid-flow — in a small calm preview panel alongside Claude Code. Trigger on `/context-reminder` (no args = show anchor + offer preview of threads; `threads` = open preview of threads directly; `note <text>` or any other text = capture as a loose thread; `where <text>` = set the goal anchor; `clear` = reset). Also trigger proactively in conversation when the user says something sticky-note-shaped ("oh that color is wrong", "we need to come back to that", "I noticed X", "don't let me forget Y") — capture it immediately as a loose thread with a tiny inline confirmation. Especially useful for anyone running multiple Claude Code or Claude.ai sessions, switching between projects or meetings, or anyone who wants to capture thoughts without breaking their flow.
+description: A quick answer to "where am I in this work?" — pitched at the goal and feature level, not the session play-by-play. When the user comes back to a project (or switches context between meetings, sessions, or projects), surfaces the goal anchor first: what they set out to accomplish and where they are in reaching it. Optionally surfaces loose threads — fleeting thoughts captured mid-flow — in a small calm preview panel alongside Claude Code. Trigger on `/context-reminder` (no args = show anchor + offer preview of threads; `threads` = open preview of threads directly; `note <text>` or any other text = capture as a loose thread; `where <text>` = set the goal anchor; `clear` = reset). Also trigger proactively in conversation when the user says something loose-thread-shaped ("oh that color is wrong", "we need to come back to that", "I noticed X", "don't let me forget Y") — capture it immediately as a loose thread with a tiny inline confirmation. Especially useful for anyone running multiple Claude Code or Claude.ai sessions, switching between projects or meetings, or anyone who wants to capture thoughts without breaking their flow.
 ---
 
 # Context Reminder
@@ -88,7 +88,7 @@ You have <N> loose threads. Want to see a preview?
 ```
 
 - Omit the "Where you're at" block entirely if it's blank.
-- Omit the offer line if N = 0.
+- When N = 0, replace the offer line with: `No loose threads yet — drop notes in chat and I'll catch them.`
 
 ### Show step 2 — regenerate HTML, then confirm
 
@@ -106,7 +106,7 @@ If `preview_list` shows no `context-reminder` server running, start it with `mcp
 
 ## Proactive capture — the core behavior
 
-Sticky-note-shaped statements show up mid-conversation. Watch for shapes like:
+Loose-thread-shaped statements show up mid-conversation. Watch for shapes like:
 
 - *"Oh, that color is wrong"*
 - *"We should come back to that later"*
@@ -125,7 +125,7 @@ When you see one, **capture it immediately** with a tiny inline confirmation, th
 
 Don't ask *"Want me to park this?"* — by the time the user answers, the next thought has displaced it.
 
-The bar is **permissive but not noisy**: catch the sticky-note shapes (intentional and accidental), skip pure conversation. If you're genuinely unsure, ask in three words: *"Capture that?"*
+The bar is **permissive but not noisy**: catch the loose-thread shapes (intentional and accidental), skip pure conversation. If you're genuinely unsure, ask in three words: *"Capture that?"*
 
 **Also keep "Where you're at" current.** When the work moves forward — a decision lands, a milestone is reached, focus shifts — quietly update the line at the position/step level. The user shouldn't have to manage this.
 

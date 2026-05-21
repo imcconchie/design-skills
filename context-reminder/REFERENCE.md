@@ -27,7 +27,7 @@ That's the whole skill. It is intentionally tiny.
 
 ## Why loose threads must stay verbatim
 
-The loose threads section holds the user's jottings — the sticky-note thoughts they wanted to preserve. Capture them in **their own voice**, close to verbatim. Do not synthesize. Do not restructure. Do not editorialize. Do not add your own observations.
+The loose threads section holds the user's jottings — the fleeting thoughts they wanted to preserve. Capture them in **their own voice**, close to verbatim. Do not synthesize. Do not restructure. Do not editorialize. Do not add your own observations.
 
 - User says: *"the card spacing feels off on mobile"* → write exactly that.
 - User says: *"we should come back to the empty state later"* → write *"Come back to the empty state"* (light tense fix is fine; the substance is theirs).
@@ -44,7 +44,7 @@ The test: if a teammate read this without seeing the chat, would they understand
 Examples:
 
 - ✅ *"Figuring out the right empty state for the notification settings page"*
-- ✅ *"Calibrating the context-reminder skill down to a sticky-note replacement"*
+- ✅ *"Calibrating the context-reminder skill down to its loose-thread core"*
 - ❌ *"Implementing v2 of the settings module with refactored persistence layer"* (jargon)
 - ❌ *"Sprint 3, task 4.2: empty state designs"* (project-mgmt formality)
 
@@ -54,7 +54,7 @@ Examples:
 - **Do not add your own observations** as if they were the user's. If you noticed something during the work, that's your observation — not a captured note.
 - **Do not suggest "what's next."** This skill does not prescribe future work.
 - **Do not over-edit captured text.** Light tense corrections are fine; rephrasing is not. The user should recognize their own voice in the file.
-- **Do not capture every off-topic remark.** Only sticky-note-shaped statements. Random conversation is not for capture.
+- **Do not capture every off-topic remark.** Only loose-thread-shaped statements. Random conversation is not for capture.
 
 ## Future evolution
 
