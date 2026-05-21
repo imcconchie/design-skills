@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>context-reminder</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --ink: #1a1816;
+      --muted: #6b6660;
+      --accent: #c87560;
+      --line: #e8e4dd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1816;
+        --ink: #f5f1e8;
+        --muted: #9a9690;
+        --accent: #d99780;
+        --line: #2e2a25;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+      font-size: 14px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .frame { max-width: 480px; padding: 32px 28px 36px; }
+    .header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
+    .project { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .project::before { content: "📌 "; filter: saturate(0.7); }
+    .updated { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    h2 { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 10px 0; }
+    .goal { font-size: 16px; line-height: 1.5; color: var(--ink); margin-bottom: 28px; }
+    .anchor { font-size: 16px; line-height: 1.5; color: var(--ink); margin-bottom: 32px; }
+    .anchor.empty { color: var(--muted); font-style: italic; }
+    .threads { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .threads li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: flex-start; }
+    .date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; padding-top: 3px; width: 56px; }
+    .thread-text { flex: 1; color: var(--ink); }
+    .empty { color: var(--muted); font-style: italic; padding: 14px 0; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="header">
+      <div class="project">context</div>
+      <div class="updated">updated {{relative_time}}</div>
+    </div>
+
+    <h2>Goal</h2>
+    <div class="goal">{{goal}}</div>
+
+    <h2>Where you're at</h2>
+    <div class="anchor {{anchor_class}}">{{anchor}}</div>
+
+    <h2>Loose threads</h2>
+    {{threads_html}}
+  </div>
+</body>
+</html>
