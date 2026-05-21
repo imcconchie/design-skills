@@ -1,0 +1,26 @@
+name: Skills update to Slack
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  digest:
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install anthropic==0.* requests
+      - run: python .github/scripts/skills_digest.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          PIN_URL: ${{ secrets.PIN_URL }}
