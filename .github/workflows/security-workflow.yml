@@ -1,0 +1,67 @@
+name: "Centralized Paranoids Security Workflow"
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  push:
+    branches:
+      - '**'
+  workflow_call:
+    inputs:
+      skip-dependency-review:
+        required: false
+        type: boolean
+        default: false
+        description: "Whether to skip dependency review or not"
+
+      skip-iac-sast-scanning:
+        required: false
+        type: boolean
+        default: false
+        description: "Whether to skip IAC SAST scanning or not"
+
+permissions:
+  pull-requests: write # This is required to post comments on PRs
+  contents: write
+  security-events: write
+  actions: read # https://github.com/github/codeql-action/issues/2117
+
+jobs:
+  dependency-review:
+    if: ${{ (inputs.skip-dependency-review == false) && (github.event_name == 'pull_request')}}
+    name: Dependency Review
+    runs-on: yahoo-enterprise-alma9-x86
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: "Dependency Review"
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
+        with:
+          # Possible values: "critical", "high", "moderate", "low"
+          fail-on-severity: high
+
+          # Enable the reporting of the review summary as a comment in the pull request only on failure. Possible values: "always", "on-failure", "never"
+          comment-summary-in-pr: on-failure
+
+          # Block the pull request on these licenses (optional)
+          # This list is provided by the OSPO team and the list of licenses denied can be found at https://docs.google.com/document/d/13gNmqRVbwEAomNfVgY7N_4vX91gK2xY91gVDAbWMQ7A/edit
+          deny-licenses: AGPL-1.0-or-later, EUPL-1.0, EUPL-1.1, EUPL-1.2, OSL-1.0, OSL-1.1, OSL-2.0, OSL-2.1, OSL-3.0
+
+  iac-sast:
+    # This job will run only on PRs and pushes to the default branch.
+    # We are using github.ref_name to check if the event is on the default branch.
+    # Currently there is no easy way to know default branch before the workflow starts.
+    # ref: https://github.com/orgs/community/discussions/64921
+    # We may see skipped runs on push in PR builds. This is expected.
+    if: >
+        inputs.skip-iac-sast-scanning == false  &&
+        (github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch)
+    name: IAC SAST Scanning
+    runs-on: yahoo-enterprise-alma9-x86
+    steps:
+      # yahoo-paranoids/actions/iac-sast action checks out code and runs IAC SAST scanning
+      - name: "IAC SAST Scanning"
+        uses: yahoo-paranoids/actions/iac-sast@2d9510a2f77cd35a1385a06f261f6b244f1e681f # v1.1.32
