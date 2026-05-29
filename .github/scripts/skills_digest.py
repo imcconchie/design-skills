@@ -143,27 +143,33 @@ def post_to_slack(webhook_url: str, text: str) -> None:
     r.raise_for_status()
 
 
+def env_clean(name: str, default: str = "") -> str:
+    """Read an env var and strip whitespace. GitHub Secrets sometimes carry a
+    trailing newline from pasted values, which corrupts HTTP headers and URLs."""
+    return os.environ.get(name, default).strip()
+
+
 def main() -> int:
-    env = os.environ
     required = ["ANTHROPIC_API_KEY", "SLACK_WEBHOOK_URL", "BASE_SHA", "HEAD_SHA", "REPO_URL"]
-    missing = [k for k in required if not env.get(k)]
+    values = {k: env_clean(k) for k in required}
+    missing = [k for k, v in values.items() if not v]
     if missing:
         print(f"Missing env vars: {missing}", file=sys.stderr)
         return 1
 
-    context = build_context(env["BASE_SHA"], env["HEAD_SHA"])
+    context = build_context(values["BASE_SHA"], values["HEAD_SHA"])
     if not context:
         print("No SKILL.md changes in this PR. Nothing to post.")
         return 0
 
-    result = ask_claude(context, env["ANTHROPIC_API_KEY"])
+    result = ask_claude(context, values["ANTHROPIC_API_KEY"])
     if not result.get("post"):
         print("Changes classified as trivial. Nothing to post.")
         return 0
 
-    text = format_slack(result, env["REPO_URL"], env.get("PIN_URL", ""))
+    text = format_slack(result, values["REPO_URL"], env_clean("PIN_URL"))
     print(f"Posting to Slack:\n{text}")
-    post_to_slack(env["SLACK_WEBHOOK_URL"], text)
+    post_to_slack(values["SLACK_WEBHOOK_URL"], text)
     print("Posted.")
     return 0
 
