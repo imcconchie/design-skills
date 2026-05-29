@@ -116,4 +116,4 @@ Maintainers re-review every skill in this repo **monthly** — catching broken t
 
 ## Questions
 
-Open an issue, ping the maintainer, or drop into `#Design-News` on Slack.
+Open an issue, ping the maintainer, or drop into `#design-newsgroup` on Slack.
