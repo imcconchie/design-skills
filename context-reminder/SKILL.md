@@ -90,19 +90,24 @@ You have <N> loose threads. Want to see a preview?
 - Omit the "Where you're at" block entirely if it's blank.
 - When N = 0, replace the offer line with: `No loose threads yet — drop notes in chat and I'll catch them.`
 
-### Show step 2 — regenerate HTML, then confirm
+### Show step 2 — regenerate HTML, then show deferentially
 
-Run the render script — it reads the current markdown and writes the HTML fresh each time:
+Always start by regenerating the HTML — it reads the current markdown and writes fresh each time:
 
 ```
 python3 ~/.claude/skills/context-reminder/scripts/render.py <session-id>
 ```
 
-Then confirm in one line: `Previewing <N> loose threads.`
+This is cheap and touches no panel. **Always regenerate** — don't assume the existing HTML is current.
 
-The preview is served by a `context-reminder` server in `~/.claude/launch.json` (`python3 -m http.server 8081`, cwd `~/.claude/contexts`). The render script writes the session HTML *and* mirrors it to `index.html` so the panel at `http://localhost:8081/` always shows the latest render. **Always regenerate** — don't assume the existing HTML is current.
+**Now decide how to show it — the preview panel is not yours by default.** Run `preview_list` and check for *any other* running server (a project dev server / local webview, anything that isn't named `context-reminder`):
 
-If `preview_list` shows no `context-reminder` server running, start it with `mcp__Claude_Preview__preview_start` (name: `context-reminder`).
+- **If another server is running →** do NOT start or focus the context-reminder panel. Taking the panel would yank the user away from their project webview, and the leftover preview then lingers there and has to be cleared out by hand. Instead, **print the loose threads inline in chat** as a plain list (date + text, one per line) and stop. Don't touch any `preview_*` tool.
+- **If no other server is running →** the panel is free, so showing it is safe. If `preview_list` shows no `context-reminder` server, start one with `mcp__Claude_Preview__preview_start` (name: `context-reminder`). Then confirm in one line: `Previewing <N> loose threads.`
+
+The panel server is the `context-reminder` config in `~/.claude/launch.json` (`python3 -m http.server 8081`, cwd `~/.claude/contexts`). The render script writes the session HTML *and* mirrors it to `index.html`, so `http://localhost:8081/` always shows the latest render.
+
+**Teardown:** the context-reminder panel is transient. When the user shifts to project work that needs the preview panel (a dev server / local webview comes up), stop the `context-reminder` server with `preview_stop` so it doesn't linger in the panel. The context file itself persists on disk regardless — only the panel server goes away.
 
 ## Proactive capture — the core behavior
 
