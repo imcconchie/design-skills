@@ -1,0 +1,23 @@
+{
+  "skill_name": "weekly-update",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "It's Friday, can you put together my weekly update and add it to the team deck?",
+      "expected_output": "Gathers the week from sessions/Linear/Figma, drafts a one-slide summary (name, projects, 3-5 outcome bullets, 1-2 visuals), shows it for confirmation, then upserts a slide into the shared deck and returns the deck URL.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "wrap up what I did this week — I was mostly heads-down in Figma on the notifications work so it might not all be in my sessions",
+      "expected_output": "Pulls what it can automatically, but leans on the Confirm step to surface the Figma work that wasn't auto-captured; draft reflects the person's additions before posting.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to set up the weekly update deck for our team for the first time and post my own update into it",
+      "expected_output": "Detects empty deck_id in config.json, creates the deck, writes deck_id/deck_url back, shares it with the lead/team, instructs committing config.json, then posts the person's slide under the current week's section.",
+      "files": []
+    }
+  ]
+}
