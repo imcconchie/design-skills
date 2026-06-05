@@ -51,9 +51,24 @@ The prototype/other link is one of the most valuable parts of a slide, and a lin
 3. **Then resolve the image, preferring to derive it from a link** (a Figma file → export a frame; a live prototype → screenshot it) before asking the person for one.
 4. **Check both slots on every slide.** Image and prototype link are both actively sought; either may end up empty, but neither is skipped.
 
-## Prototype link styling (important)
+## Prototype link — label & styling
 
-When you attach the URL to the `wu:proto-link` text, **keep the text black** — do *not* let it flip to the default link-blue. Underline is fine. Set the link with `foregroundColor` held to the template's dark color **and** `underline` explicitly, rather than letting the link inherit default link styling.
+**The label names *where the link goes*, not the word "prototype."** When a link is added, set the button text to lean on the host product:
+
+| Link points to | Label |
+|---|---|
+| GitHub | `View in GitHub` |
+| Figma | `View in Figma` |
+| Google Doc | `View in Docs` |
+| Google Slides | `View in Slides` |
+| Google Sheet | `View in Sheets` |
+| other host | `View in {Product}` — lean on the product name |
+
+**`View Prototype`** is the exception: use it when the link is *more than a page* — an interactive prototype hosted somewhere (a product/deploy URL like a Vercel app) or a repo that runs as a clickable prototype. We may not need it yet, but it's logged here as the rule so it's ready when a real prototype link shows up.
+
+**Styling:** the label stays **black (`#000000`)** and **underlined** — it must *not* flip to default link-blue. Set the link, the black color, and the underline all explicitly.
+
+**To fill:** replace the placeholder text ("Prototype link") with the computed label using the in-place method (so the template's font/size carry over), then apply the link + black + underline over it. When there's no link, hide the button (delete its top-level group).
 
 ## Images — never fabricated
 

@@ -118,18 +118,21 @@ slides.batchUpdate({ presentationId, requests: [
 
 If no image resolves, **leave the gray block and prompt the person** — do not fabricate or stand one in.
 
-**Prototype link — keep the text black.** The `wu:proto-link` tag sits on the **text leaf inside a nested button group** (`group → group → [pill, text]`). To attach the link, set it on that text run, and **explicitly hold the color + underline** so it does *not* flip to default link-blue:
+**Prototype link — host-based label, kept black.** The `wu:proto-link` tag sits on the **text leaf inside a nested button group** (`group → group → [pill, text]`). When a link is added:
+
+1. **Set the label from the host** — in-place replace the placeholder "Prototype link" so the font/size carry over: `View in GitHub` / `View in Figma` / `View in Docs` / `View in Slides` / `View in {Product}`, or `View Prototype` for an interactive prototype (a deploy/product URL, or a repo that runs as a clickable prototype). Full label rule in template-rules.md.
+2. **Apply the link + black (`#000000`) + underline** over the label, explicitly, so it does *not* flip to link-blue:
 
 ```
 { updateTextStyle: { objectId: "<wu:proto-link text leaf>",
     textRange: { type: "ALL" },
-    style: { link: { url: "<prototype url>" },
-             foregroundColor: { opaqueColor: { themeColor: "DARK1" } },
+    style: { link: { url: "<url>" },
+             foregroundColor: { opaqueColor: { rgbColor: { red: 0, green: 0, blue: 0 } } },
              underline: true },
     fields: "link,foregroundColor,underline" } }
 ```
 
-If the project has **no** link, hide the button by deleting the **top-level group** (not just the text leaf). By default keep it — the prototype link is one of the most valuable parts of the slide.
+If the project has **no** link, hide the button by deleting the **top-level group** (not just the text leaf). By default keep it — the link is one of the most valuable parts of the slide.
 
 **Drive upload** for a screenshot/export:
 
