@@ -22,6 +22,7 @@ The skills here help with things like:
 | [design-project-planner](design-project-planner/SKILL.md) | Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a calibration plus a steps-led plan, with an optional calendar-grounded shape of the week. For when you'd otherwise jump straight to pixels. |
 | [context-reminder](context-reminder/SKILL.md) | A quick "where am I in this work?" anchor — pitched at the goal and feature level, not the session play-by-play. Captures loose threads as they come up mid-flow ("oh that color is wrong", "don't let me forget Y") so passing thoughts don't get lost. Useful when juggling multiple sessions or coming back to a project after a meeting. |
 | [reflect](reflect/SKILL.md) | Five short modes for stepping back and looking at *how* you're working with Claude, not just *what* you're working on: `profile` (what Claude has learned about you), `session` (two-sided debrief of the work just done), `kickoff` (frame something new before starting), `tune` (preferences to add, features underused, token-heavy patterns), and `feedback` (review captured feedback and save what should stick). |
+| [weekly-update](weekly-update/SKILL.md) | Builds your weekly status update from the week's work (past sessions, Linear, Figma), shows it to you to confirm and add anything missed, then appends one clean slide to a shared team deck that rolls up to leadership. Built so a whole team can each run it and the deck assembles itself — with optional scheduling to auto-post each week. |
 
 ## Using a skill
 
@@ -34,6 +35,7 @@ ln -s "$(pwd)/design-companion" ~/.claude/skills/design-companion
 ln -s "$(pwd)/design-project-planner" ~/.claude/skills/design-project-planner
 ln -s "$(pwd)/context-reminder" ~/.claude/skills/context-reminder
 ln -s "$(pwd)/reflect" ~/.claude/skills/reflect
+ln -s "$(pwd)/weekly-update" ~/.claude/skills/weekly-update
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/design-companion`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
