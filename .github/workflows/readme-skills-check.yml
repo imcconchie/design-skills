@@ -1,0 +1,23 @@
+name: README skills check
+
+# Fails a pull request if a skill folder isn't listed in the README,
+# so the skill list can't silently drift out of date. No secrets, no
+# API key -- it only reads files.
+
+on:
+  pull_request:
+    paths:
+      - "*/SKILL.md"
+      - "README.md"
+      - ".github/scripts/check_readme_skills.py"
+      - ".github/workflows/readme-skills-check.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/scripts/check_readme_skills.py

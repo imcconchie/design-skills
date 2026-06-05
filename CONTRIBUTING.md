@@ -99,12 +99,13 @@ Aim for evals that cover the typical case, an edge case, and at least one case w
 
 1. **Branch off `main`**: `git checkout -b add-<skill-name>` (or `update-<skill-name>` for changes)
 2. **Add your skill folder** with `SKILL.md` (and `evals/` if applicable)
-3. **Open a PR.** In the description:
+3. **List it in the README** — add a row to the Skills table and a line to the install block. A PR check (`README skills check`) will fail if a skill folder isn't listed, so do this before opening the PR. To check locally: `python3 .github/scripts/check_readme_skills.py`
+4. **Open a PR.** In the description:
    - The product design responsibility this skill covers
    - The trigger and non-trigger conditions
    - How you've validated it — link to evals, or paste a couple of worked examples
    - Anything you considered and rejected (helps reviewers understand the design)
-4. **A maintainer reviews against the checklist above.** Most rejections come from skills failing the **responsibility test** — the skill is good but team- or repo-specific. We can usually suggest where it should live instead.
+5. **A maintainer reviews against the checklist above.** Most rejections come from skills failing the **responsibility test** — the skill is good but team- or repo-specific. We can usually suggest where it should live instead.
 
 ## Updating an existing skill
 
