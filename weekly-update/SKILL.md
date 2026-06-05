@@ -29,6 +29,9 @@ This skill leans on MCP tools whose exact IDs differ from person to person (Goog
 - Past sessions → `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__search_session_transcripts` (stable IDs)
 - Linear → `mcp__linear-server__*` (stable IDs)
 - Figma → `mcp__plugin_figma_figma__*` and `mcp__figma-console__*` (stable IDs)
+- Slack → search `"slack"` (`slack_search_*` for the person's own posts, `slack_read_thread`)
+- Google Calendar → search `"calendar events"` (`calendar-events-list`) — anomalies only, not meeting lists
+- Google Docs / Sheets → search `"docs documents"` and `"sheets"` to read a doc's contents and classify it
 - Screenshots of a running prototype → the `preview_*` tools
 
 If a category's tools aren't connected for this person, skip that source quietly and lean harder on the Confirm step. A missing source is not an error.
@@ -45,7 +48,11 @@ Then pull from each available source in parallel:
 
 **Figma** — Figma has no clean "files I touched this week" query, so do what's available: `figma_list_open_files` / `figma_list_slides` to see what's currently open, and capture file/frame URLs for anything clearly part of this week's work. Don't over-reach here; the Confirm step catches what you miss.
 
-**Don't pull the calendar or email.** Meetings aren't the story — what got designed and shipped is.
+**Slack** — the person's own posts in the week (public channels, skip DMs): progress they narrate in their own words, and links they dropped to docs/Figma — a posted link both flags what matters and points you at the artifact. Not a time signal — use it for narrative and corroboration.
+
+**Google Drive (Docs / Slides / Sheets)** — docs they created or last-edited this week; read enough of each to classify it (strategy doc, PRD, spec, deck). See gathering.md for what "heavily edited" means in practice, since there's no dwell-time signal in the API.
+
+**Calendar — anomalies only, never email.** Don't list meetings; the recurring cadence isn't the story. *Do* scan for the unusual blocks — a long working session, a brainstorm, an offsite — because event durations are the one real "time spent" signal of where the week actually went. Email stays off-limits.
 
 See [references/gathering.md](references/gathering.md) for the specific queries and filters.
 

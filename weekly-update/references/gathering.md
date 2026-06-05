@@ -39,6 +39,36 @@ Figma has no global "files I edited this week" endpoint, so keep this light:
 
 Don't guess at Figma activity you can't see — the Confirm step is where the person adds the Figma work that didn't surface.
 
+## Slack
+
+Not a time signal — Slack is for **narrated progress** and **pointers to artifacts**.
+
+1. `slack_search_*` for messages **authored by the person** within the range. **Public channels only — skip DMs** (privacy + noise).
+2. Two things to pull out:
+   - **Progress they put in their own words** — "shipped the empty states", "sent the spec to eng", "kicked off the audit". Often the cleanest statement of what moved.
+   - **Links they dropped** — people post the strategy doc / PRD / Figma file in Slack. A posted link is a strong signal that artifact matters this week; follow it into the Drive / Figma steps. A doc that's *both* heavily edited and linked in Slack is almost certainly a real highlight.
+
+## Calendar — anomalies only
+
+This narrowly reverses the old "never touch the calendar" rule. We are **not** listing meetings.
+
+1. `calendar-events-list` for the week.
+2. **Drop the recurring / standing cadence** — daily standups, weekly team meetings, 1:1s. That rhythm isn't the story.
+3. Surface only the **out-of-the-norm blocks**: long one-offs (roughly ≥ 90 min) and titles that signal deep work — "working session", "brainstorm", "workshop", "offsite", "jam", "focus". These mark where real time went.
+4. Event **durations are the one true time-spent signal** we have across all sources — weight them accordingly.
+5. **Still never pull email.**
+
+## Google Drive — Docs, Slides, Sheets
+
+What artifacts the person built or advanced this week.
+
+1. `drive-files-list` filtered to files the person owns or last modified, with `modifiedTime` (and/or `createdTime`) in the range. Cover Docs, Slides, and Sheets.
+2. **What "created or heavily edited this week" means in practice** — there is **no dwell-time / minutes-in-doc** field in the API, so this is a proxy, not a measurement:
+   - **Created** = `createdTime` falls in the week (a brand-new doc they started).
+   - **Edited** = `modifiedTime` in the week **and** the person is the `lastModifyingUser`.
+   - **"Heavily"** = take the created/edited set, then **read the doc and classify it** — Strategy doc? PRD? Spec? Research synthesis? Deck? — and judge substance from the content (a one-line note is not a highlight; an evolving PRD is). *If* the Drive revisions API turns out to be reachable, a count of revisions-in-the-week is a stronger "heavily" measure — use it when present, but don't depend on it.
+3. The classification *is* the highlight ("Developed the Q3 strategy doc"), and it corroborates the Slack and Calendar signals.
+
 ## Merging
 
 Produce a small structured summary before drafting:
