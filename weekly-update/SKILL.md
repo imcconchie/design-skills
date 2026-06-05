@@ -31,9 +31,11 @@ This skill leans on MCP tools whose exact IDs differ from person to person (Goog
 - Figma → `mcp__plugin_figma_figma__*` and `mcp__figma-console__*` (stable IDs)
 - Screenshots of a running prototype → the `preview_*` tools
 
-If a category's tools aren't connected for this person, skip that source quietly and lean harder on the Confirm step. A missing source is not an error.
+If a category's tools aren't connected, **don't skip it silently** — name it in the preflight check (see Phase 1) so the person can connect it or tell you to proceed without it. A missing source isn't an *error*, but it shouldn't be *invisible* either: a thin gather is usually a disconnected tool, not a quiet week.
 
 ## Phase 1: Gather
+
+**Preflight — check connections out loud.** Before gathering, look at which sources are actually connected and say so in one honest line, e.g. *"I can see Sessions + Linear. Figma and Slides aren't connected — want to connect them first, or should I lean on your input for those?"* The gather is only as good as what's connected, so surface the gap rather than working around it quietly, and wait for the person's call before proceeding. On a **scheduled/unattended run** there's no one to answer in the moment — so this same check runs *earlier* as a connection sweep (see [Scheduling](#scheduling-and-running-early)).
 
 Figure out the week's date range first. The **current week** runs Monday through today (or through Friday if today is the weekend). Compute it from the system date and remember it as the *week key* (the Monday's date, e.g. `2026-06-01`) — you'll need it to label and de-duplicate the slide.
 
@@ -69,6 +71,8 @@ Try hard to source a visual before settling for a text-only week. Write the draf
 
 The deck is a **work-in-progress draft**, not the leadership presentation. The lead curates it before reading it out to leadership, so there's always a human between the WIP deck and execs actually seeing it. That curation step is what lets designers post freely while managers stay gated.
 
+**First check `config.gate_all`.** If it's `true`, *everyone* is gated regardless of role: follow the **Manager** path below for every person — always show a full preview and post nothing until they explicitly approve, and on scheduled/unattended runs hold the draft and ping for review rather than auto-posting. This is a temporary team-wide setting (it's there while the skill is being hardened); when it's `false` or absent, use the per-person role logic below.
+
 Look up the person in `config.json` (match by name/email) to get their **role**. Two modes:
 
 **Designer → light review, posting is automatic.**
@@ -103,6 +107,8 @@ When done, give the person the **deck URL** and a one-line confirmation of what 
 The skill is meant to run **automatically every Friday at 12:00 in the person's local time**, so their slide is there whether or not they remember (or are around). This is a per-person schedule — each teammate sets up their own, in their own timezone, because the run needs *their* sessions, Linear, and Figma.
 
 **Setting up the weekly schedule.** When someone asks to turn on the auto-run (or runs the skill for the first time), offer to create the recurring task using the environment's scheduling tools: fire `weekly-update` every Friday at noon, in their timezone (from `config.json` member entry, or ask once). The scheduled run is **unattended**, so it follows the unattended paths in Phase 3 — designers post the draft; managers hold it.
+
+**Connection sweep (the unattended version of the preflight check).** *[Planned — pairs with the scheduled run.]* Because nobody's present to answer a connection prompt on a scheduled run, the same check runs **~30 minutes before** the real run as a separate sweep: it wakes/verifies the person's MCP sources (Sessions, Linear, Figma, Slides) and, if something's still down, pings them so there's a window to connect it before the update fires. While `gate_all` is on this is belt-and-suspenders — a failed sweep just yields a thinner draft that's *held* for review, never auto-posted — but it's what keeps unattended runs from quietly missing a whole tool's worth of work once auto-posting is back on.
 
 **Running early (the PTO case).** Anyone can run the skill any day — heading out Thursday, run it Wednesday and edit your slide while you're here. Nothing special is needed; it drafts and posts (or, for managers, gates) exactly as normal.
 
