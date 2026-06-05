@@ -12,7 +12,7 @@ The whole point is **automation with light oversight**: the person should spend 
 The skill runs in four phases:
 
 1. **Gather** — pull the week's work from the person's tools (past Claude sessions, Linear, Figma). Auto-discover as much as you can.
-2. **Draft** — turn it into one slide's worth of content: name, project(s), what moved, 1–2 visuals.
+2. **Draft** — shape the week into **one slide per project**: project name, what moved, a link, an image.
 3. **Confirm** — show the draft, ask once for additions/fixes. This is the oversight step. Some work (Claude.ai chats, pure-Figma days) won't show up in the gather — the person backfills it here.
 4. **Post** — upsert their slide into the shared Google Slides deck.
 
@@ -49,21 +49,21 @@ Then pull from each available source in parallel:
 
 See [references/gathering.md](references/gathering.md) for the specific queries and filters.
 
-## Phase 2: Draft the slide — visuals first
+## Phase 2: Draft — one slide per project, links first
 
-**Show, don't tell.** A weekly update leads with images; text is the fallback. So shape the week into a few **highlights**, and for each one find the strongest **visual** — that's what drives which template gets used in Phase 4.
+Each project the person worked on becomes **its own slide**. So shape the week into **projects** (strongest first — weight by where time actually went), and for each one capture a small block:
 
-For each highlight capture:
-- **Title** — a short bold line ("Weekly-update skill").
-- **Description** — one plain sentence of what it is / what moved.
-- **Visual** — a Figma frame, prototype screenshot, or other image (see image sources in [references/template-rules.md](references/template-rules.md)), and whether it links to / embeds a **prototype**.
-- **Prototype link** — if there's a clickable prototype.
+- **Project** — the project name, inferred from the gather.
+- **Body** — a plain-language paragraph of what moved on it this week.
+- **Prototype / other link** — resolve this *first*. While gathering, watch for obvious project links (a Figma prototype, a Vercel/deploy URL, a PR) and **auto-attach** them; a link is also the route to an image, so it comes before the image.
+- **Image** — a *real* visual, ideally **derived from the link** (Figma frame export, prototype screenshot). **Never fabricate one.** If none can be sourced, that becomes a prompt at the confirm step — the slide keeps its placeholder rather than a stand-in.
 
-Also capture, for the header on every slide:
-- **Team** — the person's squad (from the Newsgroup Design Onboarding doc; Jasmine & Iain → Newsgroup Design).
+Also, for the header on every slide:
+- **Squad** — from the person's `config.json` entry (team stays "Design Newsgroup").
 - **Name** — First Last.
+- **Week** — the **Friday** date, formatted `MMM D, YYYY`.
 
-Try hard to source a visual before settling for a text-only week. Write the draft as a small structured block (team, name, week, highlights[{title, description, visual, proto-link}]) — Phase 4 uses the visual count + prototype flags to pick the template.
+Write the draft as one block per project: `{project, body, link, image, squad, name, week}`. The full slot map, the links-first logic, the never-fabricate-image rule, and prototype-link styling all live in [references/template-rules.md](references/template-rules.md).
 
 ## Phase 3: Review — and how much of a gate it is depends on the person's role
 
@@ -82,7 +82,7 @@ Managers' work skews sensitive and higher-altitude (decisions, unblocking, steer
 - If it's unattended/scheduled and they're absent, **do not post** — hold the draft. An empty slot is the correct, safe outcome for sensitive work.
 - When unsure whether something is shareable, leave it *out* of the draft and flag it, rather than posting and hoping they catch it.
 
-In both modes, confirm visuals before attaching — make sure a screenshot or Figma link is the right one and safe to show.
+In both modes, confirm the **prototype link** and any **image** before attaching — make sure each is the right one and safe to show.
 
 ## Phase 4: Post to the shared deck
 
@@ -92,11 +92,11 @@ The deck must look like it came from Central Design, since a lead presents it. T
 
 1. **Read `config.json`.** If it has a `deck_id`, use it.
 2. **If `deck_id` is empty (first run ever):** copy the brand template (`drive.copy` from `config.brand_template_id`), strip its example slides down to a clean cover, retitle it, write the new `deck_id` and `deck_url` back into `config.json`, and tell the person to commit `config.json` so teammates share the same deck. Share the deck with the lead and team (see recipes).
-3. **Pick the template and fill it — don't build slides from scratch.** The deck holds a library of designer-made template slides. Based on the draft (how many visuals, whether any link to a prototype, or one big moment, or no visual), select the right template **by kind** and fill it. The full ruleset — selection table, week assembly (reverse-chronological, `divider` opens each week and `closer` ends it), the team+name header, image masking, and image sources — is in **[references/template-rules.md](references/template-rules.md)**. The mechanics (duplicate → find slots by alt-text tag → `replaceImage` → set text) are in [references/slides-recipes.md](references/slides-recipes.md).
-4. **Place it in the right week block, never clobbering hand-edits.** Weeks run newest-first. Each person gets one content slide per week; the skill stamps every slide it writes (fingerprint in speaker notes). On a re-run: unchanged → refresh; hand-edited → don't overwrite, ask first (and on an unattended run, leave it). A `locked` slide is skipped entirely.
-5. **Visuals need a reachable URL.** A `preview_screenshot` or Figma export must be uploaded to Drive (link-readable) before `replaceImage` can place it. Rounded corners are preserved by the template's pre-masked placeholders (see template-rules.md).
+3. **Fill one `kind=project` slide per project — don't build slides from scratch.** There's a single content template, tagged `wu:template kind=project`; duplicate it once per project and fill its tagged slots — `wu:squad`, `wu:week`, `wu:project`, `wu:body`, `wu:name`, `wu:image:1`, `wu:proto-link` — using the in-place text method so styling carries over. The full ruleset (slot map, **links-first**, **never-fabricate-images**, **prototype-link kept black**, the **gray-block-delete-on-image** mechanic, and image-source priority) is in **[references/template-rules.md](references/template-rules.md)**; the exact API calls are in **[references/slides-recipes.md](references/slides-recipes.md)**.
+4. **Place the slides in the right week block, never clobbering hand-edits.** Weeks run newest-first: `divider → that week's project slides (everyone's) → closer`. Each project gets a deterministic id `wk_<week_key>_<firstname>_<project-slug>`; the skill stamps every slide (fingerprint in speaker notes). On a re-run: unchanged → refresh; hand-edited → don't overwrite (ask on an interactive run, leave it on an unattended one); a `locked` slide is skipped entirely.
+5. **A real image needs a reachable source, and we never stand one in.** Place an image only if it resolves to a direct URL or a Drive file (a `preview_screenshot` or Figma export is uploaded to Drive first). Drop it into the gray block's bounds with `createImage`, then delete the gray block. If no image resolves, **leave the placeholder and prompt** — don't fabricate.
 
-When done, give the person the **deck URL** and a one-line confirmation of what was posted (e.g. "Added your slide to this week's section").
+When done, give the person the **deck URL** and a one-line confirmation of what was posted (e.g. "Added 3 project slides to this week's section").
 
 ## Scheduling and running early
 

@@ -48,72 +48,48 @@ From the response, collect:
 ### Pick layouts by name
 
 Layout `objectId`s change when the template is copied, so match by **`displayName`** at runtime. The template's confirmed layouts (full list in [brand.md](brand.md)):
-- **Weekly divider** → `Primary Title Slide  - small, purple`.
-- **Person slide (default)** → `Content, Title and Text Content (2 Columns)` — title + bullets in one column + visual in the other.
-- **Person slide, text only** → `Content, Title and Text Content`.
+- **Cover / one-off title slides** → `Primary Title Slide  - small, purple`.
+- **Content slides are not built from a layout** — they're filled copies of the `wu:template kind=project` template (see §4), and the divider/closer are filled copies of their templates (see §3).
 - **Avoid** anything named "DO NOT USE" and `TEMPLATE Asset Slide`.
 
 Capture the chosen layout `objectId`s from `slides.get` before creating slides. If you can't confidently match a layout by name, fall back to a `Blank [Light]` layout and style text boxes per brand.md — but prefer the named layouts.
 
-## 3. Week section slide (one per week)
+## 3. Week block (divider + closer)
 
-Use a deterministic id: `section_<week_key with dashes>` → e.g. `section_2026_06_01`.
+Each week is a block: **`divider` → that week's project slides → `closer`.** The divider and closer are existing **templates** in the library (tagged `wu:template kind=divider` / `kind=closer`) — duplicate them, don't build from a layout.
 
-If it doesn't exist yet, create it from the template's section layout:
+For a new week: duplicate the `divider` template (deterministic id `divider_<week_key>`), set its title to the week's **Friday date** (`MMM D, YYYY`) with the in-place fill, and duplicate the `closer` template to sit after the project slides. Weeks run **newest-first**: insert the new week's block right after the cover, pushing older weeks down. Use `updateSlidesPosition` to order the divider → project slides → closer.
 
-```
-slides.batchUpdate({ presentationId, requests: [
-  { createSlide: {
-      objectId: "section_2026_06_01",
-      slideLayoutReference: { layoutId: "<section layout objectId from slides.get>" }
-  }}
-]})
-```
+## 4. Fill a project slide (duplicate the template)
 
-Then place the title text. A created slide's placeholder shapes come back from a follow-up `slides.get`; insert text into the title placeholder with `insertText`, or create a text box explicitly (see person-slide recipe). Title text: `Week of {Month D, YYYY}`.
+There's **one content template**, tagged `wu:template kind=project`. Find it by reading the library slides' speaker notes; duplicate it **once per project**.
 
-Order matters: new weeks should read top-to-bottom newest-or-oldest per the team's preference. Default to appending new weeks at the end (chronological). `updateSlidesPosition` can reorder if needed.
+Per-project deterministic id: `wk_<week_key>_<firstname>_<project-slug>` → e.g. `wk_2026_06_01_jasmine_weekly-update-skill`. **If it already exists** (re-run): delete first, then recreate — subject to the hand-edit check in 4b.
 
-## 4. Upsert a person's slide
-
-Deterministic id: `wk_<week_key with dashes>_<firstname lowercased>` → e.g. `wk_2026_06_01_jasmine`.
-
-**If it already exists** (person is re-running): delete it first, then recreate, so content is fully refreshed without duplicates:
+**Duplicate, remapping the slots you'll fill** (object ids must be ≥ 5 chars; alt-text tags also survive duplication, so you can find slots by tag instead of remapping):
 
 ```
 slides.batchUpdate({ presentationId, requests: [
-  { deleteObject: { objectId: "wk_2026_06_01_jasmine" } }
+  { duplicateObject: { objectId: "<template kind=project>", objectIds: {
+      "<template>":      "wk_2026_06_01_jasmine_proj1",
+      "<wu:squad el>":   "p1_squad",
+      "<wu:week el>":    "p1_week",
+      "<wu:project el>": "p1_project",
+      "<wu:body el>":    "p1_body",
+      "<wu:name el>":    "p1_name" } } }
 ]})
 ```
 
-**Create the slide** from the template's content/title layout so it inherits brand fonts and colors. If the layout's placeholders are awkward to target, you can still add your own text boxes on top (shown below). Prefer filling the layout's placeholders when they map cleanly to title/body.
+`duplicateObject` inserts each copy **right after the source**, so several copies land in reverse order. For `updateSlidesPosition`, either list slides in their **current** presentation order, or move them **one at a time** into the week block.
 
-**After creating, read the slide's placeholders** (`pages.get` with `fields=pageElements(objectId,shape(placeholder(type)))`) and fill TITLE + BODY by their objectIds. The "Content, Title and Text Content" layout also carries **two empty SUBTITLE placeholders and a SLIDE_NUMBER** — delete any placeholder you don't fill (`deleteObject`), or it shows "click to add text" in edit view. (Confirmed live 2026-06: TITLE, SLIDE_NUMBER, 2×SUBTITLE, BODY — fill TITLE+BODY, delete the two SUBTITLEs.)
+**Fill text in place** so the template's styling (size/weight/font/color) is inherited — never `deleteText` ALL then retype (that drops inherited bold). For each text slot, insert at index 0, then delete the old trailing text:
 
 ```
-slides.batchUpdate({ presentationId, requests: [
-  { createSlide: { objectId: "wk_2026_06_01_jasmine",
-                   slideLayoutReference: { layoutId: "<person-slide layout objectId>" } } },
-
-  // Name + week heading
-  { createShape: { objectId: "wk_2026_06_01_jasmine_title", shapeType: "TEXT_BOX",
-      elementProperties: { pageObjectId: "wk_2026_06_01_jasmine",
-        size: { width: {magnitude: 600, unit: "PT"}, height: {magnitude: 50, unit: "PT"} },
-        transform: { scaleX:1, scaleY:1, translateX:40, translateY:30, unit:"PT" } } } },
-  { insertText: { objectId: "wk_2026_06_01_jasmine_title",
-      text: "Jasmine — Week of Jun 1" } },
-
-  // Body: projects + bullets
-  { createShape: { objectId: "wk_2026_06_01_jasmine_body", shapeType: "TEXT_BOX",
-      elementProperties: { pageObjectId: "wk_2026_06_01_jasmine",
-        size: { width: {magnitude: 420, unit: "PT"}, height: {magnitude: 300, unit: "PT"} },
-        transform: { scaleX:1, scaleY:1, translateX:40, translateY:100, unit:"PT" } } } },
-  { insertText: { objectId: "wk_2026_06_01_jasmine_body",
-      text: "Community Notifications\n• Finalized 7 notification types\n• ...\n\nCommunity Prototype\n• ..." } }
-]})
+{ insertText: { objectId: "p1_squad", insertionIndex: 0, text: "Design Newsgroup" } },
+{ deleteText:  { objectId: "p1_squad", textRange: { type: "FROM_START_INDEX", startIndex: 16 } } }
 ```
 
-Optionally style the title bigger/bold with `updateTextStyle`. Keep styling minimal in v1 — content correctness matters more than pixel polish.
+(`startIndex` = length of the new text; this drops the old text + its trailing newline, leaving yours.) Do the same for `wu:week` (Friday date, `MMM D, YYYY`), `wu:project`, `wu:body`, `wu:name`. Leave the auto page-number placeholder alone. Then handle the image + prototype link (§5) and stamp the notes (§4b).
 
 ## 4b. Don't clobber hand-edits (stamp + compare)
 
@@ -127,36 +103,46 @@ People edit their own slide directly in the WIP deck, so a re-run must not silen
 
 To read/write notes: `slides.get` with `fields=slides(objectId,slideProperties(notesPage(pageElements(shape(text)))))` gives the notes; write with `insertText`/`deleteText` targeting the notes shape's `objectId`.
 
-## 5. Visuals
+## 5. Image and prototype link
 
-**Figma link** — add as text in the body (or its own text box). Make it a real hyperlink with `updateTextStyle` + `link: { url: <figma url> }` over the label's text range so it's clickable in the deck.
-
-**Screenshot** — Slides can only insert an image from a URL its service can fetch, so a local `preview_screenshot` PNG must go through Drive first:
-
-```
-drive.create({ name: "wk_2026_06_01_jasmine.png", media: <png bytes/path>, mimeType: "image/png" })
-drive.permissions.create({ fileId: <imgId>, role: "reader", type: "anyone" })   // link-readable
-// image URL for Slides:
-//   https://drive.google.com/uc?export=view&id=<imgId>
-```
-
-Then place it:
-
-Canvas is 720 × 405 pt — keep everything inside that. Example placing the image in the right half:
+**Image — only a real one, and then delete the gray block.** The `wu:image:1` slot is a gray placeholder rectangle. Place an image **only** if a real visual resolves — never a stand-in. Slides can only fetch from a URL, so the image must be a direct URL or a Drive file (a `preview_screenshot` or Figma export gets uploaded to Drive first and made link-readable). Read the gray block's `size` + `transform`, `createImage` at those exact bounds, then `deleteObject` the gray block:
 
 ```
 slides.batchUpdate({ presentationId, requests: [
-  { createImage: {
-      url: "https://drive.google.com/uc?export=view&id=<imgId>",
-      elementProperties: { pageObjectId: "wk_2026_06_01_jasmine",
-        size: { width:{magnitude:300,unit:"PT"}, height:{magnitude:180,unit:"PT"} },
-        transform: { scaleX:1, scaleY:1, translateX:390, translateY:110, unit:"PT" } } } }
+  { createImage: { url: "<image url>",
+      elementProperties: { pageObjectId: "<slide>",
+        size: <gray block size>, transform: <gray block transform> } } },
+  { deleteObject: { objectId: "<gray block = wu:image:1>" } }
 ]})
 ```
 
-(Better: use the `Content, Title and Text Content (2 Columns)` layout and drop the image into its right-hand placeholder, so it's positioned and styled for you.)
+If no image resolves, **leave the gray block and prompt the person** — do not fabricate or stand one in.
 
-If "anyone with link" sharing is restricted by the org, share the image with the same people as the deck instead (the Slides render may then require viewers to be signed in).
+**Prototype link — host-based label, kept black.** The `wu:proto-link` tag sits on the **text leaf inside a nested button group** (`group → group → [pill, text]`). When a link is added:
+
+1. **Set the label from the host** — in-place replace the placeholder "Prototype link" so the font/size carry over: `View in GitHub` / `View in Figma` / `View in Docs` / `View in Slides` / `View in {Product}`, or `View Prototype` for an interactive prototype (a deploy/product URL, or a repo that runs as a clickable prototype). Full label rule in template-rules.md.
+2. **Apply the link + black (`#000000`) + underline** over the label, explicitly, so it does *not* flip to link-blue:
+
+```
+{ updateTextStyle: { objectId: "<wu:proto-link text leaf>",
+    textRange: { type: "ALL" },
+    style: { link: { url: "<url>" },
+             foregroundColor: { opaqueColor: { rgbColor: { red: 0, green: 0, blue: 0 } } },
+             underline: true },
+    fields: "link,foregroundColor,underline" } }
+```
+
+If the project has **no** link, hide the button by deleting the **top-level group** (not just the text leaf). By default keep it — the link is one of the most valuable parts of the slide.
+
+**Drive upload** for a screenshot/export:
+
+```
+drive.create({ name: "...png", media: <png bytes/path>, mimeType: "image/png" })
+drive.permissions.create({ fileId: <imgId>, role: "reader", type: "anyone" })   // link-readable
+// url for Slides: https://drive.google.com/uc?export=view&id=<imgId>
+```
+
+If "anyone with link" sharing is restricted by the org, share the image with the same people as the deck (viewers may then need to be signed in to see the render). **Note:** a chat-pasted screenshot isn't reachable by the API — it has to land in Drive (or a URL) first, or the person pastes it into the slide manually.
 
 ## Failure handling
 
