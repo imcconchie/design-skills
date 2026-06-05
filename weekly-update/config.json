@@ -4,6 +4,8 @@
   "deck_url": "https://docs.google.com/presentation/d/1ZuXxtozZWj3b1GB6nfI3Eos5NsxtV6CkkKh-rPfeQE0/edit",
   "brand_template_id": "1BjreN5lBqAsXpSkOKooMMyhi-lT9mh-6mb7M7UWSmQM",
   "brand_template_note": "Yahoo 2026 official Slides template (InterTight). The deck is created by COPYING this template so it inherits the brand fonts, colors, masters, and layouts. Swap this ID if Central Design publishes a newer baseline.",
+  "gate_all": true,
+  "gate_all_note": "TEMPORARY team-wide review gate. While true, EVERYONE is gated regardless of role — the skill always shows a full preview and never posts until the person approves, and scheduled/unattended runs hold the draft and ping rather than auto-posting. Set to false (or remove the key) to restore per-person 'designer' (auto-post) vs 'manager' (gated) behavior. Added while the skill is being hardened from team test feedback.",
   "lead_email": "iain.mcconchie@yahooinc.com",
   "members": [
     { "name": "Alexa Verroi", "email": "alexa.verroi@yahooinc.com", "role": "designer", "squad": "Games", "timezone": "America/New_York" },
