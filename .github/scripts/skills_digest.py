@@ -104,6 +104,7 @@ Otherwise return JSON of the form:
 ]}}
 
 Writing rules:
+- Emit at most ONE block per skill. If a skill was touched by several changes, combine them into a single block (one "whats_new" covering all of it) rather than repeating the skill.
 - Plain natural language, no engineering jargon
 - Ground everything in what's actually in the SKILL.md (and diff, for updates)
 - "Why it matters" language must be concrete (not "helps designers be more efficient" — say what it actually does for them)
@@ -133,20 +134,55 @@ def ask_claude(context: str, api_key: str) -> dict:
     return json.loads(text)
 
 
+def join_sentences(parts: list[str]) -> str:
+    """Combine several update notes into one flowing line — each as its own
+    sentence, so multiple updates to a skill read as continuous prose rather
+    than a punctuation pile-up."""
+    out = []
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        if p[-1] not in ".!?":
+            p += "."
+        out.append(p)
+    return " ".join(out)
+
+
 def format_slack(payload: dict, repo_url: str, pin_url: str) -> str:
+    # Group blocks by skill so a skill touched by several merges in one window
+    # shows up once, with its updates combined onto a single line — not a
+    # repeated header per change.
+    order: list[str] = []
+    grouped: dict[str, dict] = {}
+    for b in payload["blocks"]:
+        skill = b["skill"]
+        if skill not in grouped:
+            order.append(skill)
+            grouped[skill] = {"new": [], "whats_new": [], "what_it_is": ""}
+        g = grouped[skill]
+        if b["type"] == "new":
+            g["new"].append(b["summary"])
+        else:
+            if b.get("whats_new"):
+                g["whats_new"].append(b["whats_new"])
+            if not g["what_it_is"] and b.get("what_it_is"):
+                g["what_it_is"] = b["what_it_is"]
+
     lines = ["*Design Skills update*", ""]
-    for i, b in enumerate(payload["blocks"]):
+    for i, skill in enumerate(order):
         if i > 0:
             lines.append("")
-        skill = b["skill"]
+        g = grouped[skill]
         skill_link = f"<{repo_url}/tree/main/{skill}|`{skill}`>"
-        if b["type"] == "new":
+        if g["new"]:
+            # A brand-new skill trumps any same-window update noise for it.
             lines.append(f"✨ *New:* {skill_link}")
-            lines.append(b["summary"])
+            lines.append(" ".join(g["new"]))
         else:
             lines.append(f"🔄 *Updated:* {skill_link}")
-            lines.append(f"_What it is:_ {b['what_it_is']}")
-            lines.append(f"_What's new:_ {b['whats_new']}")
+            lines.append(f"_What it is:_ {g['what_it_is']}")
+            lines.append(f"_What's new:_ {join_sentences(g['whats_new'])}")
     if pin_url:
         lines.append("")
         lines.append(f"_New here? See the <{pin_url}|pinned post> for how to install._")
