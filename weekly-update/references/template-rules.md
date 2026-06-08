@@ -129,6 +129,8 @@ The week date appears in more than one spot on this template; fill **every** ele
 
 The squad divider names the *whole* squad, but each person still gets their **own** project slides — and a project slide's `wu:name` shows only **that one author** (First Last), never the pair.
 
+**Keep `wu:members` to one line.** The members pill has no text-fitting by default, so a long name pair can wrap to two lines. Two-part fix: (1) the skill fills members at a size tuned to fit a full two-name pair on one line; (2) the durable guarantee is a **one-time editor toggle** (same class as image masking — the API can't set autofit): select the members box → *Format → Shrink text on overflow*, and keep the box ~one line tall, so short names stay full-size and longer pairs auto-shrink to a single line. For squads of 3+ names, that toggle is what holds the line.
+
 ## Slide IDs & not clobbering hand-edits
 
 Deterministic ids (week_key = the Monday, for de-duping):
