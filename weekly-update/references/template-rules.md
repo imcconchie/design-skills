@@ -90,7 +90,7 @@ Clearing a text box (`deleteText` ALL) then typing **drops the box's formatting*
 
 ## Week assembly — reverse chronological, grouped by squad
 
-Each week is a block, and within it project slides are **grouped by squad**:
+Each week is a block, and within it project slides are **grouped by squad**, with the **Newsgroup Leads** section always last:
 
 ```
 divider                  (kind=divider — opens the week)
@@ -100,10 +100,12 @@ divider                  (kind=divider — opens the week)
   squad-divider          (e.g. "Home")
     project slide
   …
+  squad-divider          ("Newsgroup Leads" — ALWAYS LAST)
+    project slide
 closer                   (kind=closer — ends the week)
 ```
 
-Weeks run **newest-first**: a new week's block inserts right after the cover, pushing older weeks down. Within a week, each squad that has updates gets one squad-divider followed by that squad's project slides (one per project per person).
+Weeks run **newest-first**: a new week's block inserts right after the cover, pushing older weeks down. Within a week, each squad that has updates gets one squad-divider followed by that squad's project slides (one per project per person). **Order the regular squads first, then put the "Newsgroup Leads" section last (the managers — `squad: "Newsgroup Leads"` in config), right before the closer.**
 
 ## Dividers
 
@@ -127,9 +129,9 @@ The week date appears in more than one spot on this template; fill **every** ele
 | `wu:week` | the date | the Friday, `MMM D, YYYY` |
 | `wu:team` | "Newsgroup Design" | constant |
 
-The squad divider names the *whole* squad, but each person still gets their **own** project slides — and a project slide's `wu:name` shows only **that one author** (First Last), never the pair.
+The squad divider names the *whole* squad, but each person still gets their **own** project slides — and a project slide's `wu:name` shows only **that one author** (First Last), never the pair. The **managers/leads** carry `squad: "Newsgroup Leads"` in config — their section uses that name (distinct from the "Newsgroup Design" team) and always sorts **last** in the week.
 
-**`wu:members` is plain left-aligned text — one fixed size for every squad.** The background pill was removed, so members is just text the designer left-aligns and places on the template. Because it's free text (not a fixed-width pill), a long pair like "Iain McConchie & Jasmine Christensen" simply extends along the line instead of wrapping — so a single **consistent font size** works across every squad, short or long. The skill fills the names at that one fixed size (set on the template); it does **not** vary size per squad.
+**`wu:members` is a standalone text line — one fixed size for every squad.** The background pill was removed; members is a plain text element the designer has placed (currently right-aligned at bottom-right). Because it's free text in a wide box (not a fixed-width pill), a long pair like "Iain McConchie & Jasmine Christensen" extends along the line instead of wrapping — so a single **consistent font size** (~8 pt) works for every squad, short or long. The skill fills the names at that one fixed size set on the template; it does **not** vary size per squad.
 
 ## Slide IDs & not clobbering hand-edits
 
