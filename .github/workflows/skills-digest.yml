@@ -3,6 +3,9 @@ name: Skills update to Slack
 on:
   pull_request:
     types: [closed]
+  # Manual fire — escape hatch for re-running a digest (e.g. after rewinding
+  # the marker tag to recover a post that was missed).
+  workflow_dispatch: {}
 
 # Debounce: only one digest run at a time. When a new PR merges while an
 # earlier run is still in its wait window, the earlier run is cancelled and
@@ -18,16 +21,25 @@ permissions:
 
 jobs:
   digest:
-    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main')
     runs-on: ubuntu-latest
+    env:
+      # The commit we're announcing up to. On a merge it's the merge commit; on
+      # a manual run it's the current main HEAD. Used by both the script and the
+      # marker-advance step so they always agree on the covered range.
+      HEAD_SHA: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # The wait window. If another PR merges during these 15 minutes this
-      # run is cancelled (see concurrency above) and a fresh run starts its
-      # own 15-minute wait, folding the new changes into the eventual post.
+      # The wait window, merges only. If another PR merges during these 15
+      # minutes this run is cancelled (see concurrency above) and a fresh run
+      # starts its own wait, folding the new changes into the eventual post.
+      # Manual runs skip the wait and post immediately.
       - name: Debounce window
+        if: github.event_name == 'pull_request'
         run: sleep 900
       - uses: actions/setup-python@v5
         with:
@@ -38,7 +50,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           # Announce everything merged since the last digest, not just this PR.
-          HEAD_SHA: ${{ github.event.pull_request.merge_commit_sha }}
           FALLBACK_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           STATE_TAG: skills-digest-last
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
@@ -49,5 +60,5 @@ jobs:
       - name: Advance digest marker
         if: success()
         run: |
-          git tag -f skills-digest-last "${{ github.event.pull_request.merge_commit_sha }}"
+          git tag -f skills-digest-last "$HEAD_SHA"
           git push -f origin skills-digest-last
