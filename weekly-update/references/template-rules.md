@@ -2,7 +2,7 @@
 
 There is **one content template**: a single, self-contained slide that shows **one project**. The skill fills a fresh copy of it for each project a person worked on that week. This file is the ruleset.
 
-(The deck still keeps a `divider` and a `closer` template to open and close each week — those are unchanged. The old multi-kind library — images-no-proto, images-with-proto, hero, text — is retired.)
+(The deck also keeps **divider**, **squad-divider**, and **closer** templates that frame each week — see *Week assembly* and *Dividers* below. The old multi-kind content library — images-no-proto, images-with-proto, hero, text — is retired.)
 
 ## One slide per project
 
@@ -25,7 +25,7 @@ The template carries `wu:template kind=project` in its speaker notes. Select it 
 | `wu:name` | designer name | the person's **First Last** |
 
 Notes:
-- **Team is constant** ("Design Newsgroup"); only the **squad** varies per person, and it comes from `config.json`, not a per-run lookup.
+- **Team is constant** ("Newsgroup Design"); only the **squad** varies per person, and it comes from `config.json`, not a per-run lookup.
 - The slide also has an **auto page-number** placeholder — leave it; it renumbers itself by position.
 - The `wu:proto-link` tag sits on the **text leaf inside a nested button group** (`group → group → [pill, text]`). To set the link, target that text element. To hide the button, delete the **top-level group**.
 
@@ -88,10 +88,56 @@ A connector can place an image only if the thing it points to **is an image file
 
 Clearing a text box (`deleteText` ALL) then typing **drops the box's formatting**. Use the **in-place method**: insert the new text at index 0, then delete the old trailing text (`deleteText` `FROM_START_INDEX` at `len(newText)`). The inserted text inherits the adjacent character's style — size, weight, font, color all carry over. This is the reliable way and avoids the inherited-bold trap.
 
-## Week assembly — reverse chronological
+## Week assembly — reverse chronological, grouped by squad
 
-Each week is a block: **`divider` → that week's project slides (everyone's) → `closer`.** Weeks run **newest-first**: a new week's block inserts right after the cover, pushing older weeks down.
+Each week is a block, and within it project slides are **grouped by squad**, with the **Newsgroup Leads** section always last:
+
+```
+divider                  (kind=divider — opens the week)
+  squad-divider          (kind=squad-divider — e.g. "Weather")
+    project slide
+    project slide
+  squad-divider          (e.g. "Home")
+    project slide
+  …
+  squad-divider          ("Newsgroup Leads" — ALWAYS LAST)
+    project slide
+closer                   (kind=closer — ends the week)
+```
+
+Weeks run **newest-first**: a new week's block inserts right after the cover, pushing older weeks down. Within a week, each squad that has updates gets one squad-divider followed by that squad's project slides (one per project per person). **Order the regular squads first, then put the "Newsgroup Leads" section last (the managers — `squad: "Newsgroup Leads"` in config), right before the closer.**
+
+## Dividers
+
+Two framing templates, duplicated and filled like the project template (find slots by alt-text tag; fill text in place):
+
+**Week divider — `kind=divider`** opens each week.
+
+| Tag | Slot | Fill from |
+|---|---|---|
+| `wu:week` | the date | the **Friday**, `MMM D, YYYY` — same format as every slide, **no "Week of"** |
+| `wu:team` | "Newsgroup Design" | constant |
+
+The week date appears in more than one spot on this template; fill **every** element tagged `wu:week` so none goes stale.
+
+**Squad divider — `kind=squad-divider`** opens each squad's section within the week.
+
+| Tag | Slot | Fill from |
+|---|---|---|
+| `wu:squad` | squad name | the squad (e.g. "Weather") |
+| `wu:members` | the squad's people | **auto-filled from `config.json`** — every member whose `squad` matches, as **First Last**, joined with `&` (two) or commas + `&` (more) |
+| `wu:week` | the date | the Friday, `MMM D, YYYY` |
+| `wu:team` | "Newsgroup Design" | constant |
+
+The squad divider names the *whole* squad, but each person still gets their **own** project slides — and a project slide's `wu:name` shows only **that one author** (First Last), never the pair. The **managers/leads** carry `squad: "Newsgroup Leads"` in config — their section uses that name (distinct from the "Newsgroup Design" team) and always sorts **last** in the week.
+
+**`wu:members` is a standalone text line — one fixed size for every squad.** The background pill was removed; members is a plain text element the designer has placed (currently right-aligned at bottom-right). Because it's free text in a wide box (not a fixed-width pill), a long pair like "Iain McConchie & Jasmine Christensen" extends along the line instead of wrapping — so a single **consistent font size** (~8 pt) works for every squad, short or long. The skill fills the names at that one fixed size set on the template; it does **not** vary size per squad.
 
 ## Slide IDs & not clobbering hand-edits
 
-Per-project deterministic id: `wk_<week_key>_<firstname>_<project-slug>` (week_key = the Monday, for de-duping). Stamp each slide's speaker notes with `weekly-update:stamp:v1:<id>` + `wu:template kind=project`. On a re-run: unchanged → refresh; hand-edited → don't overwrite (ask on an interactive run, leave it on an unattended one); `locked` → skip.
+Deterministic ids (week_key = the Monday, for de-duping):
+- project slide → `wk_<week_key>_<firstname>_<project-slug>`
+- week divider → `divider_<week_key>`
+- squad divider → `squaddiv_<week_key>_<squad-slug>`
+
+Stamp each slide's speaker notes with `weekly-update:stamp:v1:<id>` + its `wu:template kind=…`. On a re-run: unchanged → refresh; hand-edited → don't overwrite (ask on an interactive run, leave it on an unattended one); `locked` → skip.
