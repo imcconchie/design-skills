@@ -54,11 +54,16 @@ Layout `objectId`s change when the template is copied, so match by **`displayNam
 
 Capture the chosen layout `objectId`s from `slides.get` before creating slides. If you can't confidently match a layout by name, fall back to a `Blank [Light]` layout and style text boxes per brand.md — but prefer the named layouts.
 
-## 3. Week block (divider + closer)
+## 3. Week block (divider + squad dividers + closer)
 
-Each week is a block: **`divider` → that week's project slides → `closer`.** The divider and closer are existing **templates** in the library (tagged `wu:template kind=divider` / `kind=closer`) — duplicate them, don't build from a layout.
+Each week is a block, **grouped by squad**: `divider → (squad-divider → that squad's project slides) per squad → closer`. The divider, squad-divider, and closer are existing **templates** in the library (tagged `wu:template kind=divider` / `kind=squad-divider` / `kind=closer`) — duplicate them, don't build from a layout.
 
-For a new week: duplicate the `divider` template (deterministic id `divider_<week_key>`), set its title to the week's **Friday date** (`MMM D, YYYY`) with the in-place fill, and duplicate the `closer` template to sit after the project slides. Weeks run **newest-first**: insert the new week's block right after the cover, pushing older weeks down. Use `updateSlidesPosition` to order the divider → project slides → closer.
+For a new week:
+1. Duplicate the **`divider`** template (id `divider_<week_key>`); in-place fill `wu:week` with the **Friday date** (`MMM D, YYYY`, no "Week of") and `wu:team`. Fill **every** element tagged `wu:week` — the week divider carries the date in more than one spot.
+2. For each squad with updates, duplicate the **`squad-divider`** template (id `squaddiv_<week_key>_<squad-slug>`); fill `wu:squad`, `wu:week`, `wu:team`, and `wu:members` — the latter **from `config.json`**: every member whose `squad` matches, as `First Last`, joined with `&` (or commas + `&` for 3+).
+3. Duplicate the **`closer`** to sit after the last squad's slides.
+
+Weeks run **newest-first**: insert the block right after the cover. Use `updateSlidesPosition` to order `divider → [squad-divider → its project slides] … → closer` (move one slide at a time, or list in current presentation order — see §4).
 
 ## 4. Fill a project slide (duplicate the template)
 
@@ -85,7 +90,7 @@ slides.batchUpdate({ presentationId, requests: [
 **Fill text in place** so the template's styling (size/weight/font/color) is inherited — never `deleteText` ALL then retype (that drops inherited bold). For each text slot, insert at index 0, then delete the old trailing text:
 
 ```
-{ insertText: { objectId: "p1_squad", insertionIndex: 0, text: "Design Newsgroup" } },
+{ insertText: { objectId: "p1_squad", insertionIndex: 0, text: "Newsgroup Design" } },
 { deleteText:  { objectId: "p1_squad", textRange: { type: "FROM_START_INDEX", startIndex: 16 } } }
 ```
 

@@ -72,7 +72,7 @@ Each project the person worked on becomes **its own slide**. So shape the week i
 - **Image** — a *real* visual, ideally **derived from the link** (Figma frame export, prototype screenshot). **Never fabricate one.** If none can be sourced, that becomes a prompt at the confirm step — the slide keeps its placeholder rather than a stand-in.
 
 Also, for the header on every slide:
-- **Squad** — from the person's `config.json` entry (team stays "Design Newsgroup").
+- **Squad** — from the person's `config.json` entry (team stays "Newsgroup Design").
 - **Name** — First Last.
 - **Week** — the **Friday** date, formatted `MMM D, YYYY`.
 
@@ -108,7 +108,7 @@ The deck must look like it came from Central Design, since a lead presents it. T
 1. **Read `config.json`.** If it has a `deck_id`, use it.
 2. **If `deck_id` is empty (first run ever):** copy the brand template (`drive.copy` from `config.brand_template_id`), strip its example slides down to a clean cover, retitle it, write the new `deck_id` and `deck_url` back into `config.json`, and tell the person to commit `config.json` so teammates share the same deck. Share the deck with the lead and team (see recipes).
 3. **Fill one `kind=project` slide per project — don't build slides from scratch.** There's a single content template, tagged `wu:template kind=project`; duplicate it once per project and fill its tagged slots — `wu:squad`, `wu:week`, `wu:project`, `wu:body`, `wu:name`, `wu:image:1`, `wu:proto-link` — using the in-place text method so styling carries over. The full ruleset (slot map, **links-first**, **never-fabricate-images**, **prototype-link kept black**, the **gray-block-delete-on-image** mechanic, and image-source priority) is in **[references/template-rules.md](references/template-rules.md)**; the exact API calls are in **[references/slides-recipes.md](references/slides-recipes.md)**.
-4. **Place the slides in the right week block, never clobbering hand-edits.** Weeks run newest-first: `divider → that week's project slides (everyone's) → closer`. Each project gets a deterministic id `wk_<week_key>_<firstname>_<project-slug>`; the skill stamps every slide (fingerprint in speaker notes). On a re-run: unchanged → refresh; hand-edited → don't overwrite (ask on an interactive run, leave it on an unattended one); a `locked` slide is skipped entirely.
+4. **Place the slides in the right week block, grouped by squad, never clobbering hand-edits.** Weeks run newest-first: `divider → (squad-divider → that squad's project slides) per squad → closer`, with the **"Newsgroup Leads"** squad (the managers) always ordered **last**, just before the closer. Each slide gets a deterministic id (`wk_<week_key>_<firstname>_<project-slug>` for projects; dividers too — see template-rules.md); the skill stamps every slide (fingerprint in speaker notes). On a re-run: unchanged → refresh; hand-edited → don't overwrite (ask on an interactive run, leave it on an unattended one); a `locked` slide is skipped entirely.
 5. **A real image needs a reachable source, and we never stand one in.** Place an image only if it resolves to a direct URL or a Drive file (a `preview_screenshot` or Figma export is uploaded to Drive first). Drop it into the gray block's bounds with `createImage`, then delete the gray block. If no image resolves, **leave the placeholder and prompt** — don't fabricate.
 
 When done, give the person the **deck URL** and a one-line confirmation of what was posted (e.g. "Added 3 project slides to this week's section").
