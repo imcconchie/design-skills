@@ -25,7 +25,7 @@ The template carries `wu:template kind=project` in its speaker notes. Select it 
 | `wu:name` | designer name | the person's **First Last** |
 
 Notes:
-- **Team is constant** ("Design Newsgroup"); only the **squad** varies per person, and it comes from `config.json`, not a per-run lookup.
+- **Team is constant** ("Newsgroup Design"); only the **squad** varies per person, and it comes from `config.json`, not a per-run lookup.
 - The slide also has an **auto page-number** placeholder — leave it; it renumbers itself by position.
 - The `wu:proto-link` tag sits on the **text leaf inside a nested button group** (`group → group → [pill, text]`). To set the link, target that text element. To hide the button, delete the **top-level group**.
 
@@ -125,7 +125,7 @@ The week date appears in more than one spot on this template; fill **every** ele
 | `wu:squad` | squad name | the squad (e.g. "Weather") |
 | `wu:members` | the squad's people | **auto-filled from `config.json`** — every member whose `squad` matches, as **First Last**, joined with `&` (two) or commas + `&` (more) |
 | `wu:week` | the date | the Friday, `MMM D, YYYY` |
-| `wu:team` | "Design Newsgroup" | constant |
+| `wu:team` | "Newsgroup Design" | constant |
 
 The squad divider names the *whole* squad, but each person still gets their **own** project slides — and a project slide's `wu:name` shows only **that one author** (First Last), never the pair.
 

@@ -90,7 +90,7 @@ slides.batchUpdate({ presentationId, requests: [
 **Fill text in place** so the template's styling (size/weight/font/color) is inherited — never `deleteText` ALL then retype (that drops inherited bold). For each text slot, insert at index 0, then delete the old trailing text:
 
 ```
-{ insertText: { objectId: "p1_squad", insertionIndex: 0, text: "Design Newsgroup" } },
+{ insertText: { objectId: "p1_squad", insertionIndex: 0, text: "Newsgroup Design" } },
 { deleteText:  { objectId: "p1_squad", textRange: { type: "FROM_START_INDEX", startIndex: 16 } } }
 ```
 

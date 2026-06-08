@@ -72,7 +72,7 @@ Each project the person worked on becomes **its own slide**. So shape the week i
 - **Image** — a *real* visual, ideally **derived from the link** (Figma frame export, prototype screenshot). **Never fabricate one.** If none can be sourced, that becomes a prompt at the confirm step — the slide keeps its placeholder rather than a stand-in.
 
 Also, for the header on every slide:
-- **Squad** — from the person's `config.json` entry (team stays "Design Newsgroup").
+- **Squad** — from the person's `config.json` entry (team stays "Newsgroup Design").
 - **Name** — First Last.
 - **Week** — the **Friday** date, formatted `MMM D, YYYY`.
 
