@@ -40,6 +40,21 @@ def changed_skill_files(base: str, head: str) -> dict[str, str]:
     return out
 
 
+def resolve_base(tag: str, fallback: str) -> str:
+    """Where the last digest left off. The marker tag points at the commit the
+    previous run announced; we diff from there to HEAD so a burst of merges is
+    covered in one post. First run ever (no tag): fall back to the triggering
+    PR's base, which announces just that PR."""
+    if tag:
+        probe = subprocess.run(
+            ["git", "rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}"],
+            capture_output=True, text=True,
+        )
+        if probe.returncode == 0:
+            return probe.stdout.strip()
+    return fallback
+
+
 def file_at(path: str, ref: str) -> str:
     try:
         return sh(["git", "show", f"{ref}:{path}"])
@@ -150,14 +165,19 @@ def env_clean(name: str, default: str = "") -> str:
 
 
 def main() -> int:
-    required = ["ANTHROPIC_API_KEY", "SLACK_WEBHOOK_URL", "BASE_SHA", "HEAD_SHA", "REPO_URL"]
+    required = ["ANTHROPIC_API_KEY", "SLACK_WEBHOOK_URL", "HEAD_SHA", "REPO_URL"]
     values = {k: env_clean(k) for k in required}
     missing = [k for k, v in values.items() if not v]
     if missing:
         print(f"Missing env vars: {missing}", file=sys.stderr)
         return 1
 
-    context = build_context(values["BASE_SHA"], values["HEAD_SHA"])
+    base = resolve_base(env_clean("STATE_TAG"), env_clean("FALLBACK_BASE_SHA"))
+    if not base:
+        print("No base to diff from (no marker tag and no fallback). Nothing to post.")
+        return 0
+
+    context = build_context(base, values["HEAD_SHA"])
     if not context:
         print("No SKILL.md changes in this PR. Nothing to post.")
         return 0
