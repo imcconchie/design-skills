@@ -30,7 +30,7 @@ This skill leans on MCP tools whose exact IDs differ from person to person (Goog
 - Linear → `mcp__linear-server__*` (stable IDs)
 - Jira → search `"jira"` (`searchJiraIssuesUsingJql`, `getAccessibleAtlassianResources` for the `cloudId`); Jira is also indexed in Glean (`app:jira`)
 - Glean (Slack, Drive, Jira in one search) → search `"glean search"` — supports `from:me` / `owner:me` and date filters
-- Figma → `mcp__plugin_figma_figma__*` and `mcp__figma-console__*` (stable IDs)
+- Figma → `mcp__figma-console__*` (stable IDs). **Version history** = `figma_get_file_versions` — REST, works without the live Desktop Bridge plugin (just needs the file URL + token). Live screenshots (`figma_capture_screenshot`) *do* need the plugin connected.
 - Slack → search `"slack"` (`slack_search_*` for the person's own posts, `slack_read_thread`)
 - Google Calendar → search `"calendar events"` (`calendar-events-list`) — ownership & anomalies, not meeting lists
 - Google Docs / Sheets → search `"docs documents"` and `"sheets"` to read a doc's contents and classify it
@@ -52,7 +52,7 @@ Then pull from each available source in parallel. Treat every source as a **weak
 
 **Jira** — pull alongside Linear until Linear is fully rolled out. **Role-aware:** for an **IC designer**, surface tickets they *contributed to* (owned via JQL, plus ones they only commented on via Glean `app:jira from:me`); for a **lead**, Jira is mostly tooling/admin noise (access and seat requests) — weight it low or skip. See gathering.md.
 
-**Figma** — Figma has no clean "files I touched this week" query, so do what's available: `figma_list_open_files` / `figma_list_slides` to see what's currently open, and capture file/frame URLs for anything clearly part of this week's work. Don't over-reach here; the Confirm step catches what you miss.
+**Figma** — pull **version history** for the files this person was in this week (found via their Slack/session/doc links): `figma_get_file_versions` (REST — just the file URL + their token, no live plugin), filtered to the week **and to their own edits** (match the version author's stable `user.id` to their `config.json` `figma_id` — not the display name, which renames/collides — and drop the system "Figma" author), so a shared file isn't credited to everyone or double-counted. Labeled versions like "Components published" are the strongest signal. Auto-attach the file link; the screenshot itself stays a Confirm-step prompt (image auto-capture isn't wired up). See gathering.md.
 
 **Slack** — the person's own posts in the week (public channels, skip DMs): progress they narrate in their own words, and links they dropped to docs/Figma — a posted link both flags what matters and points you at the artifact. Not a time signal — use it for narrative and corroboration.
 
