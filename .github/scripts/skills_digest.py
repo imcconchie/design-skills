@@ -40,11 +40,18 @@ def changed_skill_files(base: str, head: str) -> dict[str, str]:
     return out
 
 
-def resolve_base(tag: str, fallback: str) -> str:
-    """Where the last digest left off. The marker tag points at the commit the
-    previous run announced; we diff from there to HEAD so a burst of merges is
-    covered in one post. First run ever (no tag): fall back to the triggering
-    PR's base, which announces just that PR."""
+def resolve_base(tag: str, fallback: str, head: str) -> str:
+    """Where the last digest left off. Normally the marker tag, which points at
+    the commit the previous run announced; we diff from there to HEAD so a whole
+    burst of merges is covered in one post.
+
+    If the marker is missing (first run ever, or it was deleted) DON'T fall back
+    to just the triggering PR's base — in a burst, every run but the last is
+    cancelled mid-wait before it can write the marker, so the survivor would
+    find no marker and silently drop every other PR in the burst. Instead sweep
+    up everything merged in the last hour, comfortably wider than the 15-minute
+    debounce window. Worst case that re-announces something; far better than
+    dropping a real skill change."""
     if tag:
         probe = subprocess.run(
             ["git", "rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}"],
@@ -52,6 +59,12 @@ def resolve_base(tag: str, fallback: str) -> str:
         )
         if probe.returncode == 0:
             return probe.stdout.strip()
+    window = subprocess.run(
+        ["git", "rev-list", "-1", "--before=60 minutes ago", head or "HEAD"],
+        capture_output=True, text=True,
+    )
+    if window.returncode == 0 and window.stdout.strip():
+        return window.stdout.strip()
     return fallback
 
 
@@ -208,7 +221,7 @@ def main() -> int:
         print(f"Missing env vars: {missing}", file=sys.stderr)
         return 1
 
-    base = resolve_base(env_clean("STATE_TAG"), env_clean("FALLBACK_BASE_SHA"))
+    base = resolve_base(env_clean("STATE_TAG"), env_clean("FALLBACK_BASE_SHA"), values["HEAD_SHA"])
     if not base:
         print("No base to diff from (no marker tag and no fallback). Nothing to post.")
         return 0
