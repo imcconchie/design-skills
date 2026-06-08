@@ -1,6 +1,6 @@
 ---
 name: weekly-update
-description: Generate a teammate's weekly status update and append it to one shared Google Slides deck — the kind a team lead takes to leadership each week. Auto-gathers the week's work from past Claude sessions, Linear, and Figma, drafts a single clean slide (name, projects, what progressed, 1–2 visuals), shows it to the person to confirm and add anything that wasn't captured, then writes it into the shared deck. Built so a whole team can each run it and the deck assembles itself. Trigger whenever someone wants to write, post, or compile a weekly/EOW/Friday update, a status update, a "what I worked on this week" summary, or wants their work added to the team update deck — including phrasings like "weekly update", "my update for the week", "my weekly status", "EOW update", "Friday update", "add me to the deck", "what did I get done this week", "wrap up my week", or "team weekly summary". Also trigger when someone wants to schedule or automate these updates — "turn on my weekly auto-update", "schedule my Friday update", "auto-post my update every week" — or to run one early ("run my update now before I'm on PTO", "do my update early and lock it"). Especially useful for design teams who want updates to roll up to an exec automatically with light per-person oversight rather than one person hand-collecting everyone's status.
+description: Generate a teammate's weekly status update and append it to one shared Google Slides deck — the kind a team lead takes to leadership each week. Auto-gathers the week's work from across the person's tools — past Claude sessions, Linear and Jira, Slack, calendar, and Google Drive docs — drafts a clean slide for each project that rose to the top that week (a weekly update can span several), shows it to the person to confirm and add anything that wasn't captured, then writes it into the shared deck. Built so a whole team can each run it and the deck assembles itself. Trigger whenever someone wants to write, post, or compile a weekly/EOW/Friday update, a status update, a "what I worked on this week" summary, or wants their work added to the team update deck — including phrasings like "weekly update", "my update for the week", "my weekly status", "EOW update", "Friday update", "add me to the deck", "what did I get done this week", "wrap up my week", or "team weekly summary". Also trigger when someone wants to schedule or automate these updates — "turn on my weekly auto-update", "schedule my Friday update", "auto-post my update every week" — or to run one early ("run my update now before I'm on PTO", "do my update early and lock it"). Especially useful for design teams who want updates to roll up to an exec automatically with light per-person oversight rather than one person hand-collecting everyone's status.
 ---
 
 # Weekly Update
@@ -11,7 +11,7 @@ The whole point is **automation with light oversight**: the person should spend 
 
 The skill runs in four phases:
 
-1. **Gather** — pull the week's work from the person's tools (past Claude sessions, Linear, Figma). Auto-discover as much as you can.
+1. **Gather** — pull the week's work from the person's tools (past Claude sessions, Linear/Jira, Slack, calendar, Drive, Figma). Auto-discover as much as you can.
 2. **Draft** — shape the week into **one slide per project**: project name, what moved, a link, an image.
 3. **Confirm** — show the draft, ask once for additions/fixes. This is the oversight step. Some work (Claude.ai chats, pure-Figma days) won't show up in the gather — the person backfills it here.
 4. **Post** — upsert their slide into the shared Google Slides deck.
@@ -28,9 +28,11 @@ This skill leans on MCP tools whose exact IDs differ from person to person (Goog
 - Google Drive → search `"drive files"` and `"drive permissions"` (for uploading and sharing images)
 - Past sessions → `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__search_session_transcripts` (stable IDs)
 - Linear → `mcp__linear-server__*` (stable IDs)
+- Jira → search `"jira"` (`searchJiraIssuesUsingJql`, `getAccessibleAtlassianResources` for the `cloudId`); Jira is also indexed in Glean (`app:jira`)
+- Glean (Slack, Drive, Jira in one search) → search `"glean search"` — supports `from:me` / `owner:me` and date filters
 - Figma → `mcp__plugin_figma_figma__*` and `mcp__figma-console__*` (stable IDs)
 - Slack → search `"slack"` (`slack_search_*` for the person's own posts, `slack_read_thread`)
-- Google Calendar → search `"calendar events"` (`calendar-events-list`) — anomalies only, not meeting lists
+- Google Calendar → search `"calendar events"` (`calendar-events-list`) — ownership & anomalies, not meeting lists
 - Google Docs / Sheets → search `"docs documents"` and `"sheets"` to read a doc's contents and classify it
 - Screenshots of a running prototype → the `preview_*` tools
 
@@ -42,11 +44,13 @@ If a category's tools aren't connected, **don't skip it silently** — name it i
 
 Figure out the week's date range first. The **current week** runs Monday through today (or through Friday if today is the weekend). Compute it from the system date and remember it as the *week key* (the Monday's date, e.g. `2026-06-01`) — you'll need it to label and de-duplicate the slide.
 
-Then pull from each available source in parallel:
+Then pull from each available source in parallel. Treat every source as a **weak signal, not a verdict** — weight toward what was *produced* over where time was merely *spent*, and let corroboration *across* sources (never any single one) decide what's a real highlight. See gathering.md's **"Signals, not a formula."**
 
 **Past Claude sessions** — `list_sessions`, then `search_session_transcripts` for sessions in the date range. These capture Claude Code / Cowork work well. Read session titles and summaries to recover what projects were touched and what got done. You don't need to read full transcripts — titles and summaries are usually enough.
 
 **Linear** — find the person (`get_user` for "me"), then `list_issues` assigned to them, updated within the week. Note what moved: issues completed, moved to in-progress, or newly created. Group by project.
+
+**Jira** — pull alongside Linear until Linear is fully rolled out. **Role-aware:** for an **IC designer**, surface tickets they *contributed to* (owned via JQL, plus ones they only commented on via Glean `app:jira from:me`); for a **lead**, Jira is mostly tooling/admin noise (access and seat requests) — weight it low or skip. See gathering.md.
 
 **Figma** — Figma has no clean "files I touched this week" query, so do what's available: `figma_list_open_files` / `figma_list_slides` to see what's currently open, and capture file/frame URLs for anything clearly part of this week's work. Don't over-reach here; the Confirm step catches what you miss.
 
@@ -54,13 +58,13 @@ Then pull from each available source in parallel:
 
 **Google Drive (Docs / Slides / Sheets)** — docs they created or last-edited this week; read enough of each to classify it (strategy doc, PRD, spec, deck). See gathering.md for what "heavily edited" means in practice, since there's no dwell-time signal in the API.
 
-**Calendar — anomalies only, never email.** Don't list meetings; the recurring cadence isn't the story. *Do* scan for the unusual blocks — a long working session, a brainstorm, an offsite — because event durations are the one real "time spent" signal of where the week actually went. Email stays off-limits.
+**Calendar — ownership & anomalies, not attendance; never email.** Don't list meetings, and don't treat a full calendar as impact — attendance is the weakest signal there is. Pull two things: meetings the person *owned/organized* (especially one-offs), and anomalies they *created* — a workshop, working session, or project focus block. Drop the standing cadence. It's a weak hint of where attention went, never proof anything moved. Email stays off-limits.
 
 See [references/gathering.md](references/gathering.md) for the specific queries and filters.
 
 ## Phase 2: Draft — one slide per project, links first
 
-Each project the person worked on becomes **its own slide**. So shape the week into **projects** (strongest first — weight by where time actually went), and for each one capture a small block:
+Each project the person worked on becomes **its own slide**. So shape the week into **projects** (strongest first — weight by impact: what was *produced* and where signals *converge* across sources, not raw time or meeting count), and for each one capture a small block:
 
 - **Project** — the project name, inferred from the gather.
 - **Body** — a plain-language paragraph of what moved on it this week.
