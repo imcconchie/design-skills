@@ -47,15 +47,24 @@ Until Linear is fully rolled out across the company, Jira is the live tracker fo
   - Native JQL **can't** easily find "tickets I only commented on." For that, query **Glean** with `app:jira` + `from:me` — Glean's `from` means updated/commented/created by the person, so it catches the contribution JQL misses. Use the two together.
 - **Lead / manager → mostly noise; weight low or skip.** A lead's Jira footprint is usually tooling and admin — access requests, seat requests, IT support tickets — not design work. Don't surface a "Loom seat request" or an "API key request" as the week's work. If nothing substantive shows up, that's the correct result: lean on docs, sessions, and the meetings they *owned* instead.
 
-## Figma
+## Figma — version history, per file, attributed to the runner
 
-Figma has no global "files I edited this week" endpoint, so keep this light:
+Figma has no global "files I edited this week" endpoint, but it *does* expose per-file **version history** over REST — `figma_get_file_versions` needs only the file URL plus the connected person's token, and the live Desktop Bridge plugin is **not** required (verified). That turns Figma from a blind spot into a real time-stamped, attributed signal. The flow:
 
-- `mcp__figma-console__figma_list_open_files` — what's open now.
-- `mcp__figma-console__figma_list_slides` / `figma_get_focused_slide` — if they're in a Figma Slides or design file relevant to the week.
-- Capture clean file/frame URLs for anything clearly part of this week. These become the slide's visual links.
+1. **Which files? — let triangulation pick them, don't scan.** Collect the Figma file links that showed up in *this person's* Slack posts, sessions, and docs this week. That candidate list bounds the work to files they actually touched. (A small known-files list in `config.json` is fine to add, but links are the primary source — there's no "all my files" endpoint and you shouldn't trawl the org.)
+2. **What changed?** For each candidate file, `figma_get_file_versions` with `include_autosaves: true`, filtered to the week's date range. Each entry carries a **timestamp**, an **author**, and — for intentional save points — a **label**.
+3. **Was it *them*? — filter to the runner's own edits.** This step is essential, not optional. Version history lists *every* collaborator on the file, so without it you would (a) credit the person with a teammate's edits and (b) double-count a shared file across everyone's slides. Each version's `user.handle` is the author's Figma display name — match it against the member's `name` in `config.json`. Figma handles usually equal the display name, but when they differ, set an optional `figma_handle` on that member and match on it instead. Keep only versions the runner authored. **Labeled** versions ("Components published") are the strongest "this shipped" signal — surface those first.
+4. **Permissions are inherited and read-only.** The call uses the connected person's own Figma token, so it can only ever see files they could already open, and it writes nothing (no sharing or permission changes). Nothing special to configure beyond the token's version-read scope and the handle mapping — if either is missing, name it in the preflight rather than failing silently.
 
-Don't guess at Figma activity you can't see — the Confirm step is where the person adds the Figma work that didn't surface.
+This is a **corroborating** signal, not a standalone verdict: a file that *changed-by-them-this-week* **and** is *linked in Slack* **and** was *touched in a session* is a confirmed highlight.
+
+### The screenshot is a separate, partly-manual step
+
+Version history gives you the **file**, the **milestone**, and the **link** — but not the picture. Auto-capturing the changed frame's image is **not wired up**: it needs either the live Desktop Bridge plugin (often not connected on an unattended run) or a headless REST image export (untested). So, until that's proven out:
+
+- **Auto-attach the file/frame link** to the slide — we always have that.
+- **Leave the image to the Confirm step as a *targeted* prompt**, e.g. *"You shipped 'Components published' in News — Components on Thu — drop a screenshot, or I'll use the file link."* — or use whatever the person dropped in their capture spot during the week.
+- The **link-only fallback is fine** — it's clickable, which actually suits a work-in-progress deck better than a static image.
 
 ## Slack
 
