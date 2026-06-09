@@ -8,6 +8,8 @@ There is **one content template**: a single, self-contained slide that shows **o
 
 A person with three projects this week gets **three slides**, each built from the same template. Don't pack multiple projects onto one slide. If a week has one project, that's one slide.
 
+**Don't go the other way either — don't bundle distinct workstreams into a single slide.** A shipped fix, a tool you set up, and a doc you wrote are three slides even when the week was light or they share a loose theme; resist the urge to fold them into one "general tooling" slide. When two threads might be one project or two, **default to splitting** — a short honest slide beats a padded bundle, and the Confirm step is where the person merges any over-splits. Most weeks land at **one to three** slides.
+
 Decide the projects from the gather (see [gathering.md](gathering.md)), strongest first.
 
 ## The template — `kind=project`
