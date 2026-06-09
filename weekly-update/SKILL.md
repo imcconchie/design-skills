@@ -29,7 +29,7 @@ This skill leans on MCP tools whose exact IDs differ from person to person (Goog
 - Past sessions → `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__search_session_transcripts` (stable IDs)
 - Linear → `mcp__linear-server__*` (stable IDs)
 - Jira → search `"jira"` (`searchJiraIssuesUsingJql`, `getAccessibleAtlassianResources` for the `cloudId`); Jira is also indexed in Glean (`app:jira`)
-- Glean (Slack, Drive, Jira in one search) → search `"glean search"` — supports `from:me` / `owner:me` and date filters
+- Glean (Slack, Drive, Jira in one search) → search `"glean search"` — date filters plus people facets. Prefer **`from:me`** (the generic facet — created/updated/commented by the person); `owner:me` matches *creator only* and often returns nothing, so don't lead with it. A bare `query: "*"` with `owner:me` will frequently come back empty — use `from:me` instead.
 - Figma → `mcp__figma-console__*` (stable IDs). **Version history** = `figma_get_file_versions` — REST, works without the live Desktop Bridge plugin (just needs the file URL + token). Live screenshots (`figma_capture_screenshot`) *do* need the plugin connected.
 - Slack → search `"slack"` (`slack_search_*` for the person's own posts, `slack_read_thread`)
 - Google Calendar → search `"calendar events"` (`calendar-events-list`) — ownership & anomalies, not meeting lists
@@ -70,6 +70,8 @@ Each project the person worked on becomes **its own slide**. So shape the week i
 - **Body** — a plain-language paragraph of what moved on it this week.
 - **Prototype / other link** — resolve this *first*. While gathering, watch for obvious project links (a Figma prototype, a Vercel/deploy URL, a PR) and **auto-attach** them; a link is also the route to an image, so it comes before the image.
 - **Image** — a *real* visual, ideally **derived from the link** (Figma frame export, prototype screenshot). **Never fabricate one.** If none can be sourced, that becomes a prompt at the confirm step — the slide keeps its placeholder rather than a stand-in.
+
+**Split, don't bundle.** Distinct workstreams are distinct slides — don't collapse them into one "general" umbrella slide just because the week was light or they share a loose theme. If the gather surfaces a shipped fix, a tool you set up, and a doc you wrote, that's **three slides**, not one. When you're unsure whether two threads are one project or two, **default to splitting** — a short honest slide reads better than a padded bundle, and Confirm is where the person merges any you over-split. (Most weeks land at one to three slides.)
 
 Also, for the header on every slide:
 - **Squad** — from the person's `config.json` entry (team stays "Newsgroup Design").

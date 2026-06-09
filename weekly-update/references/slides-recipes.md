@@ -45,6 +45,19 @@ From the response, collect:
 - existing `slides[].objectId` and the title text on each — so you can tell whether a **week section** or **this person's slide** already exists, and
 - the **template's layouts**: `layouts[].objectId` paired with `layoutProperties.displayName`. You'll reference these by `objectId` when creating slides so they inherit the brand styling.
 
+**Pull it all in one read — use a `fields` mask, don't round-trip.** A bare `slides.get` returns the whole presentation (every style on every run) and you'll end up calling it repeatedly to chase down notes-shape IDs and the nested proto-link group. Instead, request exactly what the post needs in a single call:
+
+```
+fields=slides(objectId,
+  slideProperties(notesPage(pageElements(objectId,shape(text(textElements(textRun(content))))))),
+  pageElements(objectId,description,
+    shape(text(textElements(textRun(content)))),
+    elementGroup(children(objectId,description,
+      elementGroup(children(objectId,description,shape(text(textElements(textRun(content))))))))))
+```
+
+That one mask gives you, per slide: its `objectId`, the **speaker-notes shape `objectId` + text** (for finding templates by `wu:template kind=…` tag and for stamping), every element's **alt-text tag** (`description` = `wu:project`, `wu:body`, `wu:proto-link`, …) and text, **and** the nested button-group structure so you can locate the `wu:proto-link` text leaf — all without a second read. (Tip: count your parens — the API rejects an unbalanced field mask.) Re-read only after you've duplicated slides, to grab the *new* copies' freshly-assigned notes-shape IDs for stamping.
+
 ### Pick layouts by name
 
 Layout `objectId`s change when the template is copied, so match by **`displayName`** at runtime. The template's confirmed layouts (full list in [brand.md](brand.md)):

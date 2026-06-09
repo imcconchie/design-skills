@@ -22,7 +22,7 @@ Compute the current week from the system date:
 These capture Claude Code / Cowork work — often the richest source.
 
 1. `mcp__ccd_session_mgmt__list_sessions` — list recent sessions, filter to ones updated within the range.
-2. For sessions in range, read the title/summary. Use `mcp__ccd_session_mgmt__search_session_transcripts` if you need to confirm what a session was about or find sessions by topic.
+2. For sessions in range, read the title/summary. Use `mcp__ccd_session_mgmt__search_session_transcripts` if you need to confirm what a session was about or find sessions by topic — but note it can require approval and **may be unavailable on unattended/unsupervised runs**, so treat it as a nice-to-have, not a dependency. Titles + summaries should carry the gather on their own.
 3. You usually do **not** need full transcripts. Titles + summaries tell you which projects were touched and the broad strokes of what got done. Pulling full transcripts is slow and rarely changes the slide.
 
 Roll these up into "projects touched" + "things that got done."
@@ -90,6 +90,8 @@ This narrowly reverses the old "never touch the calendar" rule. We are **not** l
 **Drop the standing cadence** — daily standups, recurring team meetings, routine 1:1s. That rhythm isn't the story.
 
 Treat all of this as a **weak signal of where attention pointed**, never as proof that anything moved. A long block or a session they ran is a *lead* to chase into the other sources — did a doc, PR, or Slack post come out of it? — not a highlight on its own. **Still never pull email.**
+
+**Keep the payload small — request a narrow `fields` mask.** A full week of `calendar-events-list` returns the entire event objects (attendees, conferencing, reminders, recurrence blobs) and can blow past the tool's output limit — tens of thousands of characters dumped to a file you then have to re-read and parse. Since we only care about *ownership* and *anomalies*, ask for just those fields, e.g. `fields=items(summary,start,organizer(self,email),creator(self,email),recurringEventId,eventType)` with `singleEvents=true`. That keeps the response tiny and skips the file-and-parse detour entirely. (`recurringEventId` lets you drop the standing cadence; `organizer.self`/`creator.self` flag what they owned.)
 
 ## Google Drive — Docs, Slides, Sheets
 
