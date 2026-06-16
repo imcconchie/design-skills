@@ -1,6 +1,6 @@
 ---
 name: design-project-planner
-description: For a design project, pull together every input that's findable (PRD, tickets, user research, related comps, data) and produce a tight plan — with a calibration ribbon, phase-by-phase outline, and (optionally) a calendar-grounded shape of the week. Use when a designer is starting a project and wants to figure out *how to work on it* — give it a Linear ticket, a doc URL, a Figma file, or just a project name and it goes to find the rest. Trigger on any variant where a designer is asking for help structuring, planning, scoping, pacing, or kicking off a design project — including but not limited to phrases like "help me scope this design project", "calibrate this", "how should I approach this", "what's the right process for [project]", "where do I start", "project timeline", "project plan", "design timeline", "design plan", "project start", "project setup", "project kickoff", "starting a new project", "plan out this project", "map out the work". Especially useful for designers who tend to skip the upfront planning step and dive straight into pixels.
+description: Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a calibrated project plan with steps, open questions, and an escape hatch for when things go sideways. Optional competitive audit and calendar-grounded week shape included. Especially useful when timelines are tight or ambiguous — it does the intake heavy lifting so you can get to pixels with confidence.
 ---
 
 # Design Project Planner
