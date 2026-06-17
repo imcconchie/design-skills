@@ -1,6 +1,6 @@
 ---
 name: critique-leaderboard
-description: Evaluates design critique participation — who signed up, who actually showed, and who showed work — by reading a signup sheet or Slack channel and cross-referencing Zoom meeting transcripts. Produces a tiered participation summary a manager or team lead can use to celebrate high participants and coach or nudge the quiet ones. Trigger whenever someone wants to see critique attendance, check who's been showing up to crit, understand participation patterns, or get a nudge list for follow-up. Phrasings like "who's been coming to critique", "critique participation check", "who hasn't shown work lately", "prep my crit nudge list", or "who's a crit regular" should all trigger this skill.
+description: Tracks design team members' participation in design critique — who attended and who shared work — and surfaces the data as a per-designer record a team lead can act on. Results can be appended to the team signup doc for full team visibility. Trigger when someone wants to look up a specific designer's crit history, check their own record, or pull data for a 1:1 or review conversation.
 ---
 
 # Critique Participation
