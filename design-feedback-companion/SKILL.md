@@ -1,5 +1,5 @@
 ---
-name: design-companion
+name: feedback-companion
 description: Use when someone wants a designer's read on UI built without design involvement — triggered by phrases like "design feedback," "design review," "what would a designer say," "I built this without a designer," or when a screenshot is dropped alongside a Linear ticket, PR, or Figma link with no specific ask.
 Produces structured feedback organized by lens (Visual, Usability & flow, States & edge cases, Consistency & coherence) with inline markers: [Fix] for actionable changes, [Discuss] for tradeoffs needing engineering context, [Win] for genuinely good decisions, [Pattern] for reusable principles. Optionally outputs a paste-ready paragraph for PR/Slack and an annotated redline PNG. Tone is collaborative and assumes the engineer cared.
 ---
