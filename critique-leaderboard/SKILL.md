@@ -269,10 +269,10 @@ Replace `VAR_CRITIQUE_NAME`, `VAR_DATE_RANGE`, `VAR_SESSION_COUNT`, `VAR_SESSION
 
 2. **Update the signup doc with a link** so the leaderboard is one click away from the doc the team already has open:
    - Read the signup doc using the Google Docs tool (`docs-documents-get`)
-   - Check whether the first paragraph already contains the text `Participation —`
+   - Check whether the first paragraph already contains the text `Leaderboard —`
    - If it does: replace that paragraph's text in place using `docs-documents-batchupdate` with a `deleteContentRange` + `insertText` pair targeting that paragraph's start index
    - If it doesn't: insert a new paragraph at index 1 (the very top of the doc body)
-   - The text to insert: `Participation — updated [Month Day] · localhost:8085`
+   - The text to insert: `Leaderboard — updated [Month Day] · localhost:8085`
    - Keep it a single line. Don't add a heading style — plain body text at the top is enough.
 
    The line should always reflect the most recent run date, not accumulate history. This is a "current state" marker, not a log.
