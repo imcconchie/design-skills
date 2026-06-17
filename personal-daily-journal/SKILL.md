@@ -1,6 +1,6 @@
 ---
 name: daily-journal
-description: A personal end-of-day update skill that gathers what you worked on, drafts an update in your format, lets you review and edit it, then submits it wherever you send updates — a team Slack channel, a Google Doc, a running local journal, or all of the above. Works for any individual: a designer posting an EOD to their team, an IC writing a standup, or someone keeping a record just for themselves. First run walks through a one-time setup. Trigger on `/daily-journal` or when someone wants to write, post, or draft their end-of-day update, daily standup, EOD summary, or daily log — including phrasings like "EOD update", "daily update", "write my standup", "log what I did today", "end of day", "what did I work on today", "draft my update", or "send my EOD".
+description: "A personal end-of-day update skill that gathers what you worked on, drafts an update in your format, lets you review and edit it, then submits it wherever you send updates — a team Slack channel, a Google Doc, a running local journal, or all of the above. Works for any individual: a designer posting an EOD to their team, an IC writing a standup, or someone keeping a record just for themselves. First run walks through a one-time setup. Trigger on `/daily-journal` or when someone wants to write, post, or draft their end-of-day update, daily standup, EOD summary, or daily log — including phrasings like EOD update, daily update, write my standup, log what I did today, end of day, what did I work on today, draft my update, or send my EOD."
 ---
 
 # Daily Journal
