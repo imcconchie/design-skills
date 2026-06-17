@@ -1,0 +1,10 @@
+{
+  "critique_name": "News Design Crit",
+  "transcript_source": {
+    "type": "glean",
+    "_note": "Options: 'glean' (searches app:zoom), 'drive' (needs folder_url), 'file' (user provides path at runtime)"
+  },
+  "slack_channel": null,
+  "_slack_channel_note": "Optional Slack channel ID to read alongside the transcript — useful if Figma comment links or reactions land in a crit channel. Set to null to skip.",
+  "_notes": "critique_name must match the calendar event title used in transcripts. Team members (name + email) are pulled from ../weekly-update/config.json — don't duplicate them here."
+}
