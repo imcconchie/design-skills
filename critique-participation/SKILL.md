@@ -106,7 +106,7 @@ person: {
 Show the participation summary in plain language. Three tiers:
 
 ### Stars
-People who attend consistently AND show work. Attendance ≥ 75% of sessions in the lookback window AND presented at least once. Lead with these — they set the tone.
+People who both show up regularly AND share their work regularly. To qualify: attended ≥ 75% of sessions in the lookback window AND presented in ≥ 3 sessions. One or two presentations is active participation, not a star pattern — the bar is consistent, habitual sharing. If nobody meets it yet, omit the section rather than awarding it to the top scorer.
 
 ### Regulars
 People who show up but haven't shown work recently (last presented > 4 weeks ago, or never). Present but quiet. Not a problem to flag — just worth noticing.
@@ -123,7 +123,7 @@ Critique Participation — [date range]
 [N] sessions | [N] people on the invite
 
 Stars (showing up + showing work)
-  Jasmine Christensen — 4/4 sessions, showed work 3×
+  Jasmine Christensen — 6/8 sessions, showed work 4×
   ...
 
 Regulars (present, not showing work lately)
@@ -149,6 +149,117 @@ Guests on the invite (not tracked):
 After the report, offer one line: *"Want me to draft a nudge message for the gap list, or a note to call out the stars?"*
 
 Don't auto-draft anything. Let the manager decide.
+
+### Leaderboard widget
+
+After the text report, render a visual leaderboard using `show_widget`. Build the HTML from the reconciled data — do not hardcode values.
+
+**Dot encoding per person per session:**
+- `0` — not present (empty circle with outline)
+- `1` — attended (gray filled circle, same tone as the outline)
+- `2` — showed work (Yahoo purple `#7D2EFF` filled circle)
+- `3` — OOO / approved absence (gray filled circle with a × mark)
+
+**Tier assignment:**
+- `star` — attended ≥ 75% of sessions AND presented in ≥ 3 sessions
+- `active` — presented in ≥ 1 session
+- `regular` — attended at least once, never presented
+- `gap` — no appearances in the lookback window
+
+**OOO detection:** If you found an outOfOffice calendar event for a person on a given session date (or they appear in `skip_dates` in config), encode that session as `3` instead of `0`. This excludes it visually and removes it from the denominator when calculating their attendance rate.
+
+**Widget template** — populate `SESSIONS` with the actual session dates (e.g. `["4/28","5/19","5/26"]`) and `PEOPLE` with one object per person sorted by tier then by sessions_presented descending:
+
+```html
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');
+.ldr{font-family:'Inter Tight',sans-serif;padding:0 0 1rem;}
+.ldr-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;}
+.ldr-title{font-size:15px;font-weight:600;color:var(--color-text-primary);letter-spacing:-0.01em;}
+.ldr-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px;}
+.ldr-legend{display:flex;gap:14px;align-items:center;flex-shrink:0;}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--color-text-secondary);}
+.leg-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.leg-dot-empty{width:12px;height:12px;border-radius:50%;border:1.5px solid #ddd;flex-shrink:0;}
+.section-label{font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--color-text-tertiary);text-transform:uppercase;margin:1rem 0 .25rem;padding:0 4px;}
+.row{display:flex;align-items:center;padding:6px 4px;border-radius:8px;}
+.row:hover{background:var(--color-background-secondary);}
+.row-person{display:flex;align-items:center;gap:8px;width:230px;flex-shrink:0;}
+.avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;color:#7D2EFF;background:rgba(125,46,255,.1);}
+.pname{font-size:13px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;}
+.badge{border-radius:9999px;font-size:10px;font-weight:500;padding:2px 8px;flex-shrink:0;white-space:nowrap;}
+.badge-star{background:#7D2EFF;color:#fff;}
+.badge-active{background:rgba(125,46,255,.12);color:#7D2EFF;}
+.badge-regular{background:var(--color-background-secondary);color:var(--color-text-secondary);}
+.badge-gap{background:var(--color-background-secondary);color:var(--color-text-tertiary);}
+.dots{display:flex;flex:1;}
+.dcol{width:calc(100%/VAR_SESSION_COUNT);display:flex;justify-content:center;align-items:center;}
+.dot{width:14px;height:14px;border-radius:50%;}
+.dot-0{background:transparent;border:1.5px solid #ddd;}
+.dot-1{background:#ddd;}
+.dot-2{background:#7D2EFF;}
+.dot-3{background:#ddd;display:flex;align-items:center;justify-content:center;}
+.dot-3::after{content:'×';font-size:9px;font-weight:700;color:#999;line-height:1;}
+.hdr-row{display:flex;margin-bottom:4px;}
+.hdr-spacer{width:230px;flex-shrink:0;}
+.hdr-dates{display:flex;flex:1;}
+.col-hdr{width:calc(100%/VAR_SESSION_COUNT);display:flex;justify-content:center;}
+.col-hdr-txt{font-size:10px;color:var(--color-text-tertiary);font-weight:500;}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:.5rem 0;}
+</style>
+
+<div class="ldr">
+  <div class="ldr-head">
+    <div>
+      <div class="ldr-title">VAR_CRITIQUE_NAME</div>
+      <div class="ldr-sub">VAR_DATE_RANGE &nbsp;·&nbsp; VAR_SESSION_COUNT sessions</div>
+    </div>
+    <div class="ldr-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#7D2EFF;"></div>Showed work</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#ddd;"></div>Attended</div>
+      <div class="leg-item"><div class="leg-dot-empty"></div>Not present</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#ddd;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#999;">×</div>OOO</div>
+    </div>
+  </div>
+  <div class="hdr-row">
+    <div class="hdr-spacer"></div>
+    <div class="hdr-dates" id="ldr-dates"></div>
+  </div>
+  <div class="section-label" id="lbl-star">Stars</div>
+  <div id="tier-star"></div>
+  <div class="divider" id="div-star"></div>
+  <div class="section-label">Active</div>
+  <div id="tier-active"></div>
+  <div class="divider"></div>
+  <div class="section-label">Regular</div>
+  <div id="tier-regular"></div>
+  <div class="divider"></div>
+  <div class="section-label">Gap</div>
+  <div id="tier-gap"></div>
+</div>
+
+<script>
+const SESSIONS = VAR_SESSIONS_ARRAY;
+const PEOPLE = VAR_PEOPLE_ARRAY;
+const LABELS = {star:'Star',active:'Active',regular:'Regular',gap:'Gap'};
+const hdrs = document.getElementById('ldr-dates');
+SESSIONS.forEach(s => { hdrs.innerHTML += `<div class="col-hdr"><span class="col-hdr-txt">${s}</span></div>`; });
+function row(p) {
+  const dots = p.dots.map(d => `<div class="dcol"><div class="dot dot-${d}"></div></div>`).join('');
+  return `<div class="row"><div class="row-person"><div class="avatar">${p.initials}</div><span class="pname">${p.name}</span><span class="badge badge-${p.tier}">${LABELS[p.tier]}</span></div><div class="dots">${dots}</div></div>`;
+}
+['star','active','regular','gap'].forEach(t => {
+  const el = document.getElementById('tier-' + t);
+  PEOPLE.filter(p => p.tier === t).forEach(p => { el.innerHTML += row(p); });
+});
+if (!PEOPLE.some(p => p.tier === 'star')) {
+  document.getElementById('lbl-star').style.display = 'none';
+  document.getElementById('div-star').style.display = 'none';
+}
+</script>
+```
+
+Replace `VAR_CRITIQUE_NAME`, `VAR_DATE_RANGE`, `VAR_SESSION_COUNT`, `VAR_SESSIONS_ARRAY`, and `VAR_PEOPLE_ARRAY` with real values from the run. Initials are the first letter of first name + first letter of last name, uppercased.
 
 ## Voice
 
