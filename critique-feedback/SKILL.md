@@ -1,6 +1,6 @@
 ---
 name: critique-feedback
-description: Synthesizes design critique feedback and sends it as a Slack DM to the presenter. Reads a meeting transcript (file, Google Doc, or Glean), identifies who presented, extracts everything said about their work, and writes a warm, plain-language summary the presenter can actually use. Trigger when someone wants to send post-critique feedback, follow up with a presenter after a crit, or turn a messy transcript into something actionable.
+description: Synthesizes feedback to work presented in design critique and sends it as a Slack DM to the presenter. Reads a meeting transcript, identifies who presented, extracts everything said about their work, and writes a warm, plain-language summary the presenter can actually use. Trigger when someone wants to send post-critique feedback, follow up with a presenter after a crit, or turn a messy transcript into something actionable.
 ---
 
 # Critique Feedback
