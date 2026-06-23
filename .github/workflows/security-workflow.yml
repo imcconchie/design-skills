@@ -64,4 +64,4 @@ jobs:
     steps:
       # yahoo-paranoids/actions/iac-sast action checks out code and runs IAC SAST scanning
       - name: "IAC SAST Scanning"
-        uses: yahoo-paranoids/actions/iac-sast@2d9510a2f77cd35a1385a06f261f6b244f1e681f # v1.1.32
+        uses: yahoo-paranoids/actions/iac-sast@04073ef3eb759ea0589af14047bff86d8d29409f # v1.4.1
