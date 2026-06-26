@@ -23,6 +23,10 @@ The skills here help with things like:
 | [context-reminder](context-reminder/SKILL.md) | A quick "where am I in this work?" anchor — pitched at the goal and feature level, not the session play-by-play. Captures loose threads as they come up mid-flow ("oh that color is wrong", "don't let me forget Y") so passing thoughts don't get lost. Useful when juggling multiple sessions or coming back to a project after a meeting. |
 | [reflect](reflect/SKILL.md) | Five short modes for stepping back and looking at *how* you're working with Claude, not just *what* you're working on: `profile` (what Claude has learned about you), `session` (two-sided debrief of the work just done), `kickoff` (frame something new before starting), `tune` (preferences to add, features underused, token-heavy patterns), and `feedback` (review captured feedback and save what should stick). |
 | [weekly-update](weekly-update/SKILL.md) | Builds your weekly status update from the week's work (past sessions, Linear, Figma), shows it to you to confirm and add anything missed, then appends one clean slide to a shared team deck that rolls up to leadership. Built so a whole team can each run it and the deck assembles itself — with optional scheduling to auto-post each week. |
+| [critique-feedback](critique-feedback/SKILL.md) | Synthesizes feedback from a design critique and sends it as a Slack DM to each presenter. Reads a meeting transcript, identifies who presented, extracts what the room said about their work, and writes a warm, plain-language summary they can actually use. |
+| [critique-leaderboard](critique-leaderboard/SKILL.md) | Tracks design team members' attendance and participation in critique — who showed up and who shared work — and surfaces it as a per-designer record. Useful for 1:1s, nudges, or team visibility. Results can be appended to the team signup doc. |
+| [personal-agentic-process-review](personal-agentic-process-review/SKILL.md) | A personal check-in on how AI is actually showing up in your design practice, based on your real session history. Classifies work by value created (Unblocked, Accelerated, Expanded, Built for next time) and depth of use. Output is a short honest reflection — not a score, not a to-do list. |
+| [shipping-skill-checkpoint](shipping-skill-checkpoint/SKILL.md) | A quick pre-PR readiness pass for a skill you just built or modified. Four short checks — branch consolidation, cold-prompt, stranger-read description, cut speculative branches — that take about 5 minutes and catch what usually slips when shipping skills quickly. |
 
 ## Using a skill
 
@@ -36,6 +40,10 @@ ln -s "$(pwd)/design-project-planner" ~/.claude/skills/design-project-planner
 ln -s "$(pwd)/context-reminder" ~/.claude/skills/context-reminder
 ln -s "$(pwd)/reflect" ~/.claude/skills/reflect
 ln -s "$(pwd)/weekly-update" ~/.claude/skills/weekly-update
+ln -s "$(pwd)/critique-feedback" ~/.claude/skills/critique-feedback
+ln -s "$(pwd)/critique-leaderboard" ~/.claude/skills/critique-leaderboard
+ln -s "$(pwd)/personal-agentic-process-review" ~/.claude/skills/personal-agentic-process-review
+ln -s "$(pwd)/shipping-skill-checkpoint" ~/.claude/skills/shipping-skill-checkpoint
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/design-companion`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
