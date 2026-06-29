@@ -48,7 +48,7 @@ ln -s "$(pwd)/personal-daily-journal" ~/.claude/skills/personal-daily-journal
 ln -s "$(pwd)/content-design-review" ~/.claude/skills/content-design-review
 ```
 
-In Claude Code, you can then invoke a skill via its slash command (e.g. `/design-companion`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
+In Claude Code, you can then invoke a skill via its slash command (e.g. `/content-review`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
 
 ## Contributing
 
