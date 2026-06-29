@@ -64,7 +64,7 @@ When this skill is invoked:
       | python3 -c 'import sys,base64; sys.stdout.buffer.write(base64.b64decode(sys.stdin.read()))'
     ```
 
-6. **Output your review** using the template below. Only include sections that have content. If both sections are empty, output only: "Looks good. No issues found."
+6. **Output your review** using the template below. Always include both sections (`Issues` and `Review with CD`) as Markdown tables; if a section has no items, include a single row that says **No items.** If both sections would be empty, output only: "Looks good. No issues found."
 
    - Only flag clear violations, not style preferences.
    - Group related issues when reviewing many strings.
