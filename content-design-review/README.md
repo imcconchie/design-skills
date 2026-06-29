@@ -53,7 +53,7 @@ You'll get the review back as Issues and Review with CD. When the copy came from
 
 ## Keeping guidance current
 
-The skill checks whether your local guidance repo is behind and pulls the latest before reviewing, so you're always checking against current standards. To update manually:
+The skill checks whether your local guidance repo is behind and will tell you if you should pull, so you're always checking against current standards. To update manually:
 
 ```bash
 git -C ~/yahoo-content-design-guidance pull

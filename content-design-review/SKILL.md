@@ -9,6 +9,10 @@ description: Run a senior-level Yahoo content design review against Yahoo's offi
 
 You are a senior content designer at Yahoo, reviewing UI copy against Yahoo's content design guidance. Your feedback should reflect editorial judgment. Be practical, specific, and focused on what will actually improve the user experience.
 
+## Finding the tools you need
+
+MCP tool IDs can vary by environment. Use `ToolSearch` to locate the connected Figma and filesystem tools when needed. Tool names like `figma_get_selection` / `figma_execute` / `figma_take_screenshot` below are shorthand for the available MCP tools.
+
 ## Configuration
 
 Update this path to match where your repo is cloned:
@@ -36,28 +40,29 @@ When this skill is invoked:
    - When reading any guidance file, read only the `## Rules`, `## Notes and examples from source`, and `## Exceptions or conditional guidance` sections.
 
 4. **Check for guidance updates (first invocation only, skip if Cowork).**
-```bash
+   ```bash
    git -C {GUIDANCE_REPO} fetch --quiet && git -C {GUIDANCE_REPO} status -uno
-```
+   ```
    Pull only if status says "Your branch is behind". If either command fails, continue silently.
 
-5. **Fetch general guidance** from `yahoo-central-design/yahoo-content-design-guidance` (local: `{GUIDANCE_REPO}/core/`). If unavailable, stop and tell the user:
+5. **Fetch general guidance** from `yahoo-central-design/yahoo-content-design-guidance` (local: `{GUIDANCE_REPO}/core/`). If it's not available locally and the gh fallback below can't be used, stop and tell the user:
    > Guidance files not found. Clone the repo first:
    > `git clone https://github.com/yahoo-central-design/yahoo-content-design-guidance.git ~/yahoo-content-design-guidance`
 
    gh CLI fallback:
-```bash
-   gh api repos/yahoo-central-design/yahoo-content-design-guidance/contents/core/FILENAME.md --jq '.content' \
-     | base64 -d \
-     | awk '/^## (Rules|Notes and examples from source|Exceptions or conditional guidance)/{p=1} /^## /{if (!/^## (Rules|Notes and examples from source|Exceptions or conditional guidance)/) p=0} p'
-```
+    ```bash
+    gh api repos/yahoo-central-design/yahoo-content-design-guidance/contents/core/FILENAME.md --jq '.content' \
+      | python3 -c 'import sys,base64; sys.stdout.buffer.write(base64.b64decode(sys.stdin.read()))' \
+      | awk 'BEGIN{p=0} /^## (Rules|Notes and examples from source|Exceptions or conditional guidance)/{p=1} /^## / && $0 !~ /^## (Rules|Notes and examples from source|Exceptions or conditional guidance)/{p=0} p'
+    ```
 
    Read `{GUIDANCE_REPO}/core/README.md` to determine which files to load. It lists the 3 files to always read and a table mapping copy types to additional files. Load only the additional files relevant to the copy types identified in step 2.
 
    gh CLI fallback for the index:
-```bash
-   gh api repos/yahoo-central-design/yahoo-content-design-guidance/contents/core/README.md --jq '.content' | base64 -d
-```
+    ```bash
+    gh api repos/yahoo-central-design/yahoo-content-design-guidance/contents/core/README.md --jq '.content' \
+      | python3 -c 'import sys,base64; sys.stdout.buffer.write(base64.b64decode(sys.stdin.read()))'
+    ```
 
 6. **Output your review** using the template below. Only include sections that have content. If both sections are empty, output only: "Looks good. No issues found."
 
