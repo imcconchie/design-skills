@@ -18,15 +18,16 @@ The skills here help with things like:
 
 | Skill | What it does |
 |---|---|
-| [design-companion](design-companion/SKILL.md) | A designer's read on UI built without one. Drop in a screenshot, PR, spec, or ticket and get lens-organized feedback with inline markers ([Fix] / [Discuss] / [Win] / [Pattern]), plus an optional paste-ready paragraph for PR/Slack and an annotated redline of the screenshot. |
+| [design-feedback-companion](design-feedback-companion/SKILL.md) | A designer's read on UI built without one. Drop in a screenshot, PR, spec, or ticket and get lens-organized feedback with inline markers ([Fix] / [Discuss] / [Win] / [Pattern]), plus an optional paste-ready paragraph for PR/Slack and an annotated redline of the screenshot. |
 | [design-project-planner](design-project-planner/SKILL.md) | Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a calibration plus a steps-led plan, with an optional calendar-grounded shape of the week. For when you'd otherwise jump straight to pixels. |
 | [personal-context-reminder](personal-context-reminder/SKILL.md) | A quick "where am I in this work?" anchor — pitched at the goal and feature level, not the session play-by-play. Captures loose threads as they come up mid-flow ("oh that color is wrong", "don't let me forget Y") so passing thoughts don't get lost. Useful when juggling multiple sessions or coming back to a project after a meeting. |
 | [personal-reflect-with-Claude](personal-reflect-with-Claude/SKILL.md) | Five short modes for stepping back and looking at *how* you're working with Claude, not just *what* you're working on: `profile` (what Claude has learned about you), `session` (two-sided debrief of the work just done), `kickoff` (frame something new before starting), `tune` (preferences to add, features underused, token-heavy patterns), and `feedback` (review captured feedback and save what should stick). |
-| [weekly-update](weekly-update/SKILL.md) | Builds your weekly status update from the week's work (past sessions, Linear, Figma), shows it to you to confirm and add anything missed, then appends one clean slide to a shared team deck that rolls up to leadership. Built so a whole team can each run it and the deck assembles itself — with optional scheduling to auto-post each week. |
+| [wip-weekly-update](wip-weekly-update/SKILL.md) | Builds your weekly status update from the week's work (past sessions, Linear, Figma), shows it to you to confirm and add anything missed, then appends one clean slide to a shared team deck that rolls up to leadership. Built so a whole team can each run it and the deck assembles itself — with optional scheduling to auto-post each week. |
 | [critique-feedback](critique-feedback/SKILL.md) | Synthesizes feedback from a design critique and sends it as a Slack DM to each presenter. Reads a meeting transcript, identifies who presented, extracts what the room said about their work, and writes a warm, plain-language summary they can actually use. |
 | [critique-leaderboard](critique-leaderboard/SKILL.md) | Tracks design team members' attendance and participation in critique — who showed up and who shared work — and surfaces it as a per-designer record. Useful for 1:1s, nudges, or team visibility. Results can be appended to the team signup doc. |
 | [personal-agentic-process-review](personal-agentic-process-review/SKILL.md) | A personal check-in on how AI is actually showing up in your design practice, based on your real session history. Classifies work by value created (Unblocked, Accelerated, Expanded, Built for next time) and depth of use. Output is a short honest reflection — not a score, not a to-do list. |
-| [shipping-skill-checkpoint](shipping-skill-checkpoint/SKILL.md) | A quick pre-PR readiness pass for a skill you just built or modified. Four short checks — branch consolidation, cold-prompt, stranger-read description, cut speculative branches — that take about 5 minutes and catch what usually slips when shipping skills quickly. |
+| [personal-daily-journal](personal-daily-journal/SKILL.md) | A personal end-of-day update skill that gathers what you worked on, drafts an update in your format, lets you review and edit it, then submits it wherever you send updates (Slack, Google Doc, local journal). |
+| [content-design-review](content-design-review/SKILL.md) | Reviews UI copy against Yahoo's official content design guidance. Handles inline strings, file paths, or Figma selections; flags clear violations and surfaces judgment calls for review with a content designer. |
 
 ## Using a skill
 
@@ -35,18 +36,19 @@ Clone the repo, then symlink each skill folder into your local Claude Code skill
 ```bash
 git clone https://github.com/yahoo-central-design/design-responsibilities-skills.git
 cd design-responsibilities-skills
-ln -s "$(pwd)/design-companion" ~/.claude/skills/design-companion
+ln -s "$(pwd)/design-feedback-companion" ~/.claude/skills/design-feedback-companion
 ln -s "$(pwd)/design-project-planner" ~/.claude/skills/design-project-planner
 ln -s "$(pwd)/personal-context-reminder" ~/.claude/skills/personal-context-reminder
 ln -s "$(pwd)/personal-reflect-with-Claude" ~/.claude/skills/personal-reflect-with-Claude
-ln -s "$(pwd)/weekly-update" ~/.claude/skills/weekly-update
+ln -s "$(pwd)/wip-weekly-update" ~/.claude/skills/wip-weekly-update
 ln -s "$(pwd)/critique-feedback" ~/.claude/skills/critique-feedback
 ln -s "$(pwd)/critique-leaderboard" ~/.claude/skills/critique-leaderboard
 ln -s "$(pwd)/personal-agentic-process-review" ~/.claude/skills/personal-agentic-process-review
-ln -s "$(pwd)/shipping-skill-checkpoint" ~/.claude/skills/shipping-skill-checkpoint
+ln -s "$(pwd)/personal-daily-journal" ~/.claude/skills/personal-daily-journal
+ln -s "$(pwd)/content-design-review" ~/.claude/skills/content-design-review
 ```
 
-In Claude Code, you can then invoke a skill via its slash command (e.g. `/design-companion`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
+In Claude Code, you can then invoke a skill via its slash command (e.g. `/content-review`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
 
 ## Contributing
 

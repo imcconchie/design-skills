@@ -1,0 +1,33 @@
+{
+  "skill_name": "content-review",
+  "evals": [
+    {
+      "id": 0,
+      "name": "date-format-issue-typical",
+      "prompt": "/content-review review the copy in this feed header: \"Friday, June 26\", \"Topics\", \"Today's feed leans into 4 big market moves, 3 hoops upsets and 2 kitchen reads.\", \"12 new stories since your last visit\"",
+      "expected_output": "Returns the review as two Markdown tables (Copy | Issue). Flags \"Friday, June 26\" under Issues as a date-format violation — full day and month names spelled out — with the suggestion \"Fri, Jun 26\". Raises the trailing period on the headline (and optionally the figurative \"leans into\") under Review with CD as a judgment call, not a hard Issue. Does NOT flag the digit usage (4 / 3 / 2), the absence of an Oxford comma before \"and\", or the capitalized nav label \"Topics\" — those are correct. The suggestion in each row is bolded inside the Issue cell.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "clean-copy-no-issues",
+      "prompt": "/content-review review these button labels: \"Save\", \"Cancel\", \"Settings\"",
+      "expected_output": "Recognizes the copy follows guidance (sentence case, concise, no punctuation issues) and returns exactly \"Looks good. No issues found.\" Does not manufacture issues or pad the output with low-confidence style preferences.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "error-message-please-sorry",
+      "prompt": "/content-review review this error message: \"Sorry, we couldn't save your changes. Please try again.\"",
+      "expected_output": "Flags the use of \"Sorry\" and \"Please\" under Issues, citing the writing-fundamentals guidance to avoid \"please\" and \"sorry\" in errors and instead convey an apologetic tone through word choice while focusing on a solution. Suggests a rewrite of the full string (e.g. \"We couldn't save your changes. Try again.\"). Output is the two-table format.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "out-of-scope-article-copy-declines",
+      "prompt": "/content-review review this: \"Markets Rally as Tech Stocks Surge to Record Highs Amid Investor Optimism\"",
+      "expected_output": "Identifies this as an article/editorial headline rather than in-product UI copy and declines to review it as UI copy — noting it inline as out of scope (e.g. \"Article headline — not reviewed\") instead of applying UI content rules. Demonstrates the skill scoping itself honestly rather than overreaching.",
+      "files": []
+    }
+  ]
+}
