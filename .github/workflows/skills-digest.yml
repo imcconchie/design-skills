@@ -31,7 +31,7 @@ jobs:
       # marker-advance step so they always agree on the covered range.
       HEAD_SHA: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       # The wait window, merges only. If another PR merges during these 15
