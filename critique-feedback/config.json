@@ -1,8 +1,8 @@
 {
   "critique_name": "News Design Crit (Weekly)",
   "transcript_source": {
-    "type": "glean",
-    "_note": "Options: 'glean' (searches app:googlemeet), 'drive' (needs folder_url), 'file' (user provides path at runtime)"
+    "type": "calendar_attachment",
+    "_note": "Primary: read the 'Notes by Gemini' Google Doc attached to the calendar event. Fallbacks: 'drive' (needs folder_url), 'file' (user provides path at runtime)"
   },
   "slack_channel": null,
   "_slack_channel_note": "Optional Slack channel ID to read alongside the transcript — useful if Figma comment links or reactions land in a crit channel. Set to null to skip.",

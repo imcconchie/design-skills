@@ -24,9 +24,7 @@ Use `ToolSearch` when you need a tool schema:
 
 - Google Calendar → search `"calendar events"` (`calendar-events-list`) — to pull the attendee list from the recurring invite
 - Google Docs → search `"docs documents get"` (for transcripts and the sign-up sheet)
-- Glean → search `"glean search"` (fallback: `app:googlemeet` or keyword search for meeting names)
 - Slack → search `"slack"` (`slack_send_message`, `slack_search_users`, `slack_read_channel`)
-- Google Drive → search `"drive files"` (for `.vtt`, `.txt`, or `.docx` transcripts)
 
 ---
 
@@ -54,12 +52,13 @@ If no calendar event is found matching `critique_name` exactly, fall back to `..
 
 ### Get the transcript
 
-Accept the transcript in any of these forms, in order of preference from what the user provides:
+The transcript is a "Notes by Gemini" Google Doc attached to the calendar event. When you fetch the calendar event in the previous step, look for an attachment with a title matching `"Notes by Gemini"` or `"[critique_name]"` and read it via the Docs tool using its `fileId`.
 
-1. **File path** — read directly (`/path/to/transcript.txt` or `.vtt` or `.docx`)
-2. **Google Doc URL** — read via Docs tool
-3. **Glean search** — search `app:googlemeet "[critique_name]"` filtered by date; read the most recent matching result
-4. **Pasted text** — if the user pastes the transcript into the chat, use it as-is
+If no attachment is found, accept the transcript in any of these fallback forms:
+
+1. **Google Doc URL** — read via Docs tool
+2. **File path** — read directly (`/path/to/transcript.txt` or `.vtt`)
+3. **Pasted text** — if the user pastes the transcript into the chat, use it as-is
 
 For `.vtt` files (WebVTT format), strip the timestamp lines and keep only `SPEAKER: text` pairs.
 
