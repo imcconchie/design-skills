@@ -14,7 +14,7 @@ The skill runs in four phases:
 1. **Load** — get the transcript and pull the attendee list from the calendar invite
 2. **Parse** — identify who presented and separate their feedback from the general meeting noise
 3. **Synthesize** — write a concise, honest feedback summary for each presenter
-4. **Send** — DM each presenter on Slack, with a preview first
+4. **Send** — DM each presenter on Slack
 
 ---
 
@@ -23,8 +23,8 @@ The skill runs in four phases:
 Use `ToolSearch` when you need a tool schema:
 
 - Google Calendar → search `"calendar events"` (`calendar-events-list`) — to pull the attendee list from the recurring invite
-- Google Docs → search `"docs documents get"` (for transcripts stored as Docs)
-- Glean → search `"glean search"` (fallback: `app:zoom` or keyword search for meeting names)
+- Google Docs → search `"docs documents get"` (for transcripts and the sign-up sheet)
+- Glean → search `"glean search"` (fallback: `app:googlemeet` or keyword search for meeting names)
 - Slack → search `"slack"` (`slack_send_message`, `slack_search_users`, `slack_read_channel`)
 - Google Drive → search `"drive files"` (for `.vtt`, `.txt`, or `.docx` transcripts)
 
@@ -50,16 +50,18 @@ If `config.json` is missing, ask: (1) the meeting name as it appears on the cale
 
 Use `calendar-events-list` to find the most recent instance of the event matching `critique_name`. Extract the attendee list — name and email for each person. This is the roster for Slack lookups in Phase 4. You only need one instance (the most recent) to get the list.
 
+If no calendar event is found matching `critique_name` exactly, fall back to `../weekly-update/config.json` for the roster — it has name and email for the full team. Note the fallback in your output so the user knows the calendar lookup didn't land.
+
 ### Get the transcript
 
 Accept the transcript in any of these forms, in order of preference from what the user provides:
 
 1. **File path** — read directly (`/path/to/transcript.txt` or `.vtt` or `.docx`)
 2. **Google Doc URL** — read via Docs tool
-3. **Glean search** — search `app:zoom "[critique_name]"` filtered by date; read the most recent matching result
+3. **Glean search** — search `app:googlemeet "[critique_name]"` filtered by date; read the most recent matching result
 4. **Pasted text** — if the user pastes the transcript into the chat, use it as-is
 
-For `.vtt` files (Zoom's WebVTT format), strip the timestamp lines and keep only `SPEAKER: text` pairs.
+For `.vtt` files (WebVTT format), strip the timestamp lines and keep only `SPEAKER: text` pairs.
 
 If a **Slack channel** is configured in `config.json`, also read recent messages from that channel for the same date — Figma comment links and reactions often land there alongside or instead of verbal feedback.
 
@@ -69,14 +71,14 @@ If a **Slack channel** is configured in `config.json`, also read recent messages
 
 ### Find the presenters
 
-Scan for presentation-start signals:
-- Speaker introduces their work: "I wanted to show", "here's what I've been working on", "let me share", "this is the design for", "presenting", "kicking us off"
+**Primary source: the sign-up sheet.** Read the Google Doc at `https://docs.google.com/document/d/1egbMyP6GKAu8vtEyfWla7GfpXdhpR6WQD3HOxGadlqc/edit?tab=t.0` to get the list of who signed up to present for the current week's session. Use the names from this doc as the authoritative presenter list.
+
+Use the transcript to confirm each presenter is actually present and to draw their **presentation window** — the span from when they start sharing to when the next presenter begins (or the meeting ends). Scan for signals like:
+- Speaker introduces their work: "I wanted to show", "here's what I've been working on", "let me share", "this is the design for"
 - Facilitator introduces them: "Jasmine, you're up", "[Name], want to walk us through"
-- Topic shift: a new section heading or "next up"
+- Topic shift: "next up"
 
-Each identified presenter has a **presentation window** — the span of transcript from when they start to when the next presenter begins (or the meeting ends).
-
-If the user already named the presenter(s) in their message, skip detection and use those names directly.
+If the user already named the presenter(s) in their message, skip the sign-up sheet and use those names directly.
 
 ### Extract feedback
 
@@ -129,26 +131,9 @@ Match each presenter's name to an attendee from the calendar roster (pulled in P
 
 If no match is found, surface the name and ask the user to confirm the email or Slack handle before proceeding.
 
-### Preview
-
-Before sending, show the full DM text for each presenter:
-
-```
-─────────────────────────────────
-DM to: Jasmine Christensen
-─────────────────────────────────
-[full message]
-─────────────────────────────────
-```
-
-Ask: "Send this? (yes / edit / skip)"
-
-If the user says **edit**, let them paste a revised version or describe the change and rewrite it.
-If the user says **skip**, skip that presenter and move to the next.
-
 ### Send
 
-Send via `slack_send_message` as a DM (channel = the user's Slack ID). Confirm sent with a single line: "Sent to [Name]."
+Send via `slack_send_message` as a DM (channel = the presenter's Slack user ID). Confirm sent with a single line: "Sent to [Name]."
 
 ---
 
@@ -166,7 +151,7 @@ The DM is from a person, not a system. Guidelines:
 
 ## Limitations to surface
 
-- **Transcript quality.** Zoom doesn't always catch soft-spoken voices or crosstalk. If a name appears rarely or the transcript looks partial, note it.
+- **Transcript quality.** Google Meet doesn't always catch soft-spoken voices or crosstalk. If a name appears rarely or the transcript looks partial, note it.
 - **Comment threads.** If Figma comments or Slack threads were part of the crit, those won't be in the transcript — configure `slack_channel` to pick them up.
 - **Name ambiguity.** First-name-only speakers can't always be matched to a roster name. Surface unmatched speakers rather than guessing.
 - **Multi-presenter sessions.** When multiple people present in one session, feedback boundaries can blur — if you're unsure whether a comment was directed at presenter A or B, include it for both and flag the ambiguity.
