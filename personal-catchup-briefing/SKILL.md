@@ -49,11 +49,15 @@ Ask for what's missing in one message, then start. Don't interrogate beyond thes
 Search every reachable source, scoped by the project name (and its obvious variants — abbreviations, ticket prefixes, feature names the user mentions) and the date window.
 
 - **Glean** — the primary sweep. Search for the project name filtered to the window (`after:` / `before:`). Look for Slack threads, meeting transcripts and notes docs, and Google Docs edited or commented in range. Follow up with `read_document` on anything that looks decision-bearing.
-- **Jira / Linear** — issues for the project updated in the window: status changes, new tickets, reassignments, closed work. JQL example: `project = X AND updated >= YYYY-MM-DD AND updated <= YYYY-MM-DD`.
+  - Keep `num_results` small (8–10) — large result sets overflow and are mostly noise anyway. Two or three targeted queries beat one broad one.
+  - Generic project names keyword-match unrelated teams (a "community notifications" query will surface infra channels and other products' notification work). Anchor first: find the project's roadmap, PRD, or planning doc, then reuse the exact initiative names and doc titles from it as your next queries. The anchored second pass is where the signal is.
+- **Jira / Linear** — issues for the project updated in the window: status changes, new tickets, reassignments, closed work. Always scope JQL to the project key or team (`project = X AND updated >= YYYY-MM-DD`); never run a bare `text ~` search across all of Jira — it returns the whole company.
 - **Confluence** — pages under the project's space created or updated in range.
 - **Figma** — only if the user points at a file or one is clearly associated with the project; check comments and version history in the window.
 
 Also sweep specifically for the user themself: their name or @-mention in threads, tickets assigned to them, comments on their files, and phrases like "when [name] is back" or "waiting on [name]". This feeds the top tier of the briefing and is easy to miss in a topic-scoped search.
+
+Use the user's **full name and handle** for this sweep, and verify each hit is actually them — a first-name search at a large company will match other people with the same name. Check the team, department, or email on the result before treating it as a signal.
 
 Collect candidates with their source links. Don't summarize yet.
 
