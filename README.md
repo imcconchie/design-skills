@@ -51,6 +51,7 @@ ln -s "$(pwd)/personal-agentic-process-review" ~/.claude/skills/personal-agentic
 ln -s "$(pwd)/personal-daily-journal" ~/.claude/skills/personal-daily-journal
 ln -s "$(pwd)/content-design-review" ~/.claude/skills/content-design-review
 ln -s "$(pwd)/personal-catchup-briefing" ~/.claude/skills/personal-catchup-briefing
+ln -s "$(pwd)/design-handoff-checkpoint" ~/.claude/skills/design-handoff-checkpoint
 ln -s "$(pwd)/design-decision-rationale-packager" ~/.claude/skills/design-decision-rationale-packager
 ln -s "$(pwd)/design-handoff-checkpoint" ~/.claude/skills/design-handoff-checkpoint
 ln -s "$(pwd)/design-narrative-builder" ~/.claude/skills/design-narrative-builder
