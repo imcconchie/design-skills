@@ -28,7 +28,8 @@ The skills here help with things like:
 | [personal-agentic-process-review](personal-agentic-process-review/SKILL.md) | A personal check-in on how AI is actually showing up in your design practice, based on your real session history. Classifies work by value created (Unblocked, Accelerated, Expanded, Built for next time) and depth of use. Output is a short honest reflection — not a score, not a to-do list. |
 | [personal-daily-journal](personal-daily-journal/SKILL.md) | A personal end-of-day update skill that gathers what you worked on, drafts an update in your format, lets you review and edit it, then submits it wherever you send updates (Slack, Google Doc, local journal). |
 | [content-design-review](content-design-review/SKILL.md) | Reviews UI copy against Yahoo's official content design guidance. Handles inline strings, file paths, or Figma selections; flags clear violations and surfaces judgment calls for review with a content designer. |
-| [design-handoff-checkpoint](design-handoff-checkpoint/SKILL.md) | Pre-handoff review of a finished design — checks whether engineering could build it without guessing. Reads the design from Figma plus the surrounding PRD and tickets, then reports a verdict: what's covered and where it lives, what's missing (states, edge cases, behavior rules), and which design intent isn't written down anywhere. Optionally packages the resolved answers to Jira, Linear, or the Figma file. |
+| [personal-catchup-briefing](personal-catchup-briefing/SKILL.md) | Gets someone current on a project after time away. They name the project and the window; the skill sweeps Slack, transcripts, tickets, docs, and Figma comments, then compresses what changed into three tiers: waiting on you, key decisions, and FYI. Built for the person who wasn't there — not a chronological digest. |
+| [design-decision-rationale-packager](design-decision-rationale-packager/SKILL.md) | Reconstructs why a design decision was made from Figma comments, Slack threads, and meeting notes, and packages it as a plain-language writeup for a stakeholder who wasn't in the room. You name the decision and point at the sources you know; it reads them, fills gaps with search, and hands back the writeup in chat. |
 
 ## Using a skill
 
@@ -47,7 +48,8 @@ ln -s "$(pwd)/critique-leaderboard" ~/.claude/skills/critique-leaderboard
 ln -s "$(pwd)/personal-agentic-process-review" ~/.claude/skills/personal-agentic-process-review
 ln -s "$(pwd)/personal-daily-journal" ~/.claude/skills/personal-daily-journal
 ln -s "$(pwd)/content-design-review" ~/.claude/skills/content-design-review
-ln -s "$(pwd)/design-handoff-checkpoint" ~/.claude/skills/design-handoff-checkpoint
+ln -s "$(pwd)/personal-catchup-briefing" ~/.claude/skills/personal-catchup-briefing
+ln -s "$(pwd)/design-decision-rationale-packager" ~/.claude/skills/design-decision-rationale-packager
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/content-review`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
