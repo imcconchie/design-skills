@@ -35,6 +35,7 @@ Read `config.json` before starting. Key fields:
 - `critique_name` — the meeting name, must match the Google Calendar event title exactly
 - `transcript_source` — where transcripts live (`drive`, `glean`, or `file`)
 - `slack_channel` — optional channel ID to read Figma/thread comments from alongside the transcript
+- `figma_read` — set to `true` to read design context from any Figma file shared during the meeting; defaults to `false`
 
 The attendee list comes from the calendar invite — not a separate config. Anyone setting this up for a new team only needs to set their meeting name.
 
@@ -53,6 +54,8 @@ If no calendar event is found matching `critique_name` exactly, fall back to `..
 ### Get the transcript
 
 The transcript is a "Notes by Gemini" Google Doc attached to the calendar event. When you fetch the calendar event in the previous step, look for an attachment with a title matching `"Notes by Gemini"` or `"[critique_name]"` and read it via the Docs tool using its `fileId`.
+
+If `figma_read` is `true` in `config.json`, scan the notes doc for any Figma URLs shared in the meeting chat. If one is found, read its design context using the Figma tool (ToolSearch: `"figma get design context"`). Use this to add specificity to the feedback — reference frame names or components by name where relevant. If no Figma URL is found, skip this step entirely.
 
 If no attachment is found, accept the transcript in any of these fallback forms:
 
@@ -104,15 +107,18 @@ One sentence that names the session and acknowledges they shared their work. Kee
 Example: "Here's what the room said about your [project name] work in today's crit."
 
 ### The feedback
-Group what you found into natural buckets — don't force a rigid structure if the feedback doesn't fit it. Common shapes:
+Group what you found into themes that emerge naturally from the content — name them for what they actually are ("Navigation clarity", "Empty states", "Icon treatment") rather than using fixed buckets. Format each theme as a bold header with bullet points underneath.
 
-- **What landed** — things people specifically praised or validated
-- **Things to dig into** — questions or suggestions that came up more than once, or that pointed in a clear direction
-- **Open threads** — one-off observations worth holding onto even if they didn't get traction
+Each bullet should:
+- Lead with a direct quote if a good one exists — something specific and useful, not just filler
+- Attribute to the speaker by first name if the transcript makes it clear who said it
+- Follow with one sentence of synthesis — what the person was getting at, not just what they said
 
-Write in plain language. Each item should be one or two sentences — enough to be useful, not so much that it becomes a retranscription. Lead with the idea, not the attribution ("the group wondered about..." rather than "at 14:32, Iain said...").
+Example:
+**Empty states**
+- "The notification icon feels too prominent when there's no new content" (Iain) — the question is whether the icon should visually quiet down when there's nothing new, rather than staying the same weight as when there is.
 
-Preserve the specificity. If someone said "the notification icon feels too prominent when there's no new content," write that — don't flatten it to "icon sizing feedback."
+Preserve specificity. Don't flatten a precise observation into a vague category. If only one person said something but it was sharp, include it — don't require consensus to surface a good point.
 
 ### Closing line
 One sentence. Keep it brief and human. Examples:
@@ -140,7 +146,7 @@ Send via `slack_send_message` as a DM (channel = the presenter's Slack user ID).
 
 The DM is from a person, not a system. Guidelines:
 
-- No bullet-point dumps. Write in sentences.
+- Use bolded themes with bullets underneath, not prose paragraphs.
 - No em-dashes. No "positives and areas for growth." No opener like "Great crit today!"
 - Don't hedge everything. If the room clearly liked something, say it.
 - Match the tone of the team — warm and direct.
