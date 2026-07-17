@@ -35,7 +35,7 @@ Not every team has every connector. If a source is unreachable, note it as a gap
 
 Two things are required, and the user provides both — don't infer them:
 
-- **The project.** By name, as the team refers to it. If the user didn't name one, ask. If they name several, run the sweep per project and give each its own briefing sections.
+- **The project.** By name, as the team refers to it. If the user didn't name one, ask — unless their active projects are already known from memory or context; then propose sweeping those instead of blocking on a question. If they name several (or the sweep covers several), run the sweep per project and give each its own briefing sections.
 - **The window.** "I was out July 1–14", "the last two weeks", "since the sprint started". Convert to concrete dates. If they said "I'm back from vacation" with no dates, ask when they left — that's the one date you can't guess.
 
 Ask for what's missing in one message, then start. Don't interrogate beyond these two.
