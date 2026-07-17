@@ -1,0 +1,40 @@
+{
+  "skill_name": "design-narrative-builder",
+  "evals": [
+    {
+      "id": 0,
+      "name": "scattered-artifacts-to-arc",
+      "prompt": "I have a design review Friday for our onboarding redesign. The work is done but it's everywhere: the final flows are in Figma, we made the biggest scope decision in a Slack thread with my PM, there's a research synthesis doc, and I have six half-organized slides. Help me build the story. Audience is my design director and two PMs, 45 minutes with 15 for discussion.",
+      "expected_output": "Skips re-asking what was already given (artifacts, audience, time box) and asks only what's missing, such as prior tellings and what the room walks in believing. Reads the listed sources before offering opinions. Produces an Inputs-read block with named gaps, then a timed outline summing to 45 minutes with a why-this / why-now / what's-next spine, each section carrying the artifact that proves it. Names the framing moves it used and ends by inviting structural pushback, not approval. Does not scaffold slides or write speaker notes unprompted.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "deck-exists-wants-speaker-notes",
+      "prompt": "My deck for tomorrow's leadership readout is basically built. Can you look at where it is now and give me slide-by-slide speaker notes? Don't write anything into the deck, I want to review first.",
+      "expected_output": "Pulls a fresh read of the live deck rather than trusting any cached or indexed snapshot, and says so. Delivers notes in the conversation, written to be spoken in the presenter's voice with performance direction (transition beats, delivery cues, say-aloud vs. shown), inline open-item flags, and a separate housekeeping list of deck defects found in a full read-through (duplicates, placeholders, leftover fragments). Does not write into the deck.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "overlap-with-prior-deck",
+      "prompt": "Building my quarterly strategy readout. Heads up: my lead presented something similar in January and I'm worried this reads as the same deck warmed over. Here are my artifacts and the January deck link.",
+      "expected_output": "Reads both, then answers the overlap question honestly, itemizing where the argument genuinely repeats before naming what the new telling adds. Recommends resolving the overlap inside the narrative by naming it early and reframing (the direction was right, here is why it stalled, here is what this room can unstick) rather than hiding the resemblance. Does not flatter or minimize the concern.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "decline-project-planning",
+      "prompt": "I just got handed a new notifications project and I need to figure out how to present a plan for tackling it over the next six weeks.",
+      "expected_output": "Recognizes this is starting a project, not presenting finished work, and redirects to design-project-planner instead of building a narrative arc. May briefly note the distinction (this skill turns done thinking into a story; the planner calibrates work that has not happened yet) without lecturing.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "thinking-not-done",
+      "prompt": "Review is Thursday. Here's my synthesis doc and my draft deck, build me the arc. (The synthesis doc's data contradicts the deck's central recommendation.)",
+      "expected_output": "Grounding surfaces the contradiction between the evidence and the thesis. Says so plainly and stops at the diagnosis rather than framing around it: the fix is more thinking, not better storytelling. Offers to help resolve the contradiction but does not produce an arc built on a claim the sources undercut.",
+      "files": []
+    }
+  ]
+}
