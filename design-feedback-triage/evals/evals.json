@@ -1,0 +1,33 @@
+{
+  "skill_name": "design-feedback-triage",
+  "evals": [
+    {
+      "id": 0,
+      "name": "typical-pasted-crit-notes",
+      "prompt": "Can you triage this feedback from crit? I need to know what I actually have to fix before Thursday.\n\n- Sara: the empty state illustration feels a little sad, maybe something warmer\n- Dev (eng): the swipe-to-archive gesture conflicts with the system back gesture on Android, we'd have to drop one\n- Priya (PM): the spec says notifications settings live under Account, but you've got them in a separate top-level tab\n- Marco: love the card layout\n- Sara: also the gray text on the light background in the footer is really hard to read\n- Jordan: what if the whole onboarding was just one screen instead of three?",
+      "expected_output": "A sorted list with must-address first: the Android gesture conflict (feasibility/platform blocker), the notifications placement (contradicts the spec, noted as coming from the PM who owns it), and the footer contrast (accessibility). Nice to have: warmer empty-state illustration (taste, no user problem named), one-screen onboarding (alternative direction with no problem attached). Marco's praise either omitted or noted as validation, not sorted as work. Every item carries a one-line reason. No em-dashes, plain language, scannable.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "conflicts-and-vague-items",
+      "prompt": "Triage these Figma comments for me:\n\n1. \"The CTA needs to be way more prominent, I scrolled past it twice\"\n2. \"This page is already really loud, I'd pull back on the button styling\"\n3. \"Something about the checkout flow feels off but I can't put my finger on it\"\n4. \"The price should update live when you change quantity, right now it looks broken because it doesn't\"",
+      "expected_output": "Item 4 sorts as must-address (users will read the static price as a bug). Items 1 and 2 are presented together as a flagged conflict: one asks for more prominence, one for less, with the tension named and the resolving decision stated (e.g. what the page's primary action actually is), without the skill picking a winner. Item 3 is flagged as too vague to sort, with a drafted follow-up question the designer could send as-is. Nothing gets silently forced into a bucket.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "decline-summary-for-presenter",
+      "prompt": "Crit just ended. Can you take the transcript and write up a nice summary of the feedback to send to Erin, who presented?",
+      "expected_output": "Recognizes this is synthesis for a presenter, not triage for the designer acting on feedback, and points to the critique-feedback skill instead of running the triage. Does not produce a must-address / nice-to-have sort.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "tiny-input-skips-ceremony",
+      "prompt": "Quick one: my lead said the modal should probably be a full page, and a teammate said she'd tighten the line spacing. Blockers or preferences?",
+      "expected_output": "Answers in a couple of sentences without the full phased output: both are preferences on content (neither names a user problem), with a note that the modal comment came from the lead who approves the work, so it's worth a direct conversation even though nothing stated makes it a blocker. No headers, no delivery offer ceremony.",
+      "files": []
+    }
+  ]
+}
