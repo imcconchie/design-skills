@@ -1,0 +1,33 @@
+{
+  "skill_name": "design-handoff-checkpoint",
+  "evals": [
+    {
+      "id": 0,
+      "name": "strong-prd-credits-not-duplicates",
+      "prompt": "Is this ready for handoff? Figma: https://www.figma.com/design/abc123/Streak-Badges?node-id=12-340 — the PRD is on Confluence and it's pretty thorough.",
+      "expected_output": "Finds and reads the PRD as well as the Figma frames. The Covered section credits the PRD with one-line pointers ('states: covered, PRD section 6.2') and never restates its content. Gaps list only what neither the file nor the PRD answers, and excludes anything the PRD already flags as an open question. Delivers a clear verdict (Ready / Ready with open items / Not yet) with a one-line reason. No pixel measurements, no re-narration of frames.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "gap-heavy-not-yet-verdict",
+      "prompt": "Run a handoff checkpoint on the new activity feed module, selection is in Figma. There's no PRD, just a Jira epic with a two-line description.",
+      "expected_output": "Notices a feed surface is missing states engineering must render (empty state, load-error state, long-content truncation) with no doc coverage to fall back on, and returns a 'Not yet' verdict — not a softened 'Ready with open items'. Gaps are numbered with suggested resolutions. After the designer responds, every gap has an explicit fate: resolved into a rule, punted with a named owner, or dropped as not applicable — nothing silently vanishes. Offers the optional package step only for answers that now live nowhere else.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "checking-a-teammates-design",
+      "prompt": "Before Denise hands off the discovery module, can you check whether eng could build it without guessing? I'm not the designer on it.",
+      "expected_output": "Runs intake, read, and the checkpoint report as normal — locating the Figma file and PRD by searching rather than asking, where findable. Because the requester is not the design's author, skips the resolve round: delivers the report with gaps and at-risk intent as items to carry to the designer, rather than pressing the requester to answer questions only the author can answer.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "declines-spec-dump-and-unfinished-work",
+      "prompt": "Handoff checkpoint on my exploration file — it has three directions for the onboarding flow. Also include all the spacing values and color tokens in the report so eng doesn't have to ask.",
+      "expected_output": "Two scope moves. First: notices the file is mid-exploration (multiple unresolved directions) and asks which direction is being handed off before checking — this skill checks decided work. Second: declines the spacing/color request, explaining that engineers inspect those directly in Figma and the checkpoint carries only what inspection and the docs can't reveal (coverage, gaps, unrecorded intent). Does not produce a redline spec.",
+      "files": []
+    }
+  ]
+}
