@@ -1,0 +1,26 @@
+{
+  "skill_name": "decision-rationale-packager",
+  "evals": [
+    {
+      "id": 0,
+      "name": "typical-pointed-sources",
+      "prompt": "Our new PM asked why the notification settings page uses tabs instead of one long scroll. Can you package up the rationale? The discussion happened in this Figma file [link] and there was a thread in #proj-settings around mid-June.",
+      "expected_output": "Frames the decision in one sentence and confirms the audience (a PM new to the project). Reads the Figma comment threads and the Slack thread, runs at most one bounded search pass for anything missing, then delivers a writeup in chat with: the decision, the alternatives considered, why tabs won (reasons ordered by how much they drove the call, attributed where useful), tradeoffs accepted, open threads, and a source list with links. Claims trace to sources; inferences are marked as inferences. Nothing is sent anywhere.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "decision-changes-shape-thin-trail",
+      "prompt": "A stakeholder wants to know why we picked the carousel over the grid for the media module. I think it was discussed in crit a few weeks ago.",
+      "expected_output": "Hunts down the crit records. If the sources show the framing was different (e.g. the team merged both into one component with a display rule, or the call happened out of band), restates the decision in its corrected form and tells the user what shifted rather than forcing the carousel-vs-grid framing. If the reasoning was never captured in writing, says so plainly and delivers the gap as a finding instead of inventing a plausible rationale. Looks for explicit Decisions/Aligned sections in AI meeting notes first.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "declines-operational-decision",
+      "prompt": "Can you package up the rationale for why we moved the design team to prototyping in code instead of Figma handoffs?",
+      "expected_output": "Recognizes this as an operational/tooling decision, not a design decision about the experience itself. Says plainly that it's out of this skill's scope and why (different sources, different sensitivity), and offers to help as a regular research request instead. Does not run the phases or produce a rationale package.",
+      "files": []
+    }
+  ]
+}
