@@ -55,6 +55,8 @@ Search every reachable source, scoped by the project name (and its obvious varia
 - **Confluence** — pages under the project's space created or updated in range.
 - **Figma** — only if the user points at a file or one is clearly associated with the project; check comments and version history in the window.
 
+Expect oversized results. Glean and Jira responses routinely exceed the output limit and get saved to a file — that's normal, not an error. Read Glean's saved file directly (it's line-oriented), and pull only the fields you need from Jira's JSON with `jq` (key, status, summary, assignee, updated) instead of reading the whole thing. A one-line-per-ticket extraction is all the Sort phase needs.
+
 Also sweep specifically for the user themself: their name or @-mention in threads, tickets assigned to them, comments on their files, and phrases like "when [name] is back" or "waiting on [name]". This feeds the top tier of the briefing and is easy to miss in a topic-scoped search.
 
 Use the user's **full name and handle** for this sweep, and verify each hit is actually them — a first-name search at a large company will match other people with the same name. Check the team, department, or email on the result before treating it as a signal.
