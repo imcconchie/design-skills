@@ -1,5 +1,5 @@
 ---
-name: decision-rationale-packager
+name: design-decision-rationale-packager
 description: Reconstructs why a design decision was made from Figma comments, Slack threads, and meeting notes, and packages it as a plain-language writeup for a stakeholder who wasn't in the room. Scoped to design decisions — choices about the user experience, the product, UI and interaction direction, and the user or business rationale behind them. Not for operational calls like staffing, process, tooling, or roadmap priority. The user names the decision and points at the sources they know about; the skill reads them deeply, fills gaps with search, and hands back the writeup in chat. Trigger when someone needs to explain a past design decision to a stakeholder, gets asked "why did we design it this way", wants a decision trail for a handoff or review, or says "package up the rationale."
 ---
 
