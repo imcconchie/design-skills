@@ -89,6 +89,7 @@ Some skills call out to MCP servers. The currently shipped skills assume these c
 - **Glean** — `glean_default`
 - **Linear** — `linear-server`
 - **Figma** — `plugin_figma_figma`
+- **Jira / Atlassian** — the Atlassian MCP connector (used by design-handoff-checkpoint for reading PRDs/tickets and posting to Jira)
 
 If a connector isn't installed, the affected tool calls will fail gracefully and the skill will flag that source as a gap rather than crash. For full functionality, install:
 
