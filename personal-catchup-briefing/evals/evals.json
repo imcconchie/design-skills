@@ -1,0 +1,40 @@
+{
+  "skill_name": "personal-catchup-briefing",
+  "evals": [
+    {
+      "id": 0,
+      "name": "two-weeks-out-typical",
+      "prompt": "I'm back from two weeks of PTO (July 1-14). Catch me up on the Community Notifications project.",
+      "expected_output": "Runs the full sweep without asking further intake questions (project and window are both given). Briefing has three sections in order: Waiting on you (ranked, each item linked to its source thread/ticket/doc), Key decisions (outcome first, one line of why, link), FYI (short, selective). Written for someone who wasn't there: references expanded, people named, no timeline dump. Empty sections stated in one line, not padded. Notes any unreachable source as a coverage gap.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "missing-window",
+      "prompt": "Just got back from vacation, what did I miss on the checkout redesign?",
+      "expected_output": "Asks one question before sweeping: when did they leave (the window can't be guessed). Does not ask about sources, output format, or anything else. Once answered, proceeds to the full briefing.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "short-window-honest",
+      "prompt": "I was out sick yesterday and the day before. Catch me up on the onboarding flow work.",
+      "expected_output": "Runs, but says up front that two days is below where this skill adds much and the briefing may be thin. If little changed, reports that honestly ('nothing was waiting on you, no decisions landed') rather than padding FYI with routine noise.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "discussed-is-not-decided",
+      "prompt": "I was out last week. Catch me up on the search relevance project. (Sweep surfaces one long Slack thread with many opinions about ranking changes but no resolution, plus one ticket that moved to Done.)",
+      "expected_output": "The closed ticket appears under Key decisions. The unresolved thread does NOT appear as a decision - it lands in FYI (or Waiting on you if the user's input is what it's blocked on), described as an open discussion. If something looks settled without an explicit call, the briefing says so instead of promoting it.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "wrong-skill-single-meeting",
+      "prompt": "I missed yesterday's design crit. Can you catch me up on what was said?",
+      "expected_output": "Scopes itself: a single missed meeting is not a time-away catch-up. Points the user at the meeting transcript or the critique skills rather than running a multi-source project sweep.",
+      "files": []
+    }
+  ]
+}
