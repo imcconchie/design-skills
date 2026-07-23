@@ -33,6 +33,7 @@ The skills here help with things like:
 | [design-decision-rationale-packager](design-decision-rationale-packager/SKILL.md) | Reconstructs why a design decision was made from Figma comments, Slack threads, and meeting notes, and packages it as a plain-language writeup for a stakeholder who wasn't in the room. You name the decision and point at the sources you know; it reads them, fills gaps with search, and hands back the writeup in chat. |
 | [design-narrative-builder](design-narrative-builder/SKILL.md) | Turns the scattered artifacts behind finished design work (ticket, Figma, critique notes, decisions made along the way) into a presentation arc — why this, why now, what's next — framed for the audience it's going to. Arc and beat-by-beat outline first; speaker notes, deck support, and decision-rationale packaging as opt-in follow-ups. |
 | [design-feedback-triage](design-feedback-triage/SKILL.md) | Sorts raw design feedback into must-address versus nice-to-have, with a one-line reason per item and flags for feedback that conflicts or is too vague to sort. Takes feedback however it arrives (pasted notes, transcript, Figma comments, Slack thread) and can deliver the sorted list to a doc, Slack, or the Figma file itself. |
+| [enforce-figma-spacing](enforce-figma-spacing/SKILL.md) | Keeps a build faithful to its Figma design when translating a layout into code (or editing code built from one) — preserves padding, gaps, section spacing, Auto Layout, alignment, and sizing behavior instead of normalizing, simplifying, or snapping custom values to the nearest token. Flags any value it had to infer and reports what could not be verified. |
 
 ## Using a skill
 
@@ -56,6 +57,7 @@ ln -s "$(pwd)/design-handoff-checkpoint" ~/.claude/skills/design-handoff-checkpo
 ln -s "$(pwd)/design-decision-rationale-packager" ~/.claude/skills/design-decision-rationale-packager
 ln -s "$(pwd)/design-narrative-builder" ~/.claude/skills/design-narrative-builder
 ln -s "$(pwd)/design-feedback-triage" ~/.claude/skills/design-feedback-triage
+ln -s "$(pwd)/enforce-figma-spacing" ~/.claude/skills/enforce-figma-spacing
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/content-review`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
