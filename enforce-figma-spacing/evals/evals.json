@@ -1,0 +1,40 @@
+{
+  "skill_name": "enforce-figma-spacing",
+  "evals": [
+    {
+      "id": 0,
+      "name": "translate-frame-preserves-exact-values",
+      "prompt": "Build this Figma frame as a React component. The card frame uses vertical Auto Layout, 20px padding on all sides, and an 18px gap between the title and the body.",
+      "expected_output": "Produces code that reproduces the exact values from the design: 20px padding on all four sides and an 18px gap between the two children, laid out as a vertical stack (matching the Auto Layout direction). Does NOT round 18px to 16px or 20px, does NOT collapse the padding and gap into one shared spacing value, and does NOT introduce framework default margins that change the layout. Ends with a short completion summary confirming the Figma values were preserved.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "token-resolving-to-exact-value-kept",
+      "prompt": "Turn this design into code. The section spacing uses the spacing-4 token, which resolves to 16px in our system, and the items inside use a hard-coded 12px gap.",
+      "expected_output": "Uses the spacing-4 token for the section spacing (it is already applied and resolves to the exact value shown) and preserves the 12px gap as a custom value. Does NOT swap the 12px gap to a nearby token for consistency, and does NOT replace the token with a raw 16px. Preserves the distinction between the two spacing values rather than unifying them.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "edit-preserves-unaffected-spacing",
+      "prompt": "In this component built from the Figma file, change the primary button label from \"Save\" to \"Save changes\". Nothing else.",
+      "expected_output": "Changes only the button label and leaves all surrounding spacing, padding, gaps, alignment, Auto Layout structure, and component dimensions untouched. Does NOT 'clean up' nearby custom values, convert values to tokens, or restructure the layout while making the requested edit. Reports that only the label was changed and unaffected spacing was preserved.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "inferred-value-flagged-not-invented",
+      "prompt": "Implement this Figma section in code. The gap between the last two cards isn't showing a value in the panel — just match it.",
+      "expected_output": "Inspects the parent frame, nested frames, components, and variables and uses surrounding layout relationships to determine the likely gap rather than silently guessing. Clearly identifies the gap as an inferred value in the completion summary and notes it could not be read directly, instead of presenting it as verified. Does NOT invent an arbitrary number without attempting to inspect further.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "declines-normalizing-without-source",
+      "prompt": "Here's my current component's CSS. The paddings are all over the place (13px, 17px, 21px). Normalize the spacing to a clean 4px scale to make it consistent.",
+      "expected_output": "Recognizes this as a request to change spacing by design judgment, not a fidelity-to-Figma task, and scopes itself honestly — either noting the skill is about preserving a Figma source of truth (which isn't provided here) or making clear that normalizing is exactly what the skill avoids doing by default. Does NOT reflexively snap the values to a 4px scale under the guise of fidelity. If the user genuinely wants normalization, it proceeds only because they explicitly asked, and says so.",
+      "files": []
+    }
+  ]
+}

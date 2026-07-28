@@ -22,7 +22,7 @@ The skills here help with things like:
 | [design-project-planner](design-project-planner/SKILL.md) | Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a calibration plus a steps-led plan, with an optional calendar-grounded shape of the week. For when you'd otherwise jump straight to pixels. |
 | [personal-context-reminder](personal-context-reminder/SKILL.md) | A quick "where am I in this work?" anchor — pitched at the goal and feature level, not the session play-by-play. Captures loose threads as they come up mid-flow ("oh that color is wrong", "don't let me forget Y") so passing thoughts don't get lost. Useful when juggling multiple sessions or coming back to a project after a meeting. |
 | [personal-reflect-with-Claude](personal-reflect-with-Claude/SKILL.md) | Five short modes for stepping back and looking at *how* you're working with Claude, not just *what* you're working on: `profile` (what Claude has learned about you), `session` (two-sided debrief of the work just done), `kickoff` (frame something new before starting), `tune` (preferences to add, features underused, token-heavy patterns), and `feedback` (review captured feedback and save what should stick). |
-| [wip-weekly-update](wip-weekly-update/SKILL.md) | Builds your weekly status update from the week's work (past sessions, Linear, Figma), shows it to you to confirm and add anything missed, then appends one clean slide to a shared team deck that rolls up to leadership. Built so a whole team can each run it and the deck assembles itself — with optional scheduling to auto-post each week. |
+| [weekly-update](weekly-update/SKILL.md) | Builds your weekly status update from the week's work (past sessions, Linear, Figma), shows it to you to confirm and add anything missed, then appends one clean slide to a shared team deck that rolls up to leadership. Built so a whole team can each run it and the deck assembles itself — with optional scheduling to auto-post each week. |
 | [critique-feedback](critique-feedback/SKILL.md) | Synthesizes feedback from a design critique and sends it as a Slack DM to each presenter. Reads a meeting transcript, identifies who presented, extracts what the room said about their work, and writes a warm, plain-language summary they can actually use. |
 | [critique-leaderboard](critique-leaderboard/SKILL.md) | Tracks design team members' attendance and participation in critique — who showed up and who shared work — and surfaces it as a per-designer record. Useful for 1:1s, nudges, or team visibility. Results can be appended to the team signup doc. |
 | [personal-agentic-process-review](personal-agentic-process-review/SKILL.md) | A personal check-in on how AI is actually showing up in your design practice, based on your real session history. Classifies work by value created (Unblocked, Accelerated, Expanded, Built for next time) and depth of use. Output is a short honest reflection — not a score, not a to-do list. |
@@ -33,6 +33,7 @@ The skills here help with things like:
 | [design-decision-rationale-packager](design-decision-rationale-packager/SKILL.md) | Reconstructs why a design decision was made from Figma comments, Slack threads, and meeting notes, and packages it as a plain-language writeup for a stakeholder who wasn't in the room. You name the decision and point at the sources you know; it reads them, fills gaps with search, and hands back the writeup in chat. |
 | [design-narrative-builder](design-narrative-builder/SKILL.md) | Turns the scattered artifacts behind finished design work (ticket, Figma, critique notes, decisions made along the way) into a presentation arc — why this, why now, what's next — framed for the audience it's going to. Arc and beat-by-beat outline first; speaker notes, deck support, and decision-rationale packaging as opt-in follow-ups. |
 | [design-feedback-triage](design-feedback-triage/SKILL.md) | Sorts raw design feedback into must-address versus nice-to-have, with a one-line reason per item and flags for feedback that conflicts or is too vague to sort. Takes feedback however it arrives (pasted notes, transcript, Figma comments, Slack thread) and can deliver the sorted list to a doc, Slack, or the Figma file itself. |
+| [enforce-figma-spacing](enforce-figma-spacing/SKILL.md) | Keeps a build faithful to its Figma design when translating a layout into code (or editing code built from one) — preserves padding, gaps, section spacing, Auto Layout, alignment, and sizing behavior instead of normalizing, simplifying, or snapping custom values to the nearest token. Flags any value it had to infer and reports what could not be verified. |
 
 ## Using a skill
 
@@ -45,7 +46,7 @@ ln -s "$(pwd)/design-feedback-companion" ~/.claude/skills/design-feedback-compan
 ln -s "$(pwd)/design-project-planner" ~/.claude/skills/design-project-planner
 ln -s "$(pwd)/personal-context-reminder" ~/.claude/skills/personal-context-reminder
 ln -s "$(pwd)/personal-reflect-with-Claude" ~/.claude/skills/personal-reflect-with-Claude
-ln -s "$(pwd)/wip-weekly-update" ~/.claude/skills/wip-weekly-update
+ln -s "$(pwd)/weekly-update" ~/.claude/skills/weekly-update
 ln -s "$(pwd)/critique-feedback" ~/.claude/skills/critique-feedback
 ln -s "$(pwd)/critique-leaderboard" ~/.claude/skills/critique-leaderboard
 ln -s "$(pwd)/personal-agentic-process-review" ~/.claude/skills/personal-agentic-process-review
@@ -56,6 +57,7 @@ ln -s "$(pwd)/design-handoff-checkpoint" ~/.claude/skills/design-handoff-checkpo
 ln -s "$(pwd)/design-decision-rationale-packager" ~/.claude/skills/design-decision-rationale-packager
 ln -s "$(pwd)/design-narrative-builder" ~/.claude/skills/design-narrative-builder
 ln -s "$(pwd)/design-feedback-triage" ~/.claude/skills/design-feedback-triage
+ln -s "$(pwd)/enforce-figma-spacing" ~/.claude/skills/enforce-figma-spacing
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/content-review`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.
