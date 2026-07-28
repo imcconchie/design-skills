@@ -1,0 +1,29 @@
+{
+  "skill_name": "roster-builder-blank",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to set up a roster for my team so my other skills stop asking me who's on it. Can you build one?",
+      "expected_output": "Runs the guided build as a conversation, not a form: asks the team name, asks for (and searches for) the team Slack channel before anything else, offers the source options (Slack channel recommended, calendar invite, Google Group, pasted list) with a note on how each over/under-counts, pulls candidates, and pauses for the user to confirm/edit the list. Asks the alias question concretely. Asks what the team calls its sub-teams, makes a best-effort assignment pass marked with uncertainty, and lets the user correct it. Writes roster.json, summarizes, suggests consumer skills like weekly-update, and offers the 30-day self-check.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Run the roster check.",
+      "expected_output": "Reads roster.json, lists the Slack channel members, reads history since last_checked for joins, welcome posts, self-intros, and farewells. Classifies everyone as member / known non-member / unknown; unknowns become proposed additions with evidence strength stated and profile details pre-filled. Missing members are flagged, never removed. Reports 'no changes' honestly when nothing moved. Applies only confirmed changes, records declined people in non_members, syncs consumers, updates last_checked either way. Offers a drafted (never auto-sent) Slack confirmation for confirmed additions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "quick one — whenever our crit transcripts come back, Mika shows up as 'Micah'. can the roster know that so the crit tracking stops missing them?",
+      "expected_output": "Adds \"Micah\" to Mika's aliases array in roster.json (creating the field if absent), confirms the change, and notes that name-matching skills should now resolve Micah → Mika. No live Slack calls needed.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "We built our roster from the design team calendar invite last month. Turns out two of the people on it are PM guests who join our standup but aren't designers — get them off the roster. Also Priya Raman just joined the Checkout squad.",
+      "expected_output": "Confirms which two people before removing, moves them to non_members with a reason (so a future refresh against the invite doesn't re-propose them), adds Priya after pulling her email/handle/timezone from her Slack profile (asking only for what it can't find, never inventing an email), then syncs any consumer files and summarizes the three changes.",
+      "files": []
+    }
+  ]
+}

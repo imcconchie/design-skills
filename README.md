@@ -34,6 +34,7 @@ The skills here help with things like:
 | [design-narrative-builder](design-narrative-builder/SKILL.md) | Turns the scattered artifacts behind finished design work (ticket, Figma, critique notes, decisions made along the way) into a presentation arc — why this, why now, what's next — framed for the audience it's going to. Arc and beat-by-beat outline first; speaker notes, deck support, and decision-rationale packaging as opt-in follow-ups. |
 | [design-feedback-triage](design-feedback-triage/SKILL.md) | Sorts raw design feedback into must-address versus nice-to-have, with a one-line reason per item and flags for feedback that conflicts or is too vague to sort. Takes feedback however it arrives (pasted notes, transcript, Figma comments, Slack thread) and can deliver the sorted list to a doc, Slack, or the Figma file itself. |
 | [enforce-figma-spacing](enforce-figma-spacing/SKILL.md) | Keeps a build faithful to its Figma design when translating a layout into code (or editing code built from one) — preserves padding, gaps, section spacing, Auto Layout, alignment, and sizing behavior instead of normalizing, simplifying, or snapping custom values to the nearest token. Flags any value it had to infer and reports what could not be verified. |
+| [roster-builder-blank](roster-builder-blank/SKILL.md) | Blank starter template for a roster-management skill. Builds a shared team roster (names, emails, squads, name aliases) through a guided flow, then keeps it current by watching the team's Slack channel; skills like weekly-update and critique-leaderboard read from it instead of keeping their own lists. Copy and customize the inputs for your own team. |
 
 ## Using a skill
 
@@ -58,6 +59,7 @@ ln -s "$(pwd)/design-decision-rationale-packager" ~/.claude/skills/design-decisi
 ln -s "$(pwd)/design-narrative-builder" ~/.claude/skills/design-narrative-builder
 ln -s "$(pwd)/design-feedback-triage" ~/.claude/skills/design-feedback-triage
 ln -s "$(pwd)/enforce-figma-spacing" ~/.claude/skills/enforce-figma-spacing
+ln -s "$(pwd)/roster-builder-blank" ~/.claude/skills/roster-builder-blank
 ```
 
 In Claude Code, you can then invoke a skill via its slash command (e.g. `/content-review`) or by describing the situation — each skill documents its own triggers in its `SKILL.md`. Symlinking keeps your local copy in sync with this repo, so `git pull` is all you need to get updates.

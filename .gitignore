@@ -1,2 +1,5 @@
 # macOS
 .DS_Store
+
+# Team rosters built by roster-builder-blank stay local in this shared repo (the Slack canvas is the team-visible copy)
+roster-builder-blank/roster.json
