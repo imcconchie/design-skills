@@ -1,0 +1,27 @@
+{
+  "_note": "Example only — the builder writes the real roster.json next to SKILL.md on first run. Field meanings are documented in SKILL.md.",
+  "team_name": "Acme Design",
+  "group_label": "squads",
+  "sources": {
+    "built_from": "slack",
+    "slack": {
+      "channel_name": "acme-design-team",
+      "channel_id": "C0EXAMPLE1",
+      "_note": "The channel the refresh watches for arrivals and departures. Membership here is a signal to propose from, never proof someone is on the team."
+    }
+  },
+  "consumers": [
+    { "path": "../weekly-update/config.json", "key": "members" }
+  ],
+  "refresh": {
+    "interval_days": 30,
+    "last_checked": "2026-01-15"
+  },
+  "members": [
+    { "name": "Sam Rivera", "email": "sam.rivera@example.com", "slack_handle": "srivera", "role": "designer", "squad": "Checkout", "timezone": "America/New_York", "aliases": ["Samuel"] },
+    { "name": "Dana Okafor", "email": "dana.okafor@example.com", "slack_handle": "dokafor", "role": "manager", "squad": "Leads", "timezone": "America/Los_Angeles" }
+  ],
+  "non_members": [
+    { "name": "Lee Park", "email": "lee.park@example.com", "slack_handle": "lpark", "reason": "Research partner, sits in the channel but isn't on the design team" }
+  ]
+}
