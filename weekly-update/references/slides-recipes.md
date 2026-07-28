@@ -58,7 +58,9 @@ fields=slides(objectId,
       elementGroup(children(objectId,description,shape(text(textElements(textRun(content))))))))))
 ```
 
-From it, find each template by its `wu:template kind=…` speaker-notes tag and record: the template slide's `objectId`; each tagged slot's element `objectId` (`description` = `wu:squad`, `wu:body`, …); for the project template also the **proto-link text leaf** and its **top-level group** `objectId` (the nested `group → group → [pill, text]`) and the gray `wu:image:1` block. Also read `layouts[]` and record the cover/title layout `objectId` by `displayName`. Store all of it in `deck_map`. (Tip: count your parens — the API rejects an unbalanced field mask.)
+Find the templates by the **"Templates — do not present" section**, not by the note tag. The four library templates live as the slides in that section (its divider's id is in `deck_map.templates_section_divider_id`, e.g. `templates_divider`); take the one slide of each `kind` (`divider`, `squad-divider`, `project`, `closer`) that sits there. **Do not** identify templates by the `wu:template kind=…` note alone — duplicated content slides *inherit* that tag, so ~every posted slide carries it too; the section is the reliable discriminator.
+
+For each template record: the slide's `objectId`; each tagged slot's element `objectId` (`description` = `wu:squad`, `wu:body`, …). Note the **divider has two `wu:week` elements** — store both (an array). For the project template also record the **proto-link text leaf** (`wu:proto-link`) and its **top-level group** `objectId` (`wu:proto-link:group` — the outermost of the nested `group → group → [pill, text]`, the thing you delete to hide the button) and the gray `wu:image:1` block. Also read `layouts[]` and record the cover/title layout `objectId` by `displayName`. Store all of it in `deck_map`, set `built_for_deck_id = deck_id`. (Tip: count your parens — the API rejects an unbalanced field mask.)
 </details>
 
 ### Tier 2 — the deck index: object IDs only (one tiny read)
@@ -156,7 +158,7 @@ slides.batchUpdate({ presentationId, requests: [
 
 People edit their own slide directly in the WIP deck, so a re-run must not silently overwrite their changes. Use the slide's **speaker notes** as a tamper-check:
 
-- **When the skill writes a slide,** also write a stamp into its speaker notes (the notes page's shape), e.g. `weekly-update:stamp:v1:<short hash of the body text the skill inserted>`. Speaker notes don't show on the slide, so this is invisible in the read-out.
+- **When the skill writes a slide, REPLACE its speaker notes with the stamp — don't append.** A duplicated copy inherits the template's `wu:template kind=…` note, so if you only append, the content slide keeps masquerading as a template and breaks template-discovery (this is exactly why the deck currently has ~40 content slides carrying `wu:template`). Overwrite the notes text so the only thing left is the stamp, and carry the kind *inside the stamp*: `weekly-update:stamp:v1:kind=<kind>:<short hash of the body text the skill inserted>`. That keeps the bare `wu:template kind=…` marker exclusive to the real library templates, and guarantees every skill-written slide is stamped. Speaker notes don't show on the slide, so this is invisible in the read-out.
 - **Lock flag.** When someone finalizes a slide early (PTO case), append `weekly-update:locked` to the same notes. A scheduled/unattended run that sees `locked` skips that person entirely. Locking is removed by re-running interactively and choosing to unlock.
 - **On a re-run,** read the existing slide's body text and its stamp. Recompute the hash of the *current* body and compare to the stamped hash:
   - **Match** → the skill's own content is untouched; safe to delete + recreate with the refreshed draft (re-stamp it).
