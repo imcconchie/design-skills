@@ -21,7 +21,6 @@
   "lead_email": "iain.mcconchie@yahooinc.com",
   "squad_order": ["Home", "Community", "News App", "News Web & More", "Weather", "Games", "Yahoo Everywhere", "Newsgroup Leads"],
   "squad_order_note": "Canonical order the squad sections appear in each week's block. Every squad that has at least one member below gets its own divider — driven by this list, so adding a squad here (or a member with a new squad) gives it a section automatically; nobody has to be hand-slotted into another squad's divider. 'Newsgroup Leads' (the managers) is always ordered LAST, right before the closer — keep it at the end of this array.",
-  "members_source": "../team-roster/roster.json — the canonical team roster. Edit membership there (or via the team-roster skill), which syncs this array; hand-edits here get overwritten on the next sync.",
   "members": [
     { "name": "Alexa Verroi", "email": "alexa.verroi@yahooinc.com", "role": "designer", "squad": "Games", "timezone": "America/New_York", "figma_id": "1242559183719848125" },
     { "name": "Ashleigh Kaneski", "email": "ashleigh.kaneski@yahooinc.com", "role": "designer", "squad": "Home", "timezone": "America/Chicago", "figma_id": "1590086105469871577" },
