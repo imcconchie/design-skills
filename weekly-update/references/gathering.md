@@ -63,13 +63,13 @@ This is a **corroborating** signal, not a standalone verdict: a file that *chang
 
 The `id` mapping is only *proven* by a run against a known week — the config table alone doesn't confirm it. At onboarding, run the gather for a week whose truth the person already knows and check two things: are *their* edits credited to them, and are non-roster editors (other designers, contractors, the system "Figma" author) correctly left out? A missing or misattributed name means that person's `figma_id` needs setting. This known-week check is what turns "looks right" into "verified."
 
-### The screenshot is a separate, partly-manual step
+### The image — auto-render an *explicit* frame, otherwise ask
 
-Version history gives you the **file**, the **milestone**, and the **link** — but not the picture. Auto-capturing the changed frame's image is **not wired up**: it needs either the live Desktop Bridge plugin (often not connected on an unattended run) or a headless REST image export (untested). So, until that's proven out:
+Version history gives you the **file**, the **milestone**, and the **link**. Whether you can also get the **picture** automatically comes down to one thing: **do you have a specific frame, i.e. a node id?**
 
-- **Auto-attach the file/frame link** to the slide — we always have that.
-- **Leave the image to the Confirm step as a *targeted* prompt**, e.g. *"You shipped 'Components published' in News — Components on Thu — drop a screenshot, or I'll use the file link."* — or use whatever the person dropped in their capture spot during the week.
-- The **link-only fallback is fine** — it's clickable, which actually suits a work-in-progress deck better than a static image.
+- **A frame is explicit → render it, no prompt.** A Figma link that points at a selected frame carries the node id in its URL (`…/design/<fileKey>/File?node-id=1-42` → frame `1:42`). When the gather has such a link (from Slack, a session, or the person's capture spot), export that node to a PNG via the connected Figma MCP and place it — the full recipe is in [slides-recipes.md §5](slides-recipes.md#5-image-and-prototype-link). Prefer the **official Figma MCP export** (works from `fileKey`+`nodeId` against the cloud, so it survives an unattended run); the Desktop Bridge plugin is a bonus, not a requirement.
+- **A frame is *not* explicit → ask; never guess.** A bare file link (no `node-id`), or a file with no obvious single frame, means we don't know *which* artboard represents the week's work. **Don't auto-pick one.** On an interactive run, prompt: *"Which frame should I feature? Click it in Figma and paste the link — it'll include the frame — or drop a PNG."* On an **unattended** run there's no one to answer, so **leave the gray placeholder** (same as the never-fabricate rule) and attach the file link.
+- **Auto-attach the file/frame link regardless** — we always have that, and a clickable link suits a work-in-progress deck even when there's no image.
 
 ## Slack
 

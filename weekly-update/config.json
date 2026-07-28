@@ -4,9 +4,22 @@
   "deck_url": "https://docs.google.com/presentation/d/1ZuXxtozZWj3b1GB6nfI3Eos5NsxtV6CkkKh-rPfeQE0/edit",
   "brand_template_id": "1BjreN5lBqAsXpSkOKooMMyhi-lT9mh-6mb7M7UWSmQM",
   "brand_template_note": "Yahoo 2026 official Slides template (InterTight). The deck is created by COPYING this template so it inherits the brand fonts, colors, masters, and layouts. Swap this ID if Central Design publishes a newer baseline.",
-  "gate_all": true,
-  "gate_all_note": "TEMPORARY team-wide review gate. While true, EVERYONE is gated regardless of role — the skill always shows a full preview and never posts until the person approves, and scheduled/unattended runs hold the draft and ping rather than auto-posting. Set to false (or remove the key) to restore per-person 'designer' (auto-post) vs 'manager' (gated) behavior. Added while the skill is being hardened from team test feedback.",
+  "deck_map": {
+    "built_for_deck_id": null,
+    "layouts": { "cover_title": null },
+    "templates": {
+      "project":       { "slide_id": null, "slots": { "wu:squad": null, "wu:week": null, "wu:project": null, "wu:body": null, "wu:name": null, "wu:image:1": null, "wu:proto-link": null, "wu:proto-link:group": null } },
+      "divider":       { "slide_id": null, "slots": { "wu:week": null, "wu:team": null } },
+      "squad-divider": { "slide_id": null, "slots": { "wu:squad": null, "wu:members": null, "wu:week": null, "wu:team": null } },
+      "closer":        { "slide_id": null, "slots": {} }
+    }
+  },
+  "deck_map_note": "Cache of the deck's STATIC structure so a normal run doesn't have to read the whole (ever-growing) presentation. Holds the object IDs of the four template slides, each template's tagged slot element IDs (plus the proto-link's nested text leaf and its top-level group for hide-on-no-link, and the gray wu:image:1 block), and the layout IDs matched by displayName. These IDs are stable for the life of the deck — they only change if the deck is rebuilt. Filled automatically: on the run that CREATES the deck, and on any run where it's empty or where 'built_for_deck_id' no longer matches 'deck_id' (self-healing — that one run pays a full read, builds the map, and commits it). With the map present, a run resolves templates/slots/layouts with zero deck reads; see references/slides-recipes.md §2.",
+  "gate_all": false,
+  "gate_all_note": "Team-wide review gate, OFF by default now that the skill has graduated out of WIP. With it false (or the key absent), normal per-role behavior applies: 'designer' (IC) slides post straight to the deck, and 'manager' slides are gated — previewed and approved via the skill before anything posts. Flip to true only as a temporary team-wide kill switch (e.g. mid-incident or while re-hardening) to gate EVERYONE regardless of role, holding all drafts for review and never auto-posting.",
   "lead_email": "iain.mcconchie@yahooinc.com",
+  "squad_order": ["Home", "Community", "News App", "News Web & More", "Weather", "Games", "Yahoo Everywhere", "Newsgroup Leads"],
+  "squad_order_note": "Canonical order the squad sections appear in each week's block. Every squad that has at least one member below gets its own divider — driven by this list, so adding a squad here (or a member with a new squad) gives it a section automatically; nobody has to be hand-slotted into another squad's divider. 'Newsgroup Leads' (the managers) is always ordered LAST, right before the closer — keep it at the end of this array.",
   "members": [
     { "name": "Alexa Verroi", "email": "alexa.verroi@yahooinc.com", "role": "designer", "squad": "Games", "timezone": "America/New_York", "figma_id": "1242559183719848125" },
     { "name": "Ashleigh Kaneski", "email": "ashleigh.kaneski@yahooinc.com", "role": "designer", "squad": "Home", "timezone": "America/Chicago", "figma_id": "1590086105469871577" },

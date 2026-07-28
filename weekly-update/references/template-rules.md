@@ -10,6 +10,8 @@ A person with three projects this week gets **three slides**, each built from th
 
 **Don't go the other way either — don't bundle distinct workstreams into a single slide.** A shipped fix, a tool you set up, and a doc you wrote are three slides even when the week was light or they share a loose theme; resist the urge to fold them into one "general tooling" slide. When two threads might be one project or two, **default to splitting** — a short honest slide beats a padded bundle, and the Confirm step is where the person merges any over-splits. Most weeks land at **one to three** slides.
 
+**Hard cap of three slides per person.** The whole team rolls into one deck, so one person never gets more than **three** project slides. If more than three projects survive the split, rank by impact (produced work + cross-source corroboration, not time) and keep the top three; surface the rest at Confirm so the person can swap, never bundle them in to dodge the cap. Full rule in [SKILL.md → Phase 2](../SKILL.md#phase-2-draft--one-slide-per-project-links-first).
+
 Decide the projects from the gather (see [gathering.md](gathering.md)), strongest first.
 
 ## The template — `kind=project`
@@ -55,22 +57,26 @@ The prototype/other link is one of the most valuable parts of a slide, and a lin
 
 ## Prototype link — label & styling
 
-**The label names *where the link goes*, not the word "prototype."** When a link is added, set the button text to lean on the host product:
+**The label is a fixed *category*, never the description.** The button text names *what kind of thing the link is* — never the project title, the page's own title, or a sentence about it. This keeps the label **stable**: the same kind of link always reads the same way across every slide and every re-run, so a slide's link text doesn't drift when the underlying work changes.
 
-| Link points to | Label |
+**Every label ends with a trailing ` →`.** Pick the label from this fixed set — check the top rows first (they win over the host-based rows when they apply):
+
+| Link is | Label |
 |---|---|
-| GitHub | `View in GitHub` |
-| Figma | `View in Figma` |
-| Google Doc | `View in Docs` |
-| Google Slides | `View in Slides` |
-| Google Sheet | `View in Sheets` |
-| other host | `View in {Product}` — lean on the product name |
+| an interactive prototype — a product/deploy URL (e.g. a Vercel app), or a repo that runs as a clickable prototype | `Prototype →` |
+| a readout — a presentation or readout deck/doc for the project | `Readout →` |
+| a Figma file | `View in Figma →` |
+| a GitHub repo/PR | `View in GitHub →` |
+| Google Slides | `View in Slides →` |
+| a Google Doc | `View in Docs →` |
+| a Google Sheet | `View in Sheets →` |
+| any other host | `View in {Product} →` — lean on the product name |
 
-**`View Prototype`** is the exception: use it when the link is *more than a page* — an interactive prototype hosted somewhere (a product/deploy URL like a Vercel app) or a repo that runs as a clickable prototype. We may not need it yet, but it's logged here as the rule so it's ready when a real prototype link shows up.
+`Prototype →` and `Readout →` describe *what the link is* and take precedence over the host rows: a readout that happens to live in Google Slides is `Readout →`, not `View in Slides →`. Fall to the host-based `View in {Product} →` only when the link is a plain artifact with no more specific category.
 
-**Styling:** the label stays **black (`#000000`)** and **underlined** — it must *not* flip to default link-blue. Set the link, the black color, and the underline all explicitly.
+**Styling — always the same:** the label stays **black (`#000000`)**, **underlined**, and **11 pt**, arrow included. It must *not* flip to default link-blue or resize. Adding the link resets the run's size and color, so set the link, the black color, the underline, **and the 11 pt size** all explicitly in the same style call, across the full run of the text (the ` →` too) — and name every one in the `fields` mask or the omitted ones revert.
 
-**To fill:** replace the placeholder text ("Prototype link") with the computed label using the in-place method (so the template's font/size carry over), then apply the link + black + underline over it. When there's no link, hide the button (delete its top-level group).
+**To fill:** replace the placeholder text ("Prototype link") with the computed category label using the in-place method (so the template's font carries over), then apply the link + black + underline + 11 pt over the whole label. When there's no link, hide the button (delete its top-level group).
 
 ## Images — never fabricated
 
@@ -83,6 +89,19 @@ The gray block (`wu:image:1`) is a **placeholder, not an image**. Only a *real* 
 4. **Otherwise → prompt the person to paste it in** (or hand over a URL / Drive file).
 
 A connector can place an image only if the thing it points to **is an image file**. A connector that returns *content* (a repo page, a Doc, a Linear issue) can't produce a screenshot — that needs a renderer (Chrome) or a manual paste.
+
+**What auto-places today vs. what's manual** (the honest state, so expectations are right):
+
+| Source | Auto-place? | Why / what's needed |
+|---|---|---|
+| A direct **image URL** or a **Drive image file** (`.png`/`.jpg`) | ✅ Yes | The API fetches it straight into the slide — no browser, no plugin. This is the *only* fully hands-off path. |
+| A **running local prototype** | ⚠️ Sometimes | `preview_screenshot` → upload to Drive → place. Works only when the prototype is actually running in this session. |
+| A **Figma frame, linked with a `node-id`** (explicit frame) | ✅ Yes | The link carries the file key + frame id, so the **official Figma MCP export** (`download_assets`/`get_screenshot`) renders that node to a PNG from the cloud — no Desktop Bridge needed, survives an unattended run. Rehost to Drive, then place. Recipe in slides-recipes §5. |
+| A **Figma file link with no `node-id`** (frame not explicit) | ❌ Ask, never guess | We don't know *which* artboard is the week's work. Interactive: prompt for the frame (click it, paste the link). Unattended: leave the placeholder + attach the file link. |
+| A **web page, Google Doc/Slide, GitHub, Linear/Jira** | ❌ Manual | These return *content*, not an image. A screenshot needs the **Claude-in-Chrome** extension connected; without it, the person pastes one in. |
+| A **chat-pasted screenshot** | ❌ Manual step | The API can't read an image pasted into chat — it has to reach Drive or a URL first, so the person drops it into the slide (or hands over a Drive file / URL). |
+
+**Practical takeaway / workarounds:** two paths auto-place reliably — **a real image file the API can reach** (Drive image or public URL), and **a Figma link that points at a specific frame** (the `node-id` in the URL lets the official Figma export render it cloud-side, even unattended). So the highest-leverage habit is to **link the actual frame** (in Slack, a session, or the capture spot) rather than the bare file — an explicit frame becomes an automatic image. A bare Figma file link can't be auto-imaged (we ask which frame, never guess); connecting **Claude-in-Chrome** unlocks web/Doc/GitHub screenshots; everything else falls to the Confirm-step prompt, and the slide keeps its gray placeholder rather than a stand-in.
 
 **Placing a real image:** `createImage` into the gray block's exact bounds (its `size` + `transform`), then `deleteObject` the gray block. (Image masking/rounded corners are a template-time concern; if the placeholder needs rounding, mask it once in the editor.)
 
