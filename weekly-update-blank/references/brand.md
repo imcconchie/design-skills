@@ -1,12 +1,12 @@
 # Central Design / Yahoo brand for the deck
 
-The deck must look like it came from Central Design, because a lead takes it to leadership. The reliable way to get that is to **copy the official template** (see `config.brand_template_id`) so the new deck inherits the brand theme — rather than building a blank deck and re-styling it by hand.
+The deck must look like it came from Central Design, because a lead takes it to leadership. That's inherited for free: the deck is created by copying the **org starter deck** (`config.starter_deck_id`), which was itself built from the official brand template (`config.brand_template_id`) — so the brand theme carries through without re-styling anything by hand.
 
 This file is the fallback reference: the specifics to match if you ever style a slide manually (e.g. a custom text box) so it stays on-brand.
 
 ## Source
 
-- **2026 Yahoo Slides Template (InterTight)** — the authoritative styling source. `config.brand_template_id` points at it.
+- **2026 Yahoo Slides Template (InterTight)** — the authoritative styling source. `config.brand_template_id` points at it; the starter deck (`config.starter_deck_id`) is a derivative of it that adds the skill's slide-template library.
 - Format precedents for a *weekly design update* specifically: "[Y! News + YC] This week in design" and "Design Fridays Update" — look at these for how a weekly slide is laid out, not for theme.
 
 ## Typeface

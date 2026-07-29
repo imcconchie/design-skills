@@ -4,22 +4,21 @@ Concrete calls for writing into the shared deck. Find the actual tool IDs with `
 
 The Slides API model: a presentation is a list of pages (slides); each slide holds page elements (text boxes, images). You mutate everything through `slides.batchUpdate` with a `requests: [...]` array. Element/slide identity is by `objectId` — you choose these strings, which is what lets this skill find and replace a slide on a re-run.
 
-**Brand approach:** the deck is created by **copying the official Yahoo template** (`config.brand_template_id`), not by creating a blank presentation. A copy inherits the template's masters, layouts, fonts (InterTight), and color theme — so every slide you add with the template's own layouts comes out on-brand for free. See [brand.md](brand.md) for the palette/typography you'd match if you ever style something by hand.
+**Brand approach:** the deck is created by **copying the org starter deck** (`config.starter_deck_id`) — never a blank presentation, and never the raw brand template (which lacks the slide-template library). The starter derives from the official Yahoo template, so a copy inherits its masters, layouts, fonts (InterTight), and color theme — every slide you add comes out on-brand for free. See [brand.md](brand.md) for the palette/typography you'd match if you ever style something by hand.
 
-## 1. Create the deck (first run only — when config.deck_id is empty)
+## 1. Create the deck (setup only — when config.deck_id is empty; see SKILL.md Phase 0)
 
-**Copy the template** rather than creating a blank deck:
+**Copy the STARTER deck** (`config.starter_deck_id`), never the raw brand template and never a blank deck. The starter carries the brand (masters, layouts, InterTight) *and* the skill's slide-template library — the "Templates — do not present" section — which the skill cannot build slides without. The deck's **name comes from the roster**: `deck_title` defaults to `"<team_title> — Weekly Updates"` (confirmed by the lead in Phase 0), and is passed at copy time:
 
 ```
-drive.copy({ fileId: <config.brand_template_id>, name: <config.deck_title> })
+drive.copy({ fileId: <config.starter_deck_id>, name: <config.deck_title> })
 ```
 
 Returns the new file's `id` — this is the `presentationId`. Write it back into `config.json` as `deck_id`, and set `deck_url` to `https://docs.google.com/presentation/d/<presentationId>/edit`.
 
-**Strip the template down to a clean cover.** The official template ships with many instructional/example slides. Right after copying:
-1. `slides.get({ presentationId })` and read `slides[]` and `layouts[]`.
-2. Keep one cover/title slide; `deleteObject` the rest of the example slides so the deck starts empty apart from the cover.
-3. Retitle the cover to `config.deck_title` (and optionally a subtitle like "Weekly updates for leadership"). The weekly sections and per-person slides get appended after it.
+**Do NOT strip anything.** The starter is already clean — a cover plus the template library. In particular, never delete slides from the "Templates — do not present" section; that's the machinery. The only content edit: **retitle the cover** to `config.deck_title` (in-place fill; optionally a subtitle like "Weekly updates for leadership"). The weekly sections and per-person slides get appended after it.
+
+**Build the `deck_map` now** while the deck is a handful of slides — the full read is trivially cheap at this size (see §2's map-building fallback; `drive.copy` preserves the starter's object ids).
 
 Then share it so the lead and team can open/edit:
 
@@ -31,9 +30,9 @@ drive.permissions.create({
   emailAddress: <config.lead_email>
 })
 ```
-Repeat for each address in `config.team_emails`. (If the team uses a Google Group or domain-wide sharing, one `type: "domain"` or group grant is simpler — use whatever the team prefers.)
+Repeat for each member email in `config.members`. (If the team uses a Google Group or domain-wide sharing, one `type: "domain"` or group grant is simpler — use whatever the team prefers.)
 
-Tell the person to commit `config.json` so teammates share this exact deck.
+Tell the lead to commit `config.json` so teammates share this exact deck.
 
 ## 2. Read current structure — cheaply, and without scaling with the deck
 
