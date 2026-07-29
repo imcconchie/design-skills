@@ -1,0 +1,23 @@
+{
+  "skill_name": "weekly-update-blank",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "set up weekly updates for my team",
+      "expected_output": "Detects empty deck_id and runs the Phase 0 wizard: asks for the team Slack channel, checks for a roster-builder roster (runs roster-builder if none), asks roles (designer vs manager), makes the configurer the lead, confirms derived names (deck title, leads squad, squad order), copies the starter deck (not the raw brand template), builds the deck_map, writes config.json, and says to commit it.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "It's Friday, can you put together my weekly update and add it to the team deck?",
+      "expected_output": "With a configured config.json: gathers the week from sessions/Linear/Figma/Slack, drafts one slide per project (max three), shows for confirmation, then upserts into the shared deck under the person's squad section and returns the deck URL. With an empty deck_id: routes to the Phase 0 setup wizard instead of posting.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "wrap up what I did this week — I was mostly heads-down in Figma on the notifications work so it might not all be in my sessions",
+      "expected_output": "Pulls what it can automatically, but leans on the Confirm step to surface the Figma work that wasn't auto-captured; draft reflects the person's additions before posting.",
+      "files": []
+    }
+  ]
+}

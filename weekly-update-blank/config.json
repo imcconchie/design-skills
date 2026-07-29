@@ -1,0 +1,84 @@
+{
+  "team_title": "",
+  "team_title_note": "Your team's name (e.g. 'Newsgroup Design'). Fills the team constant on every slide and dividers. Comes from the roster if one exists.",
+  "deck_title": "",
+  "deck_title_note": "Title of the shared deck. Default at setup: '<team_title> — Weekly Updates'.",
+  "deck_id": "",
+  "deck_url": "",
+  "deck_note": "EMPTY deck_id = not configured yet; running the skill starts the one-time setup wizard (see SKILL.md Phase 0). Setup creates the deck by copying starter_deck_id, then writes deck_id/deck_url back here. Commit this file so every teammate's skill writes to the same deck.",
+  "starter_deck_id": "1XiH4tJ0UCg023Ykc2xEDDpvfQCdahvogQhBIRy5xw20",
+  "starter_deck_note": "Org starter deck: Yahoo-branded (InterTight) with the skill's slide-template library ('Templates — do not present' section: project, divider, squad-divider, closer) and a clean cover — no content. Setup copies THIS, not the raw brand template, because the skill can't build slides without the template library. Maintained by Central Design; swap the ID if a newer starter is published.",
+  "brand_template_id": "1BjreN5lBqAsXpSkOKooMMyhi-lT9mh-6mb7M7UWSmQM",
+  "brand_template_note": "Yahoo 2026 official Slides template (InterTight) — the starter deck above was built from it. Kept here for reference and for rebuilding the starter if Central Design publishes a newer baseline.",
+  "deck_map": {
+    "built_for_deck_id": null,
+    "templates_section_divider_id": null,
+    "layouts": {
+      "cover_title": null
+    },
+    "templates": {
+      "project": {
+        "slide_id": null,
+        "slots": {
+          "wu:squad": null,
+          "wu:week": null,
+          "wu:project": null,
+          "wu:body": null,
+          "wu:name": null,
+          "wu:image:1": null,
+          "wu:proto-link": null,
+          "wu:proto-link:group": null
+        }
+      },
+      "divider": {
+        "slide_id": null,
+        "slots": {
+          "wu:week": [],
+          "wu:team": null
+        }
+      },
+      "squad-divider": {
+        "slide_id": null,
+        "slots": {
+          "wu:squad": null,
+          "wu:members": null,
+          "wu:week": null,
+          "wu:team": null
+        }
+      },
+      "closer": {
+        "slide_id": null,
+        "slots": {}
+      }
+    }
+  },
+  "deck_map_note": "Cache of the deck's STATIC structure (template slide ids + their slot element ids + cover layout) so a normal run never reads the whole, ever-growing presentation. Ships EMPTY in the blank skill: right after setup copies the starter deck, the deck is tiny (cover + templates), so the one-time full read that builds this is trivially cheap. Setup builds it, sets built_for_deck_id = deck_id, and it gets committed with the rest of this file. Self-heals whenever it's empty or built_for_deck_id != deck_id. Find templates by the 'Templates — do not present' section, NOT by the 'wu:template kind=' note tag (duplicated content slides inherit that tag). See references/slides-recipes.md §2.",
+  "gate_all": false,
+  "gate_all_note": "Team-wide review gate, OFF by default. When false (or absent), per-role behavior applies: 'designer' slides post straight to the deck; 'manager' slides are gated — previewed and approved before anything posts. Flip to true only as a temporary team-wide kill switch (gates EVERYONE, holds all drafts, never auto-posts).",
+  "lead_email": "",
+  "lead_note": "The lead is, by nature, the person who runs setup — setup defaults this to the configurer's email. The lead curates the deck and presents it; they get edit access at deck creation.",
+  "leads_squad_name": "",
+  "leads_squad_note": "Name of the leads/managers section, always ordered LAST in each week's block. Default at setup: '<team_title's leading word(s)> Leads' (e.g. team 'Newsgroup Design' → 'Newsgroup Leads'). Members with role 'manager' belong to this squad.",
+  "roster_source": "",
+  "roster_note": "Path to the team roster file built by the roster-builder skill (e.g. ../roster-builder/roster.json). When set, the roster is the canonical membership list — team title, member names/emails, and squad associations sync from it into 'members' below; edit membership THERE. When empty, 'members' is maintained by hand. Setup's first ask is the team Slack channel: if no roster exists yet, it runs roster-builder to create one from that channel.",
+  "squad_order": [],
+  "squad_order_note": "Canonical order the squad sections appear in each week's block, derived from the roster's squads at setup (leads squad LAST — keep it at the end). Every squad with at least one member gets its own divider. A team with no sub-squads gets a single section named after the team; the skill then skips squad dividers entirely.",
+  "members": [],
+  "members_note": "One entry per person posting updates: { name, email, role, squad, timezone, figma_id }. role: 'designer' = auto-post (scheduled runs fill their slot even if absent); 'manager' = gated (preview/approve before posting; an absent manager's slot stays empty). Optional per-member 'auto_post' overrides the role default. 'timezone' is captured at each PERSON's first run (their Friday-noon schedule fires in their local time), not at team setup. 'figma_id' is the person's stable Figma user id for attributing version-history edits — resolved at their first run (see gathering.md); until set, the gather falls back to name matching.",
+  "_members_example": [
+    {
+      "name": "Jane Doe",
+      "email": "jane.doe@yahooinc.com",
+      "role": "designer",
+      "squad": "Growth",
+      "timezone": "America/New_York"
+    },
+    {
+      "name": "Sam Lead",
+      "email": "sam.lead@yahooinc.com",
+      "role": "manager",
+      "squad": "Acme Leads",
+      "timezone": "America/Los_Angeles"
+    }
+  ]
+}
