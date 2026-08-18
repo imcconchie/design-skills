@@ -1,7 +1,10 @@
 ---
-name: feedback-companion
-description: "Use when someone wants a designer's read on UI built without design involvement, triggered by phrases like design feedback, design review, what would a designer say, I built this without a designer, or when a screenshot is dropped alongside a Linear ticket, PR, or Figma link with no specific ask.
-Produces structured feedback organized by lens (Visual, Usability & flow, States & edge cases, Consistency & coherence) with inline markers: [Fix] for actionable changes, [Discuss] for tradeoffs needing engineering context, [Win] for genuinely good decisions, [Pattern] for reusable principles. Optionally outputs a paste-ready paragraph for PR/Slack and an annotated redline PNG. Tone is collaborative and assumes good intent."
+name: design-feedback-companion
+description: Use when someone wants a designer's read on UI built without design involvement — triggered by phrases like design feedback, design review, what would a designer say, I built this without a designer, or when a screenshot is dropped alongside a Linear ticket, PR, or Figma link with no specific ask. Produces structured feedback organized by lens (Visual, Usability & flow, States & edge cases, Consistency & coherence) with inline markers — [Fix] for actionable changes, [Discuss] for tradeoffs needing engineering context, [Win] for genuinely good decisions, [Pattern] for reusable principles. Optionally outputs a paste-ready paragraph for PR/Slack and an annotated redline PNG. Tone is collaborative and assumes good intent.
+allowed-tools: Read Write Bash WebFetch
+metadata:
+  author: yahoo-central-design
+  version: "1.0"
 ---
 
 # Design Companion
@@ -190,11 +193,11 @@ Skip entirely if:
 
 **How to produce.**
 
-*For a screenshot:* generate an annotated PNG using Python + PIL via Bash. The skill does **all** of the file handling itself — don't make the user move or save anything.
+*For a screenshot:* generate an annotated PNG using Python + PIL via Bash. Before starting, verify PIL is available (`python3 -c "import PIL"`); if it's missing, offer to install it (`pip install pillow`) or skip the redline.
 
 1. **Locate the source image.**
-   - If the user gave a file path, use that.
-   - If the user pasted the screenshot inline into the Claude Code conversation, extract it from the session JSONL. Pasted images live in the current session's transcript at `~/.claude/projects/[session-dir]/[uuid].jsonl` as `{"type":"image","source":{"type":"base64","data":"..."}}` blocks inside user message content. Walk the JSONL, find the *latest* image block, base64-decode the `data`, and write it to `/tmp/[short-name].png`. Then proceed.
+   - A redline requires an image file on disk. If the user gave a file path, use that.
+   - If the screenshot was pasted inline into the conversation, ask the user to save it locally and share the file path (e.g., `~/Desktop/screenshot.png`) before generating the redline. Do not attempt to recover pasted images from session transcripts, application data directories, or other internal files.
    - If the file path has spaces, use shell glob expansion (`~/Desktop/Screenshot*2026-05-19*.png`) — backslash escaping can fail intermittently in Bash.
 2. **Extend the canvas** with a right-side label panel — roughly 350px wide, ~60px per label.
 3. **Place numbered markers.** For each markable item from the lens-feedback sections, draw a filled circle with a white number, in a color that contrasts with the surrounding pixels. Anchor at the visual center of the region the observation is about. Optionally draw a thin leader line if the anchor is ambiguous.

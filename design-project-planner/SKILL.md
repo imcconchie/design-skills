@@ -1,6 +1,10 @@
 ---
 name: design-project-planner
 description: Pulls together every findable input for a design project (PRD, tickets, research, comps, data) and returns a calibrated project plan with steps, open questions, and an escape hatch for when things go sideways. Optional competitive audit and calendar-grounded week shape included. Especially useful when timelines are tight or ambiguous — it does the intake heavy lifting so you can get to pixels with confidence.
+allowed-tools: Read Write Bash WebSearch WebFetch
+metadata:
+  author: yahoo-central-design
+  version: "1.0"
 ---
 
 # Design Project Planner
@@ -13,6 +17,8 @@ The skill runs in four phases:
 2. **Confirm missing inputs** — if any category came up empty, ask the designer in one batched question whether they have anything to add. Only ask once; respect a "skip."
 3. **Calibration + outline** — read the inputs, rate the project against its real constraints, produce a specific outline. Everything you say must be traceable to the inputs.
 4. **Timeline check-in** — after delivering the plan, ask if the timeline feels right. If they want to adjust, optionally pull their Google Calendar to ground the new estimate in actual available time and focused-work blocks.
+
+Note on connectors: discovery relies on whatever MCP connectors are present in the environment (Linear, Google Drive/Docs, Figma, Glean, Google Calendar). Tool IDs vary by setup — discover them at runtime and degrade gracefully when a source isn't connected.
 
 If you find yourself writing generic design advice ("do user research", "iterate quickly", "validate with users"), stop and rewrite.
 
@@ -226,7 +232,7 @@ If they want to adjust, offer (don't auto-run) to pull the calendar:
 
 > "Want me to pull your calendar for the project window to see what focused time you actually have?"
 
-If they say yes, use `calendar-events-list` (calendarId: `primary`, `singleEvents: true`, `timeMin`/`timeMax` covering the project window or the next 14 days, whichever is shorter). Assume a 9am–5pm working day local unless the calendar shows a different pattern.
+If they say yes, use the connected Google Calendar tool (e.g. `calendar-events-list` with calendarId: `primary`, `singleEvents: true`, `timeMin`/`timeMax` covering the project window or the next 14 days, whichever is shorter). Assume a 9am–5pm working day local unless the calendar shows a different pattern.
 
 ### Filter before counting
 
@@ -294,7 +300,7 @@ If yes:
 
 **Use the design-project-planner template at `templates/design-project-planner-template.html`** (path relative to this skill's directory). Read that file with the Read tool, copy its HTML/CSS structure verbatim, and swap only the *content* for the current project. Don't reinvent the layout, color palette, typography, or tag styling — the template's job is consistency across projects.
 
-**Write path:** `/Users/jchristensen01/<project-slug>-plan/index.html`. Slug = the project name lowercased with non-alphanumeric chars replaced by `-` (e.g., "Community Notifications" → `community-notifications`, "Daylist v2" → `daylist-v2`). Create the directory if it doesn't exist.
+**Write path:** ask the designer where to save it before writing — e.g., "Where should I save the dashboard? Default is `./<project-slug>-plan/index.html` in the current directory." If they accept the default or don't care, write to `./<project-slug>-plan/index.html` relative to the current working directory. Never write to another user's home directory or any hardcoded absolute path. Slug = the project name lowercased with non-alphanumeric chars replaced by `-` (e.g., "Community Notifications" → `community-notifications`, "Daylist v2" → `daylist-v2`). Create the directory if it doesn't exist.
 
 **Content swap — what to replace:**
 
