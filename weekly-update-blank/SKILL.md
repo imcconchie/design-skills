@@ -24,7 +24,7 @@ Whoever runs setup **is the lead** — they configure the skill, they curate and
 
 Setup collects everything in one conversational pass, in this order:
 
-1. **Ask for the team's Slack channel first.** It's the anchor for the roster. Then check for an existing roster: look for a roster file from the **roster-builder** skill (`../roster-builder/roster.json`, or wherever `config.roster_source` points).
+1. **Ask for the team's Slack channel first.** It's the anchor for the roster. Then check for an existing roster: look wherever `config.roster_source` points, and otherwise check both the blank and configured locations — `../roster-builder-blank/roster.json` and `../roster-builder/roster.json` (a team may run the blank roster skill directly, or a fork of it named for the team). Record whichever you find in `roster_source`.
    - **Roster exists** → read it: **team title**, **member names + emails**, and **squad associations** all come from there. Set `roster_source` so membership keeps syncing from it.
    - **No roster** → run the **roster-builder** skill now, seeded with that Slack channel, and come back with the result. Don't hand-collect names in this skill — one roster, shared by every skill that needs it.
 2. **Ask roles.** For each member: `designer` (auto-post) or `manager` (gated — preview/approve before anything posts). Frame it plainly: *"Who should review their slide before it posts — usually just the leads?"* Managers get `squad` = the leads squad.

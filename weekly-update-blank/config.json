@@ -60,7 +60,7 @@
   "leads_squad_name": "",
   "leads_squad_note": "Name of the leads/managers section, always ordered LAST in each week's block. Default at setup: '<team_title's leading word(s)> Leads' (e.g. team 'Newsgroup Design' → 'Newsgroup Leads'). Members with role 'manager' belong to this squad.",
   "roster_source": "",
-  "roster_note": "Path to the team roster file built by the roster-builder skill (e.g. ../roster-builder/roster.json). When set, the roster is the canonical membership list — team title, member names/emails, and squad associations sync from it into 'members' below; edit membership THERE. When empty, 'members' is maintained by hand. Setup's first ask is the team Slack channel: if no roster exists yet, it runs roster-builder to create one from that channel.",
+  "roster_note": "Path to the team roster file built by the roster-builder skill — either the blank skill run directly (../roster-builder-blank/roster.json) or a team-named fork of it (../roster-builder/roster.json). Setup checks both and records whichever it finds. When set, the roster is the canonical membership list — team title, member names/emails, and squad associations sync from it into 'members' below; edit membership THERE. When empty, 'members' is maintained by hand. Setup's first ask is the team Slack channel: if no roster exists yet, it runs roster-builder to create one from that channel.",
   "squad_order": [],
   "squad_order_note": "Canonical order the squad sections appear in each week's block, derived from the roster's squads at setup (leads squad LAST — keep it at the end). Every squad with at least one member gets its own divider. A team with no sub-squads gets a single section named after the team; the skill then skips squad dividers entirely.",
   "members": [],

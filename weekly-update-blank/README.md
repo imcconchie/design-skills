@@ -11,7 +11,7 @@ Whoever runs setup becomes the lead: the deck's curator and presenter.
    ln -s "$(pwd)/weekly-update-blank" ~/.claude/skills/weekly-update-blank
    ```
 2. **Connect your tools** in Claude: Google Slides + Google Drive (point them at the internal gateway — see Troubleshooting below), plus Linear/Jira, Figma, and Glean as available.
-3. **Run it** — say "set up weekly updates for my team." Setup asks for your team's **Slack channel** first: if a roster (from the **roster-builder** skill) exists it reads team title, members, and squads from it; if not, it runs roster-builder for you. Then it asks **roles** (who's gated vs. auto-post), confirms the derived names (deck title, leads-section name, squad order), creates the deck **from the org starter deck** (brand + slide templates included), and writes everything into `config.json`.
+3. **Run it** — say "set up weekly updates for my team." Setup asks for your team's **Slack channel** first: if a roster (from the **roster-builder** skill, blank or team-named) exists it reads team title, members, and squads from it; if not, it runs roster-builder for you. Then it asks **roles** (who's gated vs. auto-post), confirms the derived names (deck title, leads-section name, squad order), creates the deck **from the org starter deck** (brand + slide templates included), and writes everything into `config.json`.
 4. **Commit `config.json`.** That's what makes every teammate's run land in the same deck.
 
 ## Using it (every teammate, after setup)
