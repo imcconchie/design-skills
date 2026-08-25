@@ -11,18 +11,23 @@ The whole point is **automation with light oversight**: the person should spend 
 
 ## Step 0: Ask which mode — before anything else
 
-**On an interactive run where the person hasn't already said how they want it done, ASK FIRST.** Don't silently fall through to a default and announce it — the choice is the point, and it has to happen *before* the gather, because `manual` skips gathering entirely and a gather you didn't need is wasted time and tokens.
+**On an interactive run where the person hasn't already said how they want it done, ASK FIRST.** Don't silently fall through to a default and announce it. The choice is the point, and it has to happen *before* the gather, because `manual` skips gathering entirely and a gather nobody wanted is wasted time and tokens.
 
-Offer the three, briefly, with their default marked:
+**Use the environment's option picker** (in Claude Code, the `AskUserQuestion` tool) so it renders as a real menu rather than three lines of prose they have to answer in writing. Header: `Run mode`. Put their default first and mark it `(default)` in the label, so picking nothing sensible still lands somewhere sensible.
 
-> **How do you want to run this week?**
-> 1. **Manual** — you write it, I just build and place the slides.
-> 2. **Review** — I gather and draft, you approve before anything posts. *(your default)*
-> 3. **Auto** — I gather, draft, and post, then tell you what landed.
+Describe each mode by **what it saves them and who it suits**, not by who performs which step. "You do this, I do that" tells them the mechanics; it doesn't tell them which one is theirs.
 
-Mark whichever their config/role default is, so picking nothing is a real answer. Skip this question — and go straight to the resolved mode — when: they already named a mode in their request ("just draft it and let me review"), or it's an **unattended/scheduled run** (use the configured/default mode, since nobody's there to answer).
+| Option label | Description to show |
+|---|---|
+| `Review (default)` | Gathers your week, drafts the slides, and shows you everything before anything posts. Good when the week includes sensitive or in-progress work you want to vet first. This is the default for managers and leads. |
+| `Manual` | No searching through your files or activity. You walk through your week in your own words and it builds and organizes the slides for you. Good if your update is already top of mind and you don't mind a little legwork. |
+| `Auto` | Gathers, drafts, and posts, then tells you what landed. Good if you would rather not think about the weekly update at all. |
 
-Full mode behavior and precedence is in [Phase 3](#phase-3-review--three-modes-from-hands-on-to-hands-off).
+Order the options so **their** default is first and labelled as such (a designer sees `Auto (default)` first; a manager sees `Review (default)` first).
+
+Skip the question entirely — and go straight to the resolved mode — when they already named a mode in their request ("just draft it and let me review"), or when it's an **unattended/scheduled run** (nobody's there to answer, so use their configured or default mode).
+
+Full behavior for each mode is in [Phase 3](#phase-3-review--three-modes-from-hands-on-to-hands-off).
 
 The skill runs in four phases:
 
