@@ -9,6 +9,21 @@ A teammate is wrapping up their week. Your job is to do the gathering and drafti
 
 The whole point is **automation with light oversight**: the person should spend a minute reviewing, not an hour writing. Don't ask them to tell you what they did — go find it, show them, and let them correct you.
 
+## Step 0: Ask which mode — before anything else
+
+**On an interactive run where the person hasn't already said how they want it done, ASK FIRST.** Don't silently fall through to a default and announce it — the choice is the point, and it has to happen *before* the gather, because `manual` skips gathering entirely and a gather you didn't need is wasted time and tokens.
+
+Offer the three, briefly, with their default marked:
+
+> **How do you want to run this week?**
+> 1. **Manual** — you write it, I just build and place the slides.
+> 2. **Review** — I gather and draft, you approve before anything posts. *(your default)*
+> 3. **Auto** — I gather, draft, and post, then tell you what landed.
+
+Mark whichever their config/role default is, so picking nothing is a real answer. Skip this question — and go straight to the resolved mode — when: they already named a mode in their request ("just draft it and let me review"), or it's an **unattended/scheduled run** (use the configured/default mode, since nobody's there to answer).
+
+Full mode behavior and precedence is in [Phase 3](#phase-3-review--three-modes-from-hands-on-to-hands-off).
+
 The skill runs in four phases:
 
 1. **Gather** — pull the week's work from the person's tools (past Claude sessions, Linear/Jira, Slack, calendar, Drive, Figma). Auto-discover as much as you can.
@@ -40,7 +55,7 @@ If a category's tools aren't connected, **don't skip it silently** — name it i
 
 ## Phase 1: Gather
 
-**Check the mode first (Phase 3).** In `manual` mode, skip this phase — the person is writing their own content, so gathering just spends time and tokens on a draft that gets thrown away. Offer the gather only if they ask for it as reference.
+**The mode is already settled by now (Step 0).** In `manual` mode, skip this phase — the person is writing their own content, so gathering just spends time and tokens on a draft that gets thrown away. Offer the gather only if they ask for it as reference.
 
 **Preflight — check connections out loud.** Before gathering, look at which sources are actually connected and say so in one honest line, e.g. *"I can see Sessions + Linear. Figma and Slides aren't connected — want to connect them first, or should I lean on your input for those?"* The gather is only as good as what's connected, so surface the gap rather than working around it quietly, and wait for the person's call before proceeding. **If Google Slides/Drive specifically fail with a "does not support dynamic client registration" error, don't treat it as a generic reconnect** — it means the connector is pointed at Google's public endpoints instead of the internal gateway. Point the person to [README → Troubleshooting](README.md#troubleshooting-google-slides--drive-wont-connect) for the exact fix. On a **scheduled/unattended run** there's no one to answer in the moment — so this same check runs *earlier* as a connection sweep (see [Scheduling](#scheduling-and-running-early)).
 
@@ -91,6 +106,7 @@ The deck is a **work-in-progress draft**, not the leadership presentation. The l
 **Pick the mode first**, in this order of precedence:
 
 1. **What the person said this run** — "do it manually", "just draft it and let me review", "run the whole thing", "post it for me" → use that, no matter what config says. This is the fastest way to try a different mode without editing anything.
+   **If they haven't said and someone's there to ask, ask** (see [Step 0](#step-0-ask-which-mode--before-anything-else)) — the fall-throughs below are for unattended runs and for when the person declines to pick.
 2. **Their `mode` in `config.json`** (`manual` | `review` | `auto`), if set.
 3. **Their role default** — `manager` → `review`, `designer` → `auto`.
 
