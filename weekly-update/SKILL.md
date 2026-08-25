@@ -19,11 +19,11 @@ Describe each mode by **what it saves them and who it suits**, not by who perfor
 
 | Option label | Description to show |
 |---|---|
-| `Review (default)` | Gathers your week, drafts the slides, and shows you everything before anything posts. Good when the week includes sensitive or in-progress work you want to vet first. This is the default for managers and leads. |
-| `Manual` | No searching through your files or activity. You walk through your week in your own words and it builds and organizes the slides for you. Good if your update is already top of mind and you don't mind a little legwork. |
-| `Auto` | Gathers, drafts, and posts, then tells you what landed. Good if you would rather not think about the weekly update at all. |
+| `Auto (default)` | Gathers your week, drafts the slides, and posts them, then tells you what landed. Good if you would rather not think about the weekly update at all. |
+| `Review` | Gathers your week and drafts the slides, then shows you everything before anything posts. Good when the week includes sensitive or in-progress work you want to vet first. |
+| `Manual` | Claude does not search your files or activity. You walk through your week in your own words, and it builds and organizes the slides from what you give it. Good if your update is already top of mind and you would rather bring it yourself than have it assembled for you. |
 
-Order the options so **their** default is first and labelled as such (a designer sees `Auto (default)` first; a manager sees `Review (default)` first).
+Keep this order: **Auto first and marked as the default**, then Review, then Manual. Auto is the default for everyone, because the whole point of the skill is that the slot fills itself. Anyone who wants a gate sets `mode: "review"` in their `config.json` entry, and `gate_all: true` still forces review for the whole team.
 
 Skip the question entirely — and go straight to the resolved mode — when they already named a mode in their request ("just draft it and let me review"), or when it's an **unattended/scheduled run** (nobody's there to answer, so use their configured or default mode).
 
@@ -113,7 +113,7 @@ The deck is a **work-in-progress draft**, not the leadership presentation. The l
 1. **What the person said this run** — "do it manually", "just draft it and let me review", "run the whole thing", "post it for me" → use that, no matter what config says. This is the fastest way to try a different mode without editing anything.
    **If they haven't said and someone's there to ask, ask** (see [Step 0](#step-0-ask-which-mode--before-anything-else)) — the fall-throughs below are for unattended runs and for when the person declines to pick.
 2. **Their `mode` in `config.json`** (`manual` | `review` | `auto`), if set.
-3. **Their role default** — `manager` → `review`, `designer` → `auto`.
+3. **The default: `auto`.** Same for everyone — the skill exists so the slot fills itself. Managers and leads who want a gate set `mode: "review"` on their config entry rather than relying on their role.
 
 `config.gate_all: true` overrides everything and forces `review` for everyone (team-wide kill switch).
 
@@ -133,7 +133,7 @@ For when the person wants to author their own update. **Don't gather, and don't 
 
 ### `review` — the skill drafts, you approve
 
-The default for managers, and the safe middle. Nothing reaches the deck without an explicit yes.
+The safe middle, and what to set when your work needs vetting before it posts. Nothing reaches the deck without an explicit yes.
 
 - Gather and draft as normal, then show the **full** preview: every project slide's title, body, link, and image.
 - Let them edit *through the skill* — swap a project, cut one, rewrite a line, change a link — and re-show until they approve.
@@ -143,7 +143,7 @@ The default for managers, and the safe middle. Nothing reaches the deck without 
 
 ### `auto` — the skill drafts and posts
 
-The default for designers. The point is to save them the effort and to fill their slot even when they're not around.
+The default. The point is to save them the effort and to fill their slot even when they're not around.
 
 - Gather, draft, post — then **tell them what landed** and give them the deck URL, so it's reviewable after the fact rather than unreviewable.
 - If they're **there interactively**, still ask once — *"anything to add, cut, or fix?"* — apply edits, then post. Make clear *why*: Claude.ai chats or a heads-down Figma day may not have surfaced in the gather. Asking once is not the same as gating; if they don't answer, it posts.

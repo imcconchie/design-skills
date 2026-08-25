@@ -7,37 +7,159 @@
   "deck_map": {
     "built_for_deck_id": "1ZuXxtozZWj3b1GB6nfI3Eos5NsxtV6CkkKh-rPfeQE0",
     "templates_section_divider_id": "templates_divider",
-    "layouts": { "cover_title": "g38b0cf5ea83_1_18" },
+    "layouts": {
+      "cover_title": "g38b0cf5ea83_1_18"
+    },
     "templates": {
-      "project":       { "slide_id": "g3ece2a17526_2_5", "slots": { "wu:squad": "g3ece2a17526_2_10", "wu:week": "g3ece2a17526_2_11", "wu:project": "g3ece2a17526_2_9", "wu:body": "g3ece2a17526_2_12", "wu:name": "g3ece2a17526_2_28", "wu:image:1": "g3ece2a17526_2_27", "wu:proto-link": "g3ece2a17526_2_21", "wu:proto-link:group": "g3ece2a17526_2_24" } },
-      "divider":       { "slide_id": "g3ece2a17526_2_29", "slots": { "wu:week": ["g3ece2a17526_2_33", "g3ece2a17526_2_35"], "wu:team": "g3ece2a17526_2_36" } },
-      "squad-divider": { "slide_id": "g3ece2a17526_2_39", "slots": { "wu:squad": "g3ece2a17526_2_43", "wu:members": "g3ea37af2575_6_5", "wu:week": "g3ece2a17526_2_40", "wu:team": "g3ece2a17526_2_41" } },
-      "closer":        { "slide_id": "g3e87dd60d04_0_3", "slots": {} }
+      "project": {
+        "slide_id": "g3ece2a17526_2_5",
+        "slots": {
+          "wu:squad": "g3ece2a17526_2_10",
+          "wu:week": "g3ece2a17526_2_11",
+          "wu:project": "g3ece2a17526_2_9",
+          "wu:body": "g3ece2a17526_2_12",
+          "wu:name": "g3ece2a17526_2_28",
+          "wu:image:1": "g3ece2a17526_2_27",
+          "wu:proto-link": "g3ece2a17526_2_21",
+          "wu:proto-link:group": "g3ece2a17526_2_24"
+        }
+      },
+      "divider": {
+        "slide_id": "g3ece2a17526_2_29",
+        "slots": {
+          "wu:week": [
+            "g3ece2a17526_2_33",
+            "g3ece2a17526_2_35"
+          ],
+          "wu:team": "g3ece2a17526_2_36"
+        }
+      },
+      "squad-divider": {
+        "slide_id": "g3ece2a17526_2_39",
+        "slots": {
+          "wu:squad": "g3ece2a17526_2_43",
+          "wu:members": "g3ea37af2575_6_5",
+          "wu:week": "g3ece2a17526_2_40",
+          "wu:team": "g3ece2a17526_2_41"
+        }
+      },
+      "closer": {
+        "slide_id": "g3e87dd60d04_0_3",
+        "slots": {}
+      }
     }
   },
   "deck_map_note": "Cache of the deck's STATIC structure so a normal run doesn't have to read the whole (ever-growing) presentation. Holds the object IDs of the four library template slides, each template's tagged slot element IDs (plus the proto-link's nested text leaf 'wu:proto-link' AND its top-level group 'wu:proto-link:group' to delete when there's no link, and the gray 'wu:image:1' block), and the cover/title layout ID matched by displayName. 'wu:week' on the divider is an ARRAY — that template carries the date in two spots; fill both. These IDs are stable for the life of the deck — they only change if the deck's template library is rebuilt. Pre-built once (Jul 2026) and committed, so every teammate has it and nobody pays a full read; runtime resolves templates/slots/layouts with zero deck reads. Self-heals: on any run where this is empty or 'built_for_deck_id' != 'deck_id', do the one-time full read to rebuild — but find the templates by the slides in the 'Templates — do not present' section (id in 'templates_section_divider_id'), NOT by the 'wu:template kind=' note tag, which duplicated content slides inherit. See references/slides-recipes.md §2.",
   "gate_all": false,
-  "gate_all_note": "Team-wide review gate, OFF by default now that the skill has graduated out of WIP. With it false (or the key absent), normal per-role behavior applies: 'designer' (IC) slides post straight to the deck, and 'manager' slides are gated — previewed and approved via the skill before anything posts. Flip to true only as a temporary team-wide kill switch (e.g. mid-incident or while re-hardening) to gate EVERYONE regardless of role, holding all drafts for review and never auto-posting.",
+  "gate_all_note": "Team-wide review gate, OFF by default now that the skill has graduated out of WIP. With it false (or the key absent), normal per-role behavior applies: 'designer' (IC) slides post straight to the deck, and 'manager' slides are gated — previewed and approved via the skill before anything posts. Flip to true only as a temporary team-wide kill switch (e.g. mid-incident or while re-hardening) to gate EVERYONE regardless of role, holding all drafts for review and never auto-posting. Default mode for everyone is now 'auto' (it used to be derived from role: manager->review). Anyone who wants their update gated sets \"mode\": \"review\" on their own members entry; gate_all still overrides everything.",
   "lead_email": "iain.mcconchie@yahooinc.com",
-  "squad_order": ["Home", "Community", "News Surfaces & Intelligence", "Weather", "Games", "Yahoo Everywhere", "Newsgroup Leads"],
+  "squad_order": [
+    "Home",
+    "Community",
+    "News Surfaces & Intelligence",
+    "Weather",
+    "Games",
+    "Yahoo Everywhere",
+    "Newsgroup Leads"
+  ],
   "squad_order_note": "Canonical order the squad sections appear in each week's block. Every squad that has at least one member below gets its own divider — driven by this list, so adding a squad here (or a member with a new squad) gives it a section automatically; nobody has to be hand-slotted into another squad's divider. 'Newsgroup Leads' (the managers) is always ordered LAST, right before the closer — keep it at the end of this array.",
   "members_source": "Once a team roster is built with the roster-builder-blank skill (../roster-builder-blank/roster.json), that file becomes the canonical membership list and syncs this array — edit membership there, since hand-edits here get overwritten on the next sync. Until a roster exists, this array is maintained by hand as before.",
   "members": [
-    { "name": "Alexa Verroi", "email": "alexa.verroi@yahooinc.com", "role": "designer", "squad": "Games", "timezone": "America/New_York", "figma_id": "1242559183719848125" },
-    { "name": "Ashleigh Kaneski", "email": "ashleigh.kaneski@yahooinc.com", "role": "designer", "squad": "News Surfaces & Intelligence", "timezone": "America/Chicago", "figma_id": "1590086105469871577" },
-    { "name": "Cait Osbahr", "email": "cait.osbahr@yahooinc.com", "role": "designer", "squad": "Weather", "timezone": "America/New_York" },
-    { "name": "Denise Martinez", "email": "denise.martinez@yahooinc.com", "role": "designer", "squad": "Games", "timezone": "America/New_York" },
-    { "name": "Doug Seidman", "email": "doug.seidman@yahooinc.com", "role": "designer", "squad": "Games", "timezone": "America/New_York" },
-    { "name": "Hugo Broche", "email": "hugo.broche@yahooinc.com", "role": "designer", "squad": "Home", "timezone": "America/New_York", "figma_id": "1478769353532194996" },
-    { "name": "Iain McConchie", "email": "iain.mcconchie@yahooinc.com", "role": "manager", "squad": "Newsgroup Leads", "timezone": "America/Los_Angeles" },
-    { "name": "Jen Phannguyen", "email": "jen.phannguyen@yahooinc.com", "role": "designer", "squad": "News Surfaces & Intelligence", "timezone": "America/Los_Angeles", "figma_id": "1288226452167941551" },
-    { "name": "Justin Vachon", "email": "justin.vachon@yahooinc.com", "role": "designer", "squad": "Yahoo Everywhere", "timezone": "America/Los_Angeles" },
-    { "name": "Sara De Lira", "email": "sara.delira@yahooinc.com", "role": "designer", "squad": "Weather", "timezone": "America/New_York" },
-    { "name": "Jasmine Christensen", "email": "jasmine.christensen@yahooinc.com", "role": "manager", "squad": "Newsgroup Leads", "timezone": "America/Los_Angeles" }
+    {
+      "name": "Alexa Verroi",
+      "email": "alexa.verroi@yahooinc.com",
+      "role": "designer",
+      "squad": "Games",
+      "timezone": "America/New_York",
+      "figma_id": "1242559183719848125"
+    },
+    {
+      "name": "Ashleigh Kaneski",
+      "email": "ashleigh.kaneski@yahooinc.com",
+      "role": "designer",
+      "squad": "News Surfaces & Intelligence",
+      "timezone": "America/Chicago",
+      "figma_id": "1590086105469871577"
+    },
+    {
+      "name": "Cait Osbahr",
+      "email": "cait.osbahr@yahooinc.com",
+      "role": "designer",
+      "squad": "Weather",
+      "timezone": "America/New_York"
+    },
+    {
+      "name": "Denise Martinez",
+      "email": "denise.martinez@yahooinc.com",
+      "role": "designer",
+      "squad": "Games",
+      "timezone": "America/New_York"
+    },
+    {
+      "name": "Doug Seidman",
+      "email": "doug.seidman@yahooinc.com",
+      "role": "designer",
+      "squad": "Games",
+      "timezone": "America/New_York"
+    },
+    {
+      "name": "Hugo Broche",
+      "email": "hugo.broche@yahooinc.com",
+      "role": "designer",
+      "squad": "Home",
+      "timezone": "America/New_York",
+      "figma_id": "1478769353532194996"
+    },
+    {
+      "name": "Iain McConchie",
+      "email": "iain.mcconchie@yahooinc.com",
+      "role": "manager",
+      "squad": "Newsgroup Leads",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "name": "Jen Phannguyen",
+      "email": "jen.phannguyen@yahooinc.com",
+      "role": "designer",
+      "squad": "News Surfaces & Intelligence",
+      "timezone": "America/Los_Angeles",
+      "figma_id": "1288226452167941551"
+    },
+    {
+      "name": "Justin Vachon",
+      "email": "justin.vachon@yahooinc.com",
+      "role": "designer",
+      "squad": "Yahoo Everywhere",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "name": "Sara De Lira",
+      "email": "sara.delira@yahooinc.com",
+      "role": "designer",
+      "squad": "Weather",
+      "timezone": "America/New_York"
+    },
+    {
+      "name": "Jasmine Christensen",
+      "email": "jasmine.christensen@yahooinc.com",
+      "role": "manager",
+      "squad": "Newsgroup Leads",
+      "timezone": "America/Los_Angeles"
+    }
   ],
   "_members_example": [
-    { "name": "Jasmine", "email": "jasmine.christensen@yahooinc.com", "role": "designer", "timezone": "America/Los_Angeles" },
-    { "name": "Iain", "email": "iain@yahooinc.com", "role": "manager", "timezone": "America/New_York" }
+    {
+      "name": "Jasmine",
+      "email": "jasmine.christensen@yahooinc.com",
+      "role": "designer",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "name": "Iain",
+      "email": "iain@yahooinc.com",
+      "role": "manager",
+      "timezone": "America/New_York"
+    }
   ],
   "_notes": "deck_id/deck_url are filled automatically on the first run that creates the deck (or set by hand if the deck was copied manually). Commit this file so every teammate's skill writes to the same deck. lead_email is the person who curates and presents (gets edit access). members lists everyone who posts updates, each with a role: 'designer' = auto-post (and scheduled runs fill their slot even if absent); 'manager' = preview/approve via the skill before anything posts, and an absent manager's slot stays empty rather than auto-posting sensitive work. Optional per-member 'mode' ('manual' | 'review' | 'auto') overrides that role default: manual = the person writes their own content and the skill only places/styles it; review = skill drafts, person approves, nothing posts without a yes; auto = skill drafts and posts, then reports what landed. What the person asks for in the moment beats this setting, so a mode can be tried per-run without editing config (see SKILL.md Phase 3). 'manual' cannot run unattended (nobody there to write it) — those runs skip the person. 'squad' is the person's squad under the Newsgroup Design team — see 'squad_order' above for the current list, which is the source of truth (leads/managers use 'Newsgroup Leads', always ordered last in the deck) — it fills the slide's squad header, so the source of truth lives here rather than a per-run lookup. Per-member 'figma_id' — the person's stable Figma user id, used to attribute version-history edits to the right person so a shared file isn't credited to everyone or double-counted. Match on this id, NOT the display name (names get renamed or collide). There's no 'who am I' Figma lookup, so resolve each id at the person's first run (confirm once against the id dominating their own files) and store it here; a few are pre-seeded. Until set, the gather falls back to matching 'name'. Always ignore the system 'Figma' author (scheduled snapshots, flagged 'system_attributed')."
 }
