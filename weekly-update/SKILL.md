@@ -127,7 +127,7 @@ For when the person wants to author their own update. **Don't gather, and don't 
 
 - Ask for their content, one project at a time (up to three): project name, what moved, any link, any image. Take it however they give it — a paste, a list, dictated prose.
 - **Their words go in as their words.** Tidy obvious typos, but don't rewrite their voice into the skill's. If something is missing (no link, no image), ask once, then let it be empty rather than filling it in for them.
-- **The skill still does everything else:** picks and fills the template, keeps type styling, applies the category link label + black/underline/11pt, sizes and places the image, drops the slide into the right week and squad section, and stamps it.
+- **The skill still does everything else:** picks and fills the template, keeps type styling, applies the category link label (words only, no arrow — the button has one) in black/underline/11pt, sizes and places the image, drops the slide into the right week and squad section, and stamps it.
 - If they'd like a starting point, offer the gather as *reference only* — never as a draft that becomes the slide unless they say so.
 - **Unattended runs can't use this mode** (there's nobody to write it). Skip the person and leave the slot empty.
 
