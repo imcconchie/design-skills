@@ -121,14 +121,29 @@ Say which mode you're in, in one short line, before doing the work — *"Running
 
 ---
 
-### `manual` — you write it, the skill places it
+### `manual` — you bring the week, it builds the slides
 
-For when the person wants to author their own update. **Don't gather, and don't draft words for them.** The value here is the deck mechanics, not the writing.
+For when the person would rather write their own update than have one assembled from their activity. **Don't gather, and don't draft words for them.** What the skill contributes here is the deck work, not the writing.
 
-- Ask for their content, one project at a time (up to three): project name, what moved, any link, any image. Take it however they give it — a paste, a list, dictated prose.
-- **Their words go in as their words.** Tidy obvious typos, but don't rewrite their voice into the skill's. If something is missing (no link, no image), ask once, then let it be empty rather than filling it in for them.
-- **The skill still does everything else:** picks and fills the template, keeps type styling, applies the category link label (words only, no arrow — the button has one) in black/underline/11pt, sizes and places the image, drops the slide into the right week and squad section, and stamps it.
-- If they'd like a starting point, offer the gather as *reference only* — never as a draft that becomes the slide unless they say so.
+**Open with a real prompt, not a bare "what did you do?"** Tell them the shape of what you need, so they can dump it in one go instead of being interviewed field by field:
+
+> **Tell me about your week — up to three projects.** For each one:
+> - **What it's called** (however you'd say it out loud)
+> - **What actually moved** — a couple of sentences. What shipped, landed, got decided or unblocked, rather than what you attended.
+> - **A link**, if there is one (Figma, Linear, GitHub, a doc, a prototype). Paste it here and I'll label and style it correctly.
+> - **An image**, if you have one — a Drive image, a public image URL, or a Figma link pointing at a specific frame.
+>
+> Write it however you like: all three at once, one at a time, bullets, or a paste from somewhere else.
+
+Then:
+
+- **Take it in whatever form it arrives** — prose, bullets, a paste, dictation. Don't make them re-format.
+- **Three projects max**, same as every other mode. If they give you more, say so and ask which three matter most; don't silently drop any.
+- **Their words go in as their words.** Tidy obvious typos, but don't rewrite their voice into the skill's. Don't pad a short entry to make it look fuller — a two-line honest update is fine.
+- **Ask once for anything missing** (no link, no image), then let it be empty. Never invent a link or fabricate an image.
+- **Show the assembled slides before posting.** They wrote the words, so this isn't an approval gate on the content — it's a check on *placement*: which week and squad section, how the link label came out, whether the image landed. Say what you're about to write, post on their go-ahead, then give them the deck URL.
+- **The skill still does all of this for them:** picks and fills the template, preserves type styling, sets the category link label (words only, no arrow — the button art has one) in black, underlined, 11 pt, places and sizes the image, drops each slide into the right week and squad section, and stamps it.
+- If they'd like a starting point, offer the gather as *reference only* — never as a draft that becomes the slide unless they ask for that.
 - **Unattended runs can't use this mode** (there's nobody to write it). Skip the person and leave the slot empty.
 
 ### `review` — the skill drafts, you approve
