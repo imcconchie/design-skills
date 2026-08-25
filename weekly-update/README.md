@@ -25,8 +25,13 @@ The deck everyone posts to is already set in `config.json`, so there's nothing t
 
 In Claude Code (or Cowork), say **`/weekly-update`** — or just "put together my weekly update." Then glance at the draft it shows you.
 
-- **Designers:** it posts after a quick look.
-- **Managers:** it shows a full preview and posts **nothing** until you approve (your work tends to be more sensitive).
+You can run it three ways — just say which, and it'll tell you the mode it's in before it does anything:
+
+- **"I'll write it myself"** (`manual`) — you supply the content; the skill does the deck work: template, styling, links, image, right week and squad section.
+- **"Draft it and let me review"** (`review`) — it gathers and drafts, shows you everything, and posts **nothing** until you approve. Default for managers.
+- **"Run the whole thing"** (`auto`) — it gathers, drafts, posts, then tells you what landed. Default for designers.
+
+Whatever you ask for in the moment wins, so you can switch modes any run without changing settings.
 
 Either way, you can edit the draft before it goes in, and you'll get a link to the deck when it's done.
 

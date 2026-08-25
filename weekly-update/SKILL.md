@@ -1,6 +1,6 @@
 ---
 name: weekly-update
-description: Generate a teammate's weekly status update and append it to one shared Google Slides deck — the kind a team lead takes to leadership each week. Auto-gathers the week's work from across the person's tools — past Claude sessions, Linear and Jira, Slack, calendar, and Google Drive docs — drafts a clean slide for each project that rose to the top that week (a weekly update can span several), shows it to the person to confirm and add anything that wasn't captured, then writes it into the shared deck. Built so a whole team can each run it and the deck assembles itself. Trigger whenever someone wants to write, post, or compile a weekly/EOW/Friday update, a status update, a "what I worked on this week" summary, or wants their work added to the team update deck — including phrasings like "weekly update", "my update for the week", "my weekly status", "EOW update", "Friday update", "add me to the deck", "what did I get done this week", "wrap up my week", or "team weekly summary". Also trigger when someone wants to schedule or automate these updates — "turn on my weekly auto-update", "schedule my Friday update", "auto-post my update every week" — or to run one early ("run my update now before I'm on PTO", "do my update early and lock it"). Especially useful for design teams who want updates to roll up to an exec automatically with light per-person oversight rather than one person hand-collecting everyone's status.
+description: Generate a teammate's weekly status update and append it to one shared Google Slides deck — the kind a team lead takes to leadership each week. Auto-gathers the week's work from across the person's tools — past Claude sessions, Linear and Jira, Slack, calendar, and Google Drive docs — drafts a clean slide for each project that rose to the top that week (a weekly update can span several), shows it to the person to confirm and add anything that wasn't captured, then writes it into the shared deck. Built so a whole team can each run it and the deck assembles itself. Trigger whenever someone wants to write, post, or compile a weekly/EOW/Friday update, a status update, a "what I worked on this week" summary, or wants their work added to the team update deck — including phrasings like "weekly update", "my update for the week", "my weekly status", "EOW update", "Friday update", "add me to the deck", "what did I get done this week", "wrap up my week", or "team weekly summary". Also trigger when someone wants to schedule or automate these updates — "turn on my weekly auto-update", "schedule my Friday update", "auto-post my update every week" — or to run one early ("run my update now before I'm on PTO", "do my update early and lock it"). Also handles how much control the person wants over a given run — "I'll write it myself", "just draft it and let me review", "run the whole thing and post it" — which map to the manual / review / auto modes in Phase 3. Especially useful for design teams who want updates to roll up to an exec automatically with light per-person oversight rather than one person hand-collecting everyone's status.
 ---
 
 # Weekly Update
@@ -39,6 +39,8 @@ This skill leans on MCP tools whose exact IDs differ from person to person (Goog
 If a category's tools aren't connected, **don't skip it silently** — name it in the preflight check (see Phase 1) so the person can connect it or tell you to proceed without it. A missing source isn't an *error*, but it shouldn't be *invisible* either: a thin gather is usually a disconnected tool, not a quiet week.
 
 ## Phase 1: Gather
+
+**Check the mode first (Phase 3).** In `manual` mode, skip this phase — the person is writing their own content, so gathering just spends time and tokens on a draft that gets thrown away. Offer the gather only if they ask for it as reference.
 
 **Preflight — check connections out loud.** Before gathering, look at which sources are actually connected and say so in one honest line, e.g. *"I can see Sessions + Linear. Figma and Slides aren't connected — want to connect them first, or should I lean on your input for those?"* The gather is only as good as what's connected, so surface the gap rather than working around it quietly, and wait for the person's call before proceeding. **If Google Slides/Drive specifically fail with a "does not support dynamic client registration" error, don't treat it as a generic reconnect** — it means the connector is pointed at Google's public endpoints instead of the internal gateway. Point the person to [README → Troubleshooting](README.md#troubleshooting-google-slides--drive-wont-connect) for the exact fix. On a **scheduled/unattended run** there's no one to answer in the moment — so this same check runs *earlier* as a connection sweep (see [Scheduling](#scheduling-and-running-early)).
 
@@ -82,26 +84,54 @@ Also, for the header on every slide:
 
 Write the draft as one block per project: `{project, body, link, image, squad, name, week}`. The full slot map, the links-first logic, the never-fabricate-image rule, and prototype-link styling all live in [references/template-rules.md](references/template-rules.md).
 
-## Phase 3: Review — and how much of a gate it is depends on the person's role
+## Phase 3: Review — three modes, from hands-on to hands-off
 
-The deck is a **work-in-progress draft**, not the leadership presentation. The lead curates it before reading it out to leadership, so there's always a human between the WIP deck and execs actually seeing it. That curation step is what lets designers post freely while managers stay gated.
+The deck is a **work-in-progress draft**, not the leadership presentation. The lead curates it before reading it out to leadership, so there's always a human between the WIP deck and execs actually seeing it. That curation step is what makes the hands-off modes safe.
 
-**First check `config.gate_all`.** It's `false` by default, so normally you go straight to the per-person role logic below. It exists only as a team-wide kill switch: if someone has flipped it to `true`, *everyone* is gated regardless of role — follow the **Manager** path below for every person, always show a full preview and post nothing until they explicitly approve, and on scheduled/unattended runs hold the draft and ping for review rather than auto-posting. When it's `false` or absent (the normal case), use the per-person role logic below.
+**Pick the mode first**, in this order of precedence:
 
-Look up the person in `config.json` (match by name/email) to get their **role**. Two modes:
+1. **What the person said this run** — "do it manually", "just draft it and let me review", "run the whole thing", "post it for me" → use that, no matter what config says. This is the fastest way to try a different mode without editing anything.
+2. **Their `mode` in `config.json`** (`manual` | `review` | `auto`), if set.
+3. **Their role default** — `manager` → `review`, `designer` → `auto`.
 
-**Designer → light review, posting is automatic.**
-The point is to save them effort and to fill their slot even when they're not around. So:
-- If they're **running it interactively:** show the draft, ask once "anything to add, cut, or fix?", apply edits, then post. Make clear *why* you ask — Claude.ai chats or a heads-down Figma day may not have surfaced in the gather.
-- If it's an **unattended/scheduled run** (e.g. Friday morning and they're out): post the draft as-is. A reasonable auto-generated slide in the WIP deck beats an empty slot, and the lead's curation pass is the backstop.
+`config.gate_all: true` overrides everything and forces `review` for everyone (team-wide kill switch).
 
-**Manager → hard gate, nothing posts without approval.**
-Managers' work skews sensitive and higher-altitude (decisions, unblocking, steering), so:
-- Always show a full preview and let them edit *via the skill*. Nothing is written to the deck until they explicitly approve.
-- If it's unattended/scheduled and they're absent, **do not post** — hold the draft. An empty slot is the correct, safe outcome for sensitive work.
-- When unsure whether something is shareable, leave it *out* of the draft and flag it, rather than posting and hoping they catch it.
+Say which mode you're in, in one short line, before doing the work — *"Running in review mode: I'll draft it and show you before anything posts."* The person should never have to guess whether something is about to be written to the deck.
 
-In both modes, confirm the **prototype link** and any **image** before attaching — make sure each is the right one and safe to show.
+---
+
+### `manual` — you write it, the skill places it
+
+For when the person wants to author their own update. **Don't gather, and don't draft words for them.** The value here is the deck mechanics, not the writing.
+
+- Ask for their content, one project at a time (up to three): project name, what moved, any link, any image. Take it however they give it — a paste, a list, dictated prose.
+- **Their words go in as their words.** Tidy obvious typos, but don't rewrite their voice into the skill's. If something is missing (no link, no image), ask once, then let it be empty rather than filling it in for them.
+- **The skill still does everything else:** picks and fills the template, keeps type styling, applies the category link label + black/underline/11pt, sizes and places the image, drops the slide into the right week and squad section, and stamps it.
+- If they'd like a starting point, offer the gather as *reference only* — never as a draft that becomes the slide unless they say so.
+- **Unattended runs can't use this mode** (there's nobody to write it). Skip the person and leave the slot empty.
+
+### `review` — the skill drafts, you approve
+
+The default for managers, and the safe middle. Nothing reaches the deck without an explicit yes.
+
+- Gather and draft as normal, then show the **full** preview: every project slide's title, body, link, and image.
+- Let them edit *through the skill* — swap a project, cut one, rewrite a line, change a link — and re-show until they approve.
+- Say plainly what will happen on approval: how many slides, into which week and squad section.
+- **Nothing is written until they approve.** On an unattended/scheduled run, hold the draft and ping them rather than posting.
+- When unsure whether something is shareable, leave it *out* and flag it, rather than posting and hoping they catch it.
+
+### `auto` — the skill drafts and posts
+
+The default for designers. The point is to save them the effort and to fill their slot even when they're not around.
+
+- Gather, draft, post — then **tell them what landed** and give them the deck URL, so it's reviewable after the fact rather than unreviewable.
+- If they're **there interactively**, still ask once — *"anything to add, cut, or fix?"* — apply edits, then post. Make clear *why*: Claude.ai chats or a heads-down Figma day may not have surfaced in the gather. Asking once is not the same as gating; if they don't answer, it posts.
+- If it's **unattended/scheduled**, post the draft as-is. A reasonable auto-generated slide in the WIP deck beats an empty slot, and the lead's curation pass is the backstop.
+- Because nothing is gated here, be conservative about what goes in: if something looks sensitive or you can't verify a link, leave it out and note it rather than posting it.
+
+---
+
+In every mode, **confirm the prototype link and any image before attaching** — make sure each is the right one and safe to show. And in every mode the same rules apply downstream: max three slides per person, one slide per project, never a fabricated image.
 
 ## Phase 4: Post to the shared deck
 
@@ -122,7 +152,7 @@ When done, give the person the **deck URL** and a one-line confirmation of what 
 
 The skill is meant to run **automatically every Friday at 12:00 in the person's local time**, so their slide is there whether or not they remember (or are around). This is a per-person schedule — each teammate sets up their own, in their own timezone, because the run needs *their* sessions, Linear, and Figma.
 
-**Setting up the weekly schedule.** When someone asks to turn on the auto-run (or runs the skill for the first time), offer to create the recurring task using the environment's scheduling tools: fire `weekly-update` every Friday at noon, in their timezone (from `config.json` member entry, or ask once). The scheduled run is **unattended**, so it follows the unattended paths in Phase 3 — designers post the draft; managers hold it.
+**Setting up the weekly schedule.** When someone asks to turn on the auto-run (or runs the skill for the first time), offer to create the recurring task using the environment's scheduling tools: fire `weekly-update` every Friday at noon, in their timezone (from `config.json` member entry, or ask once). The scheduled run is **unattended**, so it follows the unattended paths in Phase 3 by mode: `auto` posts the draft, `review` holds it and pings for review, and `manual` is skipped entirely (nobody's there to write it).
 
 **Open the week before the rush — pre-generate the scaffold.** When lots of people run at noon at once, the deck gets scrambled by *everyone trying to build the same week frame simultaneously* — duplicate week dividers, half-formed squad sections, slides in the wrong place. Avoid it by **creating the whole week frame once, up front**: the week divider, one squad divider per squad in `config.squad_order` that has members (Newsgroup Leads last), and the closer. Two things make this reliable:
 - **A scaffold pass runs at 10:00 PT Friday** — two hours ahead of the noon runs. It's a single scheduled task (owned by the lead, or any one designated account — *not* per-person) that only opens the week's frame and posts no one's content. Offer to set this up alongside the first person's schedule. It's idempotent: if the frame already exists it does nothing.
@@ -141,7 +171,7 @@ The one thing to handle: when someone finalizes early, **offer to lock the slide
 
 So "run in advance" + "lock" gives a clean PTO flow: run Wednesday, edit, lock, leave — Friday's run won't touch it. If they'd rather it keep updating with any late-week work, they just don't lock it, and the edit-protection still keeps their changes safe.
 
-Managers can schedule too, but a scheduled manager run only **drafts and pings them to review** — it never posts unattended.
+Managers can schedule too, but a scheduled run in `review` mode only **drafts and pings them to review** — it never posts unattended.
 
 ## Notes on rollout
 
