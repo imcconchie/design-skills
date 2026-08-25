@@ -191,8 +191,8 @@ If no image resolves, **leave the gray block and prompt the person** — do not 
 
 **Prototype link — fixed category label, kept black.** The `wu:proto-link` tag sits on the **text leaf inside a nested button group** (`group → group → [pill, text]`). When a link is added:
 
-1. **Set the label from its fixed category, ending in ` →`** — in-place replace the placeholder "Prototype link" so the font/size carry over: `Prototype →` / `Readout →` / `View in Figma →` / `View in GitHub →` / `View in Slides →` / `View in Docs →` / `View in Sheets →` / `View in {Product} →`. The label is the *category*, never the description, so it stays stable across re-runs. Full label rule (including which category wins) in template-rules.md.
-2. **Apply the link + black (`#000000`) + underline + 11 pt** over the whole label (arrow included) explicitly. Adding the link resets the run's size and color, so you must re-pin **all four** in the same call — and list every one in the `fields` mask, or the ones you omit revert:
+1. **Set the label from its fixed category, words only** — in-place replace the placeholder "Prototype link" so the font/size carry over: `Prototype` / `Readout` / `View in Figma` / `View in GitHub` / `View in Slides` / `View in Docs` / `View in Sheets` / `View in {Product}`. **No arrow in the text** — the button art already has one, and adding `→` renders a double arrow. The label is the *category*, never the description, so it stays stable across re-runs. Full label rule (including which category wins) in template-rules.md.
+2. **Apply the link + black (`#000000`) + underline + 11 pt** over the whole label explicitly. Do this **every time you touch the slide**, not just on first write: a link pasted by hand in Slides comes out blue, and re-asserting these four is what repairs it. Adding the link resets the run's size and color, so you must re-pin **all four** in the same call — and list every one in the `fields` mask, or the ones you omit revert:
 
 ```
 { updateTextStyle: { objectId: "<wu:proto-link text leaf>",

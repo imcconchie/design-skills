@@ -59,24 +59,30 @@ The prototype/other link is one of the most valuable parts of a slide, and a lin
 
 **The label is a fixed *category*, never the description.** The button text names *what kind of thing the link is* — never the project title, the page's own title, or a sentence about it. This keeps the label **stable**: the same kind of link always reads the same way across every slide and every re-run, so a slide's link text doesn't drift when the underlying work changes.
 
-**Every label ends with a trailing ` →`.** Pick the label from this fixed set — check the top rows first (they win over the host-based rows when they apply):
+**Never type an arrow into the label.** The button already contains an arrow icon, so a label ending in `→` renders a double arrow. The text is words only. Pick it from this fixed set — check the top rows first (they win over the host-based rows when they apply):
 
 | Link is | Label |
 |---|---|
-| an interactive prototype — a product/deploy URL (e.g. a Vercel app), or a repo that runs as a clickable prototype | `Prototype →` |
-| a readout — a presentation or readout deck/doc for the project | `Readout →` |
-| a Figma file | `View in Figma →` |
-| a GitHub repo/PR | `View in GitHub →` |
-| Google Slides | `View in Slides →` |
-| a Google Doc | `View in Docs →` |
-| a Google Sheet | `View in Sheets →` |
-| any other host | `View in {Product} →` — lean on the product name |
+| an interactive prototype — a product/deploy URL (e.g. a Vercel app), or a repo that runs as a clickable prototype | `Prototype` |
+| a readout — a presentation or readout deck/doc for the project | `Readout` |
+| a Figma file | `View in Figma` |
+| a GitHub repo/PR | `View in GitHub` |
+| Google Slides | `View in Slides` |
+| a Google Doc | `View in Docs` |
+| a Google Sheet | `View in Sheets` |
+| any other host | `View in {Product}` — lean on the product name |
 
-`Prototype →` and `Readout →` describe *what the link is* and take precedence over the host rows: a readout that happens to live in Google Slides is `Readout →`, not `View in Slides →`. Fall to the host-based `View in {Product} →` only when the link is a plain artifact with no more specific category.
+`Prototype` and `Readout` describe *what the link is* and take precedence over the host rows: a readout that happens to live in Google Slides is `Readout`, not `View in Slides`. Fall to the host-based `View in {Product}` only when the link is a plain artifact with no more specific category.
 
-**Styling — always the same:** the label stays **black (`#000000`)**, **underlined**, and **11 pt**, arrow included. It must *not* flip to default link-blue or resize. Adding the link resets the run's size and color, so set the link, the black color, the underline, **and the 11 pt size** all explicitly in the same style call, across the full run of the text (the ` →` too) — and name every one in the `fields` mask or the omitted ones revert.
+**Styling — always the same:** the label stays **black (`#000000`)**, **underlined**, and **11 pt**. It must *not* flip to default link-blue or resize. Adding the link resets the run's size and color, so set the link, the black color, the underline, **and the 11 pt size** all explicitly in the same style call, across the full run of the text (the ` →` too) — and name every one in the `fields` mask or the omitted ones revert.
 
 **To fill:** replace the placeholder text ("Prototype link") with the computed category label using the in-place method (so the template's font carries over), then apply the link + black + underline + 11 pt over the whole label. When there's no link, hide the button (delete its top-level group).
+
+**Hand-pasted links go blue — always repair them.** When someone adds a link in Google Slides directly instead of handing it to Claude, Slides applies its own styling and the label turns **blue** (and often reads like "Figma link" instead of the category). So:
+
+- **Tell people to give links to Claude**, not to paste them into the deck: *"Send me the link and I'll label and style it; pasting it into the slide yourself turns it blue."* That's the only way the category label and styling get applied automatically.
+- **Whenever the skill touches a slide, re-assert the styling** on the `wu:proto-link` run — black, underlined, 11 pt — even if the person hand-edited it. Colour and size are **formatting, not content**, so this is not clobbering a hand-edit; a blue link is always wrong and always safe to fix.
+- **Leave hand-written label *wording* alone** unless the slide is being rewritten anyway. If someone typed "Figma link", fix the colour but keep their words; the hand-edit protection still governs text.
 
 ## Images — never fabricated
 

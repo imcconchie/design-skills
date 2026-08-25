@@ -25,8 +25,13 @@ The deck everyone posts to is already set in `config.json`, so there's nothing t
 
 In Claude Code (or Cowork), say **`/weekly-update`** — or just "put together my weekly update." Then glance at the draft it shows you.
 
-- **Designers:** it posts after a quick look.
-- **Managers:** it shows a full preview and posts **nothing** until you approve (your work tends to be more sensitive).
+You can run it three ways — just say which, and it'll tell you the mode it's in before it does anything:
+
+- **"I'll write it myself"** (`manual`) — you supply the content; the skill does the deck work: template, styling, links, image, right week and squad section.
+- **"Draft it and let me review"** (`review`) — it gathers and drafts, shows you everything, and posts **nothing** until you approve. Default for managers.
+- **"Run the whole thing"** (`auto`) — it gathers, drafts, posts, then tells you what landed. Default for designers.
+
+Whatever you ask for in the moment wins, so you can switch modes any run without changing settings.
 
 Either way, you can edit the draft before it goes in, and you'll get a link to the deck when it's done.
 
@@ -35,6 +40,7 @@ Either way, you can edit the draft before it goes in, and you'll get a link to t
 - **It leads with images.** If you have a screenshot or Figma frame, it'll feature it. No visuals that week? It uses a clean text layout.
 - **Run it early if you'll be out.** Heading off Thursday? Run it Wednesday and edit your slide. You can lock it so nothing changes it later.
 - **Re-running is safe.** It won't overwrite edits you made by hand in the deck — it asks first.
+- **Hand your links to Claude, don't paste them into the deck.** Give it the URL and it sets the right label (`View in Figma`, `View in Linear`, `Prototype`, `Readout`) and keeps it black and underlined. A link pasted straight into Google Slides comes out **blue** with whatever wording you typed. If that happens, just re-run and it repairs the colour.
 - **Images — the honest state:** two things auto-place reliably. A **real image file** (a Drive image or public URL), and — new — a **Figma link that points at a specific frame**: because the URL carries the frame id, the skill renders that artboard and drops it in, even on an unattended run. So **link the actual frame, not the whole file** and you get an image for free. A bare Figma file link can't be auto-imaged — the skill asks which frame rather than guessing. **Web/Doc/GitHub screenshots** still need the Claude-in-Chrome extension. Anything unresolved keeps a placeholder rather than a stand-in.
 
 ## Troubleshooting: Google Slides / Drive won't connect

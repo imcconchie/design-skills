@@ -21,6 +21,7 @@ Say **`/weekly-update-blank`** — or just "put together my weekly update." It g
 ## Good to know
 
 - **The starter deck matters.** The skill can't build slides without its template library; the deck is created by copying `config.starter_deck_id`, which carries both the Yahoo brand and those templates. Don't create the deck by hand from the raw brand template.
+- **Hand your links to Claude, don't paste them into the deck.** Give it the URL and it sets the right label (`View in Figma`, `View in Linear`, `Prototype`, `Readout`) and keeps it black and underlined. A link pasted straight into Google Slides comes out **blue** with whatever wording you typed. If that happens, just re-run and it repairs the colour.
 - **Images:** a Figma link that points at a specific frame auto-renders onto the slide; a bare file link makes the skill ask which frame. A Drive image or public image URL always places. Anything unresolved keeps a placeholder — never a stand-in.
 - **Re-running is safe.** Hand-edits in the deck are detected and never silently overwritten; you can lock your slide before PTO.
 - **Blank vs. configured:** this copy stays blank in the repo. Your configured instance is your team's own — if you fix a bug in one, port it to the other.
