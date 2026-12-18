@@ -41,7 +41,7 @@ jobs:
       - name: Debounce window
         if: github.event_name == 'pull_request'
         run: sleep 900
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install anthropic==0.* requests
